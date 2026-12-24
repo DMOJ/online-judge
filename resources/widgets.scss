@@ -405,7 +405,7 @@ a.close {
     text-align: right;
 }
 
-.sidebox h3 {
+.sidebox > h3 {
     margin: 0 -5px;
     background: $color_primary75;
     border-radius: $widget_border_radius $widget_border_radius 0 0;
@@ -416,7 +416,7 @@ a.close {
     font-size: 1.3em;
 }
 
-.sidebox h3 .fa {
+.sidebox > h3 .fa {
     color: $color_primary0;
     float: right;
     margin: 0.2em 0.4em 0 0;
