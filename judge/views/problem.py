@@ -640,6 +640,16 @@ class ProblemSubmit(LoginRequiredMixin, ProblemMixin, TitleMixin, SingleObjectFo
         )
 
     @cached_property
+    def old_submission(self):
+        submission_id = self.kwargs.get('submission')
+        if submission_id is None:
+            return None
+        submission = get_object_or_404(Submission.objects.select_related('source', 'language'), id=submission_id)
+        if not self.request.user.has_perm('judge.resubmit_other') and submission.user != self.request.profile:
+            raise PermissionDenied()
+        return submission
+
+    @cached_property
     def default_language(self):
         # If the old submission exists, use its language, otherwise use the user's default language.
         if self.old_submission is not None:
@@ -766,20 +776,6 @@ class ProblemSubmit(LoginRequiredMixin, ProblemMixin, TitleMixin, SingleObjectFo
                 kwargs.get(self.slug_url_kwarg),
             )
             return HttpResponseForbidden(format_html('<h1>{0}</h1>', _('Do you want me to ban you?')))
-
-    def dispatch(self, request, *args, **kwargs):
-        submission_id = kwargs.get('submission')
-        if submission_id is not None:
-            self.old_submission = get_object_or_404(
-                Submission.objects.select_related('source', 'language'),
-                id=submission_id,
-            )
-            if not request.user.has_perm('judge.resubmit_other') and self.old_submission.user != request.profile:
-                raise PermissionDenied()
-        else:
-            self.old_submission = None
-
-        return super().dispatch(request, *args, **kwargs)
 
 
 class ProblemClone(ProblemMixin, PermissionRequiredMixin, TitleMixin, SingleObjectFormView):
