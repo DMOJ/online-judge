@@ -162,7 +162,7 @@ class Judge(models.Model):
     @classmethod
     def runtime_versions(cls):
         qs = (RuntimeVersion.objects.filter(judge__online=True)
-              .values('judge__name', 'language__key', 'language__name', 'version', 'name')
+              .values('judge__name', 'language__key', 'language__name', 'language__info', 'version', 'name')
               .order_by('language__name', 'priority'))
 
         ret = defaultdict(OrderedDict)
@@ -170,8 +170,8 @@ class Judge(models.Model):
         for data in qs:
             judge = data['judge__name']
             key = data['language__key']
-            if key not in ret:
-                ret[judge][key] = {'name': data['language__name'], 'runtime': []}
+            if key not in ret[judge]:
+                ret[judge][key] = {'name': data['language__name'], 'info': data['language__info'], 'runtime': []}
             ret[judge][key]['runtime'].append((data['name'], (data['version'],)))
 
         return {judge: list(data.items()) for judge, data in ret.items()}

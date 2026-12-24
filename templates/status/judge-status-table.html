@@ -54,7 +54,7 @@
             {% if judge.online %}
                 {% for key, info in runtime_version_data[judge.name] -%}
                     <a href="javascript:void(0)" data-judge="{{ judge.id }}" data-lang="{{ key }}"
-                       data-runtime-info="{{ runtime_versions(info.runtime) }}"
+                       data-runtime-info="{{ info.info or runtime_versions(info.runtime) }}"
                        class="runtime-label">{{ info.name }}</a>
                     {%- if not loop.last %}, {% endif %}
                 {%- endfor %}
