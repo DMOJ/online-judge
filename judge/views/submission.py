@@ -5,6 +5,7 @@ from operator import attrgetter
 
 from django.conf import settings
 from django.contrib.auth.mixins import LoginRequiredMixin
+from django.contrib.auth.views import redirect_to_login
 from django.core.cache import cache
 from django.core.exceptions import ImproperlyConfigured, ObjectDoesNotExist, PermissionDenied
 from django.db.models import Prefetch, Q
@@ -27,6 +28,7 @@ from judge.utils.infinite_paginator import InfinitePaginationMixin
 from judge.utils.lazy import memo_lazy
 from judge.utils.problems import get_result_data, user_completed_ids, user_editable_ids, user_tester_ids
 from judge.utils.raw_sql import join_sql_subquery, use_straight_join
+from judge.utils.strings import safe_int_or_none
 from judge.utils.views import DiggPaginatorMixin, TitleMixin, generic_message
 
 
@@ -358,9 +360,10 @@ class SubmissionsListBase(DiggPaginatorMixin, TitleMixin, ListView):
         if check is not None:
             return check
 
-        # Block all page > 1 for non-authenticated users. Page = 1 is not specified at all.
-        if not request.user.is_authenticated and 'page' in kwargs:
-            raise PermissionDenied()
+        # Block all page > 1 for non-authenticated users.
+        page = kwargs.get(self.page_kwarg) or request.GET.get(self.page_kwarg) or 1
+        if not request.user.is_authenticated and safe_int_or_none(page) != 1:
+            return redirect_to_login(request.get_full_path())
 
         self.selected_languages = set(request.GET.getlist('language'))
         self.selected_statuses = set(request.GET.getlist('status'))
