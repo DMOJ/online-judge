@@ -232,11 +232,11 @@ form.contest-join-pseudotab {
 
     .full-score, .full-score a {
         font-weight: bold;
-        color: green;
+        color: $color_correct;
     }
 
     .partial-score, .partial-score a {
-        color: green;
+        color: $color_correct;
     }
 
     .failed-score, .failed-score a {
