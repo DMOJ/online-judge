@@ -163,8 +163,8 @@
         {% csrf_token %}
         {{ form.non_field_errors() }}
         <div id="submit-wrapper">
+            {{ form.source.errors }}
             <div id="editor">
-                {{ form.source.errors }}
                 {{ form.source }}
             </div>
             {% if not no_judges %}
