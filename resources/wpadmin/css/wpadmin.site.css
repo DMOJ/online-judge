@@ -43,3 +43,7 @@
         max-width: unset;
     }
 }
+
+body:has(.django-ace-editor-fullscreen) :is(#adminbarwrap, #adminmenuwrap, #bottombar) {
+    visibility: hidden;
+}
