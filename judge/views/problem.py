@@ -540,7 +540,7 @@ class ProblemList(QueryStringSortMixin, TitleMixin, SolvedProblemMixin, ListView
         return start, end, {points_map.get(i / size, '%.2f%%' % (100 * i / size,)): j for i, j in enumerate(points)}
 
     def GET_with_session(self, request, key):
-        if not request.GET:
+        if not set(request.GET) - {'page', 'order'}:
             return request.session.get(key, False)
         return request.GET.get(key, None) == '1'
 
