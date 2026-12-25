@@ -239,16 +239,18 @@
 {% if request.in_contest %}
     <div id="contest-info">
         <a href="{{ url('contest_view', request.participation.contest.key) }}" style="vertical-align: middle">
-            {{ request.participation.contest.name }} -
-            {% if request.participation.spectate %}
-                {{ _('spectating') }}
-            {% elif request.participation.end_time %}
-                <div id="contest-time-remaining" data-secs="{{ request.participation.time_remaining|seconds }}">
-                    {{ request.participation.time_remaining|timedelta("localized") }}
-                </div>
-            {% else %}
-                {{ _('virtual') }}
-            {% endif %}
+            <span class="contest-name" dir="auto">{{ request.participation.contest.name }}</span>
+            <span class="contest-status">-
+                {% if request.participation.spectate %}
+                    {{ _('spectating') }}
+                {% elif request.participation.end_time %}
+                    <span id="contest-time-remaining" data-secs="{{ request.participation.time_remaining|seconds }}">
+                        {{ request.participation.time_remaining|timedelta("localized") }}
+                    </span>
+                {% else %}
+                    {{ _('virtual') }}
+                {% endif %}
+            </span>
         </a>
     </div>
 {% endif %}

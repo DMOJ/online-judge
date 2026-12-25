@@ -259,19 +259,30 @@ noscript #noscript {
     position: fixed;
     left: 20px;
     top: 90%;
+    max-width: calc(100% - 20px);
+    box-sizing: border-box;
     display: none;
 
     a {
-        height: 1.4em;
+        min-height: 1.4em;
         padding: 0;
         margin: 0;
         color: white;
-        display: block;
+        display: flex;
     }
-}
 
-#contest-time-remaining {
-    display: inline-block;
+    .contest-name {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .contest-status {
+        flex: none;
+        max-width: 100%;
+        box-sizing: border-box;
+        padding-left: 0.3em;
+    }
 }
 
 #page-container {
