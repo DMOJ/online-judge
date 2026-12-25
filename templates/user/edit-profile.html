@@ -404,10 +404,10 @@
                                 </div>
                             </div>
                         {% else %}
-                            <span class="inline-header grayed">
-                                {{ _('Two-factor Authentication is disabled:') }}
+                            <div class="block-header grayed">{{ _('Two-factor Authentication is disabled:') }}</div>
+                            <div class="block-buttons">
                                 <a href="{{ url('enable_2fa') }}" class="button inline-button">{{ _('Enable') }}</a>
-                            </span>
+                            </div>
                         {% endif %}
                     </div>
                     <span class="grayed">
