@@ -48,6 +48,10 @@ div.ticket-title {
     align-items: center;
     column-gap: 0.3em;
 
+    .title {
+        overflow-wrap: anywhere;
+    }
+
     .fa-check-circle-o {
         color: #44AD41;
     }
@@ -59,6 +63,7 @@ div.ticket-title {
     small {
         color: $color_primary50;
         font-size: 0.9em;
+        white-space: nowrap;
     }
 }
 
@@ -84,7 +89,8 @@ div.ticket-title {
 }
 
 .ticket-messages {
-    flex: 1;
+    flex: 1 1 500px;
+    min-width: 0;
 }
 
 .info-box {
@@ -111,6 +117,7 @@ div.ticket-title {
 
 .info-data {
     padding: 2px 5px;
+    overflow-wrap: anywhere;
 }
 
 .info-empty {
@@ -156,6 +163,10 @@ div.ticket-title {
 
     .info {
         width: 130px;
+
+        @media (max-width: 600px) {
+            width: 90px;
+        }
     }
 
     img.user-gravatar {
@@ -166,7 +177,7 @@ div.ticket-title {
         border: 1px $color_primary50 solid;
         border-radius: 5px;
         flex: 1;
-        min-width: 300px;
+        min-width: 0;
     }
 
     .header {
@@ -178,6 +189,7 @@ div.ticket-title {
         display: flex;
         flex-wrap: wrap;
         justify-content: space-between;
+        overflow-wrap: anywhere;
     }
 
     .operation {
