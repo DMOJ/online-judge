@@ -510,6 +510,18 @@ a.close {
 details {
     border: 1px solid $color_primary25;
     background: $color_primary5;
+    margin: 1em 0;
     padding: 5px 10px;
     border-radius: 4px;
+
+    > summary:first-of-type {
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+    &[open] > summary:first-of-type {
+        margin-bottom: 5px;
+        padding-bottom: 5px;
+        border-bottom: 1px solid $color_primary25;
+    }
 }
