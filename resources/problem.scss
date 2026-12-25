@@ -212,6 +212,7 @@ ul.problem-list {
 #problem_submit {
     width: 100%;
     box-sizing: border-box;
+    overflow: hidden;
 
     .button {
         display: inline-block !important;
@@ -223,9 +224,19 @@ ul.problem-list {
     }
 
     #submit-wrapper {
-        margin-top: 0.7em;
+        #editor {
+            margin: 0 -10px;
 
-        #editor, #language {
+            &:first-child {
+                margin-top: -5px;
+            }
+
+            .django-ace-widget {
+                max-width: 100%;
+            }
+        }
+
+        #language {
             margin-top: 4px;
         }
 
