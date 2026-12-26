@@ -246,55 +246,43 @@ ul.pagination {
     padding-left: 0;
     margin: 0;
 
-    > {
-        li {
-            display: inline;
+    > li {
+        display: inline;
 
-            &:first-child > {
-                a, span {
-                    margin-left: 0;
-                    border-top-left-radius: $widget_border_radius;
-                    border-bottom-left-radius: $widget_border_radius;
-                }
-            }
-
-            &:last-child > {
-                a, span {
-                    border-top-right-radius: $widget_border_radius;
-                    border-bottom-right-radius: $widget_border_radius;
-                }
-            }
-
-            > {
-                a, span {
-                    position: relative;
-                    float: left;
-                    padding: 4px 12px;
-                    line-height: 1.42857;
-                    text-decoration: none;
-                    color: $color_primary0;
-                    background-color: $color_primary75;
-                    border: 1px solid $color_primary50;
-                    margin-left: -1px;
-                }
-            }
+        &:first-child > a, &:first-child > span {
+            margin-left: 0;
+            border-top-left-radius: $widget_border_radius;
+            border-bottom-left-radius: $widget_border_radius;
         }
 
-        .disabled-page > {
-            a, span {
-                color: $color_primary50;
-            }
+        &:last-child > a, &:last-child > span {
+            border-top-right-radius: $widget_border_radius;
+            border-bottom-right-radius: $widget_border_radius;
         }
 
-        .active-page > {
-            a, span {
-                z-index: 2;
-                color: #fff;
-                background-color: $highlight_blue;
-                border-color: transparent;
-                cursor: default;
-            }
+        > a, > span {
+            position: relative;
+            float: left;
+            padding: 4px 12px;
+            line-height: 1.42857;
+            text-decoration: none;
+            color: $color_primary0;
+            background-color: $color_primary75;
+            border: 1px solid $color_primary50;
+            margin-left: -1px;
         }
+    }
+
+    > .disabled-page > a, > .disabled-page > span {
+        color: $color_primary50;
+    }
+
+    > .active-page > a, > .active-page > span {
+        z-index: 2;
+        color: #fff;
+        background-color: $highlight_blue;
+        border-color: transparent;
+        cursor: default;
     }
 }
 
