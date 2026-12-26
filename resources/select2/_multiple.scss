@@ -21,9 +21,7 @@
 
         .select2-selection__placeholder {
             color: $color_primary50;
-
             margin-top: 5px;
-
             float: left;
         }
 
@@ -38,13 +36,10 @@
         .select2-selection__choice {
             background-color: $color_primary10;
             color: $color_primary100;
-
             border: 1px solid $color_primary33;
             border-radius: 4px;
             cursor: default;
-
             float: left;
-
             margin-right: 5px;
             margin-top: 5px;
             padding: 0 5px;
@@ -53,10 +48,8 @@
         .select2-selection__choice__remove {
             color: $color_primary50;
             cursor: pointer;
-
             display: inline-block;
             font-weight: bold;
-
             margin-right: 2px;
 
             &:hover {

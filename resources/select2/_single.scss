@@ -23,27 +23,20 @@
 
         .select2-selection__arrow {
             height: 26px;
-
             position: absolute;
-
             top: 1px;
             right: 1px;
-
             width: 20px;
 
             b {
                 border-color: $color_primary50 transparent transparent transparent;
                 border-style: solid;
                 border-width: 5px 4px 0 4px;
-
                 height: 0;
                 left: 50%;
-
                 margin-left: -4px;
                 margin-top: -2px;
-
                 position: absolute;
-
                 top: 50%;
                 width: 0;
             }

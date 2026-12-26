@@ -16,7 +16,7 @@
         color: #5c5954;
 
         a {
-            color: #FFF;
+            color: #fff;
         }
     }
 
@@ -67,9 +67,6 @@
 
 #nav-container {
     background: #3b3b3b;
-
-    // opacity: 0.77
-    // filter: alpha(opacity=77)
     height: 100%;
 }
 
@@ -87,7 +84,7 @@ nav {
 
         li {
             display: inline-block;
-            color: #FFF;
+            color: #fff;
             text-transform: uppercase;
             position: relative;
 
@@ -106,22 +103,22 @@ nav {
                 display: inline-block;
                 text-decoration: none;
                 vertical-align: middle;
-                color: #FFF;
+                color: #fff;
                 padding: 13px 7px;
                 height: 18px;
 
                 &:link {
-                    color: #FFF;
+                    color: #fff;
                 }
 
                 &:hover {
-                    color: #FFF;
+                    color: #fff;
                     background: rgba(255, 255, 255, 0.25);
                     margin: 0;
                 }
 
                 &.active {
-                    color: #FFF;
+                    color: #fff;
                     background: $highlight_blue;
                 }
 
@@ -209,7 +206,7 @@ nav {
         display: block;
         line-height: 26px;
         font-size: 2em;
-        color: #FFF;
+        color: #fff;
         padding: 0 0.25em;
         margin: 4px 0.25em;
         white-space: nowrap;

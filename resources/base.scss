@@ -29,8 +29,6 @@ a {
 
 img {
     max-width: 100%;
-
-    // height: auto
 }
 
 .full {
@@ -158,9 +156,7 @@ hr {
 }
 
 #content {
-    margin: 52px auto auto;
-
-    // Header
+    margin: 52px auto auto;  // below the navigation bar
     width: 90%;
     height: 100%;
     min-height: 25em;
@@ -294,15 +290,9 @@ noscript #noscript {
     background: $color_pageBg;
 }
 
-// border-bottom: 1px solid rgb(204, 204, 204)
-// border-bottom-left-radius: 4px
-// border-bottom-right-radius: 4px
-
 #content-body {
-    padding-bottom: 4em;
+    padding-bottom: 4em;  // room for the footer
 }
-
-// Offset the footer
 
 .title-line-action {
     float: right;
@@ -319,7 +309,7 @@ math {
     }
 }
 
-@media(max-width: 1498px) {
+@media (max-width: 1498px) {
     #page-container {
         border-left: none;
         border-right: none;
