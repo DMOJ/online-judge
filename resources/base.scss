@@ -333,4 +333,17 @@ math {
         width: auto;
         padding: 0 5px;
     }
+
+    #content-body {
+        padding-bottom: 1em;
+    }
+
+    // The footer has more lines there, so it needs its own space. `sticky` only moves it to the end of short pages.
+    footer {
+        position: sticky;
+        top: 100vh;
+        bottom: auto;
+        height: auto;
+        padding-bottom: 5px;
+    }
 }
