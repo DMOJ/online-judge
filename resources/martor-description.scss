@@ -2,9 +2,9 @@
 @use "base-description";
 
 form .martor-preview {
-    @include base-description.content-description;
-
-    min-height: 400px;
+    @include base-description.content-description {
+        min-height: 400px;
+    }
 
     ul li {
         list-style: unset !important;
