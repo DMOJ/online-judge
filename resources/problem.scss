@@ -264,7 +264,7 @@ ul.problem-list {
     .select2-results__option {
         color: $color_problem_submit_select2 !important;
         background: $color_primary0 !important;
-        padding: 4px 0px;
+        padding: 4px 0;
         break-inside: avoid-column;
     }
 
@@ -289,7 +289,7 @@ ul.problem-list {
 
     #result-version-info {
         border-bottom: 1px solid $color_primary50;
-        margin: 0px 1em;
+        margin: 0 1em;
         color: $color_problem_submit_select2;
         font-weight: 600;
         padding: 0.2em 0;

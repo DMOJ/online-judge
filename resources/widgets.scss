@@ -196,8 +196,7 @@ textarea {
     }
 
     > ul {
-        margin: 0;
-        margin-bottom: -1px;
+        margin: 0 0 -1px;
         padding: 0;
         list-style: outside none none;
         display: flex;
@@ -382,8 +381,7 @@ a.close {
 .sidebox {
     border-top-left-radius: $widget_border_radius;
     border-top-right-radius: $widget_border_radius;
-    padding: 0 5px !important;
-    padding-bottom: 1.5em !important;
+    padding: 0 5px 1.5em !important;
 }
 
 .sidebox > h3 {

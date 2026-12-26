@@ -77,8 +77,7 @@ form .martor-preview {
 }
 
 .martor-toolbar {
-    padding: 0 0.85714286em !important;
-    padding-bottom: 4px !important;
+    padding: 0 0.85714286em 4px !important;
 
     .ui.icon .markdown-image-upload {
         position: relative;
@@ -91,8 +90,7 @@ form .martor-preview {
             min-width: 100%;
             min-height: 100%;
             font-size: 25px;
-            padding: 0;
-            padding-left: 35px;
+            padding: 0 0 0 35px;
             text-align: right;
             filter: alpha(opacity=0);
             opacity: 0;
