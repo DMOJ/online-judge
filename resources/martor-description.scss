@@ -20,10 +20,6 @@ form .martor-preview {
     }
 }
 
-.main-martor-fullscreen {
-    z-index: $z_markdown_editor !important;
-}
-
 .section-martor {
     div[data-tab^="editor-tab-"] {
         padding: 0;
@@ -119,7 +115,7 @@ form .martor-preview {
 .main-martor-fullscreen {
     background: $color_primary0;
     position: fixed;
-    z-index: 999;
+    z-index: $z_markdown_editor !important;
     max-height: 100%;
     height: 100%;
     width: 100%;

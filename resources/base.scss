@@ -12,6 +12,8 @@
 
 a {
     color: $color_link75;
+    text-decoration: none;
+    display: inline;
 
     &:hover {
         color: $color_link100;
@@ -64,6 +66,7 @@ hr {
     font-style: italic;
     border-bottom: 1px solid $color_primary25;
     padding: 0;
+    color: rgba(0, 0, 0, 0.2);
 }
 
 .dashed {
@@ -93,6 +96,10 @@ footer {
     width: 100%;
     position: absolute;
     bottom: 0;
+    text-align: center;
+    height: 40px;
+    border-top: 1px solid $color_primary25;
+    background: $color_primary10;
 }
 
 body {
@@ -146,10 +153,6 @@ h4 {
     margin: 0;
 }
 
-hr {
-    color: rgba(0, 0, 0, 0.2);
-}
-
 #content {
     margin: 52px auto auto;  // below the navigation bar
     width: 90%;
@@ -162,21 +165,9 @@ hr {
     }
 }
 
-footer {
-    text-align: center;
-    height: 40px;
-    border-top: 1px solid $color_primary25;
-    background: $color_primary10;
-}
-
 html {
     position: relative;
     height: 100%;
-}
-
-a {
-    text-decoration: none;
-    display: inline;
 }
 
 noscript #noscript {
