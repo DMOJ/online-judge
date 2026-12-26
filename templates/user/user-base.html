@@ -37,10 +37,10 @@
                 <a href="{{ url('all_user_submissions', user.user.username) }}">{{ _('View submissions') }}</a>
             </div>
 
-            {% if ratings %}
+            {% if rating %}
                 <br>
                 <div><b>
-                    {%- trans trimmed counter=ratings|length %}
+                    {%- trans trimmed counter=contests %}
                         {{ counter }} contest written
                     {% pluralize %}
                         {{ counter }} contests written
