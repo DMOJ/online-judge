@@ -245,11 +245,11 @@ form.contest-join-pseudotab {
 
     .pretest-full-score, .pretest-full-score a {
         font-weight: bold;
-        color: #2980b9;
+        color: $highlight_blue;
     }
 
     .pretest-partial-score, .pretest-partial-score a {
-        color: #2980b9;
+        color: $highlight_blue;
     }
 
     .pretest-failed-score, .pretest-failed-score a {

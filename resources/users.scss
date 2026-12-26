@@ -16,7 +16,7 @@ tr:target {
 
 .user-search-image {
     vertical-align: middle;
-    border-radius: 4px;
+    border-radius: $widget_border_radius;
 }
 
 .user-search-name {
@@ -118,7 +118,7 @@ tr:target {
 
 img.user-gravatar {
     display: block;
-    border-radius: 4px;
+    border-radius: $widget_border_radius;
     background-color: white;
 }
 

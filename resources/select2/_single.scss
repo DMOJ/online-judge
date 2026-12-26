@@ -4,7 +4,7 @@
     .select2-selection--single {
         background-color: $color_primary0;
         border: 1px solid $color_primary33;
-        border-radius: 4px;
+        border-radius: $widget_border_radius;
 
         .select2-selection__rendered {
             color: $color_primary75;

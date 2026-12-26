@@ -66,7 +66,7 @@
 }
 
 #nav-container {
-    background: #3b3b3b;
+    background: $color_navbar;
     height: 100%;
 }
 
@@ -133,14 +133,14 @@ nav {
                 left: 5px;
                 display: none;
                 color: #fff;
-                background: #3b3b3b;
+                background: $color_navbar;
                 margin: 0 !important;
                 box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.4);
 
                 li {
                     &:first-child {
                         a.active {
-                            border-top: 1px solid #3b3b3b;
+                            border-top: 1px solid $color_navbar;
                         }
                     }
                 }
@@ -225,7 +225,7 @@ nav {
         margin: 0;
         position: fixed;
         top: 36px;
-        background: #3b3b3b;
+        background: $color_navbar;
         bottom: 0;
         width: 8em;
         left: 0;
