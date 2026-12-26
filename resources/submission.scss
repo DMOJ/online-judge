@@ -7,7 +7,7 @@
 }
 
 #submissions-table {
-    background: rgba($color_primary100, .01);
+    background: rgba($color_primary100, 0.01);
 }
 
 .submissions-status-table {
@@ -171,7 +171,7 @@ label[for="language"], label[for="status"] {
     padding-top: 0;
 }
 
-@media(max-width: 700px) {
+@media (max-width: 700px) {
     .sub-main {
         padding-left: 10px !important;
         flex-direction: column !important;
@@ -279,7 +279,7 @@ label[for="language"], label[for="status"] {
         padding-bottom: 3px;
         padding-top: 3px;
         border: 1px solid #2980b9;
-        border-left-width: .5em;
+        border-left-width: 0.5em;
         border-radius: 4px;
         color: $color_primary75;
     }
@@ -317,7 +317,7 @@ label[for="language"], label[for="status"] {
 }
 
 .case-_AC {
-    color: #BBCC00;
+    color: #bc0;
     font-weight: bold;
 }
 

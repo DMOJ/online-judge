@@ -19,7 +19,6 @@ tr:target {
     border-radius: 4px;
 }
 
-
 .user-search-name {
     vertical-align: middle;
     padding-left: 0.5em;
@@ -45,7 +44,7 @@ tr:target {
     }
 
     tr {
-        transition: background-color linear .2s;
+        transition: background-color linear 0.2s;
 
         &:hover {
             background: rgba($color_primary100, 0.05);
@@ -189,7 +188,7 @@ img.user-gravatar {
     color: white;
     padding: 3px;
     border-radius: 3px;
-    transition: all .1s ease;
+    transition: all 0.1s ease;
     pointer-events: none;
     transform: translate(-50%, 0);
 
