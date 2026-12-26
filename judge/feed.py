@@ -2,6 +2,7 @@ from django.conf import settings
 from django.contrib.auth.models import AnonymousUser
 from django.contrib.syndication.views import Feed
 from django.core.cache import cache
+from django.template.defaultfilters import truncatechars_html
 from django.utils import timezone
 from django.utils.feedgenerator import Atom1Feed
 
@@ -24,7 +25,7 @@ class ProblemFeed(Feed):
         key = 'problem_feed:%d' % problem.id
         desc = cache.get(key)
         if desc is None:
-            desc = str(markdown(problem.description, 'problem'))[:500] + '...'
+            desc = truncatechars_html(markdown(problem.description, 'problem'), 500)
             cache.set(key, desc, 86400)
         return desc
 
