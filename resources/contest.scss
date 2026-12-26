@@ -151,6 +151,37 @@
     position: relative;
 }
 
+.contest-tag-hidden {
+    background-color: black;
+    color: white;
+}
+
+.contest-tag-organization {
+    background-color: #ccc;
+
+    a {
+        color: black;
+    }
+}
+
+.contest-tag-class {
+    background-color: #0cf;
+
+    a {
+        color: black;
+    }
+}
+
+.contest-tag-private {
+    background-color: #666;
+    color: white;
+}
+
+.contest-tag-rated {
+    background-color: #e54c14;
+    color: white;
+}
+
 .contest-list-title {
     font-size: 18px;
     font-weight: 600;
