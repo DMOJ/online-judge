@@ -28,8 +28,8 @@ from reversion import revisions
 
 from judge.comments import CommentedDetailView
 from judge.forms import ProblemCloneForm, ProblemPointsVoteForm, ProblemSubmitForm
-from judge.models import ContestSubmission, Judge, Language, Problem, ProblemGroup, ProblemPointsVote, \
-    ProblemTranslation, ProblemType, RuntimeVersion, Solution, Submission, SubmissionSource
+from judge.models import ContestSubmission, Judge, Language, LanguageLimit, Problem, ProblemGroup, \
+    ProblemPointsVote, ProblemTranslation, ProblemType, RuntimeVersion, Solution, Submission, SubmissionSource
 from judge.utils.diggpaginator import DiggPaginator
 from judge.utils.opengraph import generate_opengraph
 from judge.utils.pdfoid import PDF_RENDERING_ENABLED, render_pdf
@@ -788,7 +788,7 @@ class ProblemClone(ProblemMixin, PermissionRequiredMixin, TitleMixin, SingleObje
         problem = self.object
 
         languages = problem.allowed_languages.all()
-        language_limits = problem.language_limits.all()
+        language_limits = list(problem.language_limits.all())
         organizations = problem.organizations.all()
         types = problem.types.all()
         old_code = problem.code
@@ -798,13 +798,17 @@ class ProblemClone(ProblemMixin, PermissionRequiredMixin, TitleMixin, SingleObje
         problem.ac_rate = 0
         problem.user_count = 0
         problem.code = form.cleaned_data['code']
-        with revisions.create_revision(atomic=True):
+        with revisions.create_revision(atomic=True, manage_manually=True):
             problem.save()
             problem.authors.add(self.request.profile)
             problem.allowed_languages.set(languages)
-            problem.language_limits.set(language_limits)
+            for limit in language_limits:
+                limit.problem = problem
+                limit.pk = None
+            LanguageLimit.objects.bulk_create(language_limits)
             problem.organizations.set(organizations)
             problem.types.set(types)
+            revisions.add_to_revision(problem)
             revisions.set_user(self.request.user)
             revisions.set_comment(_('Cloned problem from %s') % old_code)
 
