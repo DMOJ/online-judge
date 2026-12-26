@@ -266,10 +266,7 @@ label[for="language"], label[for="status"] {
     .case-row td:nth-child(3) {
         padding-right: 0;
         text-align: right;
-    }
-
-    .case-row td:nth-child(3) span {
-        float: right;
+        white-space: nowrap;
     }
 
     .case-row td:nth-child(4) {
