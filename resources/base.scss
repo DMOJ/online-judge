@@ -190,7 +190,7 @@ noscript #noscript {
     left: 0;
     right: 0;
     position: fixed;
-    z-index: 100;
+    z-index: $z_announcement;
 }
 
 #announcement {
@@ -203,7 +203,7 @@ noscript #noscript {
     max-width: 30%;
     position: fixed;
     border-radius: $widget_border_radius;
-    z-index: 100;
+    z-index: $z_announcement;
     bottom: -4px;
     right: -4px;
     padding: 5px 6px 6px 5px;
@@ -243,7 +243,7 @@ noscript #noscript {
     border-left: 5px dotted white;
     border-radius: 0 $widget_border_radius $widget_border_radius 0;
     background: rgba(0, 0, 0, 0.77);
-    z-index: 100000;
+    z-index: $z_contest_timer;
     padding: 10px 12px;
     color: white;
     cursor: move;

@@ -20,7 +20,7 @@ form .martor-preview {
 }
 
 .main-martor-fullscreen {
-    z-index: 99999 !important;
+    z-index: $z_markdown_editor !important;
 }
 
 .section-martor {
