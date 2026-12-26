@@ -429,7 +429,8 @@ class ContestJoin(LoginRequiredMixin, ContestMixin, SingleObjectMixin, View):
                     contest=contest, user=profile, virtual=participation_type,
                 )
             except ContestParticipation.DoesNotExist:
-                if requires_access_code:
+                if requires_access_code and not (participation_type == SPECTATE and
+                                                 contest.has_completed_contest(request.user)):
                     raise ContestAccessDenied()
 
                 participation = ContestParticipation.objects.create(
