@@ -1,5 +1,13 @@
 @use "vars" as *;
 
+$ratings: (
+    newbie: $color_rating_newbie,
+    amateur: $color_rating_amateur,
+    expert: $color_rating_expert,
+    candidate-master: $color_rating_candidate_master,
+    master: $color_rating_master,
+);
+
 .admin a, .admin {
     color: $color_primary100 !important;
     font-weight: bold !important;
@@ -36,24 +44,10 @@ svg.rate-box {
         @include rate-svg-color($color_primary0);
     }
 
-    &.rate-newbie {
-        @include rate-svg-color($color_rating_newbie);
-    }
-
-    &.rate-amateur {
-        @include rate-svg-color($color_rating_amateur);
-    }
-
-    &.rate-expert {
-        @include rate-svg-color($color_rating_expert);
-    }
-
-    &.rate-candidate-master {
-        @include rate-svg-color($color_rating_candidate_master);
-    }
-
-    &.rate-master {
-        @include rate-svg-color($color_rating_master);
+    @each $rating, $color in $ratings {
+        &.rate-#{$rating} {
+            @include rate-svg-color($color);
+        }
     }
 
     &.rate-grandmaster, &.rate-target {
@@ -81,24 +75,10 @@ svg.rate-box {
     font-weight: normal;
 }
 
-.rate-newbie, .rate-newbie a {
-    color: $color_rating_newbie;
-}
-
-.rate-amateur, .rate-amateur a {
-    color: $color_rating_amateur;
-}
-
-.rate-expert, .rate-expert a {
-    color: $color_rating_expert;
-}
-
-.rate-candidate-master, .rate-candidate-master a {
-    color: $color_rating_candidate_master;
-}
-
-.rate-master, .rate-master a {
-    color: $color_rating_master;
+@each $rating, $color in $ratings {
+    .rate-#{$rating}, .rate-#{$rating} a {
+        color: $color;
+    }
 }
 
 .rate-grandmaster, .rate-grandmaster a, .rate-target, .rate-target a {

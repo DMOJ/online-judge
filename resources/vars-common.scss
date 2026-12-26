@@ -1,9 +1,26 @@
-$highlight_blue: #2980B9;
+$highlight_blue: #2980b9;
 $announcement_red: #ae0000;
+
+$color_navbar: #3b3b3b;
+$color_icon_good: #44ad41;
+$color_icon_bad: #de2121;
+
+$color_button_bottom: #265a88;
+$color_button_border: #245580;
+$color_button_close: #24710e;
+$color_button_reopen: #853011;
 
 $base_font_size: 14px;
 $widget_border_radius: 4px;
 
 $table_header_rounding: 4px;
+
+// What stays on top of the page, from back to front. Lists of Select2 have 1051, tooltips 1000000.
+$z_announcement: 100;
+$z_navbar: 500;
+$z_code_editor: 1000;
+$z_dialog: 1000;
+$z_markdown_editor: 99999;
+$z_contest_timer: 100000;
 
 $monospace-fonts: Consolas, "Andale Mono WT", "Andale Mono", "Lucida Console", "Lucida Sans Typewriter", "DejaVu Sans Mono", "Bitstream Vera Sans Mono", "Liberation Mono", "Nimbus Mono L", Monaco, "Courier New", Courier, monospace;

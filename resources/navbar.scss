@@ -16,7 +16,7 @@
         color: #5c5954;
 
         a {
-            color: #FFF;
+            color: #fff;
         }
     }
 
@@ -36,7 +36,7 @@
 
                 & > span {
                     font-size: 13px;
-                    padding: 10px 10px;
+                    padding: 10px;
                     display: block;
                     white-space: nowrap;
 
@@ -66,10 +66,7 @@
 }
 
 #nav-container {
-    background: #3b3b3b;
-
-    // opacity: 0.77
-    // filter: alpha(opacity=77)
+    background: $color_navbar;
     height: 100%;
 }
 
@@ -78,7 +75,7 @@ nav {
     top: 0;
     left: 0;
     right: 0;
-    z-index: 500;
+    z-index: $z_navbar;
 
     ul {
         margin: 0 0 0 -5px;
@@ -87,7 +84,7 @@ nav {
 
         li {
             display: inline-block;
-            color: #FFF;
+            color: #fff;
             text-transform: uppercase;
             position: relative;
 
@@ -106,22 +103,22 @@ nav {
                 display: inline-block;
                 text-decoration: none;
                 vertical-align: middle;
-                color: #FFF;
+                color: #fff;
                 padding: 13px 7px;
                 height: 18px;
 
                 &:link {
-                    color: #FFF;
+                    color: #fff;
                 }
 
                 &:hover {
-                    color: #FFF;
+                    color: #fff;
                     background: rgba(255, 255, 255, 0.25);
                     margin: 0;
                 }
 
                 &.active {
-                    color: #FFF;
+                    color: #fff;
                     background: $highlight_blue;
                 }
 
@@ -136,14 +133,14 @@ nav {
                 left: 5px;
                 display: none;
                 color: #fff;
-                background: #3b3b3b;
+                background: $color_navbar;
                 margin: 0 !important;
                 box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.4);
 
                 li {
                     &:first-child {
                         a.active {
-                            border-top: 1px solid #3b3b3b;
+                            border-top: 1px solid $color_navbar;
                         }
                     }
                 }
@@ -209,7 +206,7 @@ nav {
         display: block;
         line-height: 26px;
         font-size: 2em;
-        color: #FFF;
+        color: #fff;
         padding: 0 0.25em;
         margin: 4px 0.25em;
         white-space: nowrap;
@@ -228,7 +225,7 @@ nav {
         margin: 0;
         position: fixed;
         top: 36px;
-        background: #3b3b3b;
+        background: $color_navbar;
         bottom: 0;
         width: 8em;
         left: 0;
@@ -254,7 +251,7 @@ nav {
 
             ul {
                 left: 8em;
-                top: 0px;
+                top: 0;
 
                 &.show-list {
                     display: block;

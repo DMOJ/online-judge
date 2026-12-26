@@ -1,5 +1,34 @@
 @use "vars" as *;
 
+@mixin text-input {
+    padding: 4px 8px;
+    color: $color_primary75;
+    background: $color_primary0 none;
+    border: 1px solid $color_primary25;
+    border-radius: $widget_border_radius;
+    box-shadow: 0 1px 1px rgba($color_primary100, 0.075) inset;
+    transition: border-color 0.15s ease-in-out 0s, box-shadow 0.15s ease-in-out 0s;
+    box-sizing: border-box;
+    @content;
+
+    &:hover {
+        border-color: rgba(82, 168, 236, 0.8);
+        box-shadow: inset 0 1px 1px rgba($color_primary100, 0.075), 0 0 4px rgba(82, 168, 236, 0.6);
+    }
+
+    &:focus {
+        border-color: rgba(82, 168, 236, 0.8);
+        box-shadow: inset 0 1px 1px rgba($color_primary100, 0.075), 0 0 8px rgba(82, 168, 236, 0.6);
+        outline: 0;
+    }
+}
+
+@mixin colored-box($text, $background, $border) {
+    color: $text;
+    background-color: $background;
+    border-color: $border;
+}
+
 .social i {
     display: inline;
     font-size: 1.9em;
@@ -10,7 +39,7 @@
 }
 
 .tweet-this i {
-    color: #55ACEE;
+    color: #55acee;
 }
 
 .facebook-this i {
@@ -32,24 +61,23 @@
     font-weight: 400;
     line-height: 1.4;
     background: rgb(51, 122, 183) none repeat scroll 0 (0% / auto) padding-box border-box;
-    background: -webkit-linear-gradient(top, #337ab7 0, #265a88 100%) repeat-x;
-    background: linear-gradient(to bottom, #337ab7 0, #265a88 100%) repeat-x;
+    background: linear-gradient(to bottom, #337ab7 0, $color_button_bottom 100%) repeat-x;
     border-radius: $widget_border_radius;
     padding: 6px 12px;
     display: block;
-    border: 1px solid #245580;
+    border: 1px solid $color_button_border;
     text-align: center;
 
     // 4k hack
     font-size: $base_font_size;
 
     &:hover {
-        background: #265a88;
+        background: $color_button_bottom;
     }
 
     &:active {
-        border-color: #245580;
-        background: #265a88;
+        border-color: $color_button_border;
+        background: $color_button_bottom;
     }
 
     &.full {
@@ -71,28 +99,10 @@
 
 input {
     &[type=text], &[type=password], &[type=email], &[type=number] {
-        padding: 4px 8px;
-        color: $color_primary75;
-        background: $color_primary0 none;
-        border: 1px solid $color_primary25;
-        border-radius: $widget_border_radius;
-        box-shadow: 0 1px 1px rgba($color_primary100, 0.075) inset;
-        transition: border-color 0.15s ease-in-out 0s, box-shadow 0.15s ease-in-out 0s;
-        box-sizing: border-box;
-
-        // Need this explicitly because UA stylesheet for Chrome on 4k makes
-        // everything look bad otherwise (forces it to 9.3px)
-        font-size: $base_font_size;
-
-        &:hover {
-            border-color: rgba(82, 168, 236, 0.8);
-            box-shadow: inset 0 1px 1px rgba($color_primary100, 0.075), 0 0 4px rgba(82, 168, 236, 0.6);
-        }
-
-        &:focus {
-            border-color: rgba(82, 168, 236, 0.8);
-            box-shadow: inset 0 1px 1px rgba($color_primary100, 0.075), 0 0 8px rgba(82, 168, 236, 0.6);
-            outline: 0;
+        @include text-input {
+            // Need this explicitly because UA stylesheet for Chrome on 4k makes
+            // everything look bad otherwise (forces it to 9.3px)
+            font-size: $base_font_size;
         }
     }
 
@@ -118,25 +128,7 @@ input {
 }
 
 textarea {
-    padding: 4px 8px;
-    color: $color_primary75;
-    background: $color_primary0 none;
-    border: 1px solid $color_primary25;
-    border-radius: $widget_border_radius;
-    box-shadow: 0 1px 1px rgba($color_primary100, 0.075) inset;
-    transition: border-color 0.15s ease-in-out 0s, box-shadow 0.15s ease-in-out 0s;
-    box-sizing: border-box;
-}
-
-textarea:hover {
-    border-color: rgba(82, 168, 236, 0.8);
-    box-shadow: inset 0 1px 1px rgba($color_primary100, 0.075), 0 0 4px rgba(82, 168, 236, 0.6);
-}
-
-textarea:focus {
-    border-color: rgba(82, 168, 236, 0.8);
-    box-shadow: inset 0 1px 1px rgba($color_primary100, 0.075), 0 0 8px rgba(82, 168, 236, 0.6);
-    outline: 0;
+    @include text-input;
 }
 
 // Bootstrap-y copy button
@@ -204,8 +196,7 @@ textarea:focus {
     }
 
     > ul {
-        margin: 0;
-        margin-bottom: -1px;
+        margin: 0 0 -1px;
         padding: 0;
         list-style: outside none none;
         display: flex;
@@ -254,55 +245,43 @@ ul.pagination {
     padding-left: 0;
     margin: 0;
 
-    > {
-        li {
-            display: inline;
+    > li {
+        display: inline;
 
-            &:first-child > {
-                a, span {
-                    margin-left: 0;
-                    border-top-left-radius: $widget_border_radius;
-                    border-bottom-left-radius: $widget_border_radius;
-                }
-            }
-
-            &:last-child > {
-                a, span {
-                    border-top-right-radius: $widget_border_radius;
-                    border-bottom-right-radius: $widget_border_radius;
-                }
-            }
-
-            > {
-                a, span {
-                    position: relative;
-                    float: left;
-                    padding: 4px 12px;
-                    line-height: 1.42857;
-                    text-decoration: none;
-                    color: $color_primary0;
-                    background-color: $color_primary75;
-                    border: 1px solid $color_primary50;
-                    margin-left: -1px;
-                }
-            }
+        &:first-child > a, &:first-child > span {
+            margin-left: 0;
+            border-top-left-radius: $widget_border_radius;
+            border-bottom-left-radius: $widget_border_radius;
         }
 
-        .disabled-page > {
-            a, span {
-                color: $color_primary50;
-            }
+        &:last-child > a, &:last-child > span {
+            border-top-right-radius: $widget_border_radius;
+            border-bottom-right-radius: $widget_border_radius;
         }
 
-        .active-page > {
-            a, span {
-                z-index: 2;
-                color: #FFF;
-                background-color: $highlight_blue;
-                border-color: transparent;
-                cursor: default;
-            }
+        > a, > span {
+            position: relative;
+            float: left;
+            padding: 4px 12px;
+            line-height: 1.42857;
+            text-decoration: none;
+            color: $color_primary0;
+            background-color: $color_primary75;
+            border: 1px solid $color_primary50;
+            margin-left: -1px;
         }
+    }
+
+    > .disabled-page > a, > .disabled-page > span {
+        color: $color_primary50;
+    }
+
+    > .active-page > a, > .active-page > span {
+        z-index: 2;
+        color: #fff;
+        background-color: $highlight_blue;
+        border-color: transparent;
+        cursor: default;
     }
 }
 
@@ -325,21 +304,15 @@ ul.pagination {
 }
 
 .alert-info {
-    color: $color_info100;
-    background-color: $color_info25;
-    border-color: $color_info50;
+    @include colored-box($color_info100, $color_info25, $color_info50);
 }
 
 .alert-warning {
-    color: $color_warning100;
-    background-color: $color_warning25;
-    border-color: $color_warning50;
+    @include colored-box($color_warning100, $color_warning25, $color_warning50);
 }
 
 .alert-danger {
-    color: $color_danger100;
-    background-color: $color_danger25;
-    border-color: $color_danger50;
+    @include colored-box($color_danger100, $color_danger25, $color_danger50);
 }
 
 .alert-dismissable, .alert-dismissible {
@@ -359,7 +332,6 @@ ul.pagination {
     font-weight: 700;
     line-height: 1;
     color: $color_primary100;
-    filter: alpha(opacity=20);
     opacity: 0.2;
 }
 
@@ -378,7 +350,6 @@ a.close {
         color: #000;
         text-decoration: none;
         cursor: pointer;
-        filter: alpha(opacity=50);
         opacity: 0.5;
     }
 }
@@ -403,6 +374,12 @@ a.close {
     margin-top: 0.8em;
     padding-top: 0.5em;
     text-align: right;
+}
+
+.sidebox {
+    border-top-left-radius: $widget_border_radius;
+    border-top-right-radius: $widget_border_radius;
+    padding: 0 5px 1.5em !important;
 }
 
 .sidebox > h3 {
@@ -438,13 +415,6 @@ a.close {
     }
 }
 
-.sidebox {
-    border-top-left-radius: $widget_border_radius;
-    border-top-right-radius: $widget_border_radius;
-    padding: 0 5px !important;
-    padding-bottom: 1.5em !important;
-}
-
 .ws-closed {
     position: sticky;
     top: 42px;
@@ -476,33 +446,23 @@ a.close {
         border-radius: 5px;
 
         &.debug {
-            color: $color_primary75;
-            background-color: $color_primary10;
-            border-color: $color_primary25;
+            @include colored-box($color_primary75, $color_primary10, $color_primary25);
         }
 
         &.info {
-            color: $color_info100;
-            background-color: $color_info25;
-            border-color: $color_info50;
+            @include colored-box($color_info100, $color_info25, $color_info50);
         }
 
         &.success {
-            color: $color_success100;
-            background-color: $color_success25;
-            border-color: $color_success50;
+            @include colored-box($color_success100, $color_success25, $color_success50);
         }
 
         &.warning {
-            color: $color_warning100;
-            background-color: $color_warning25;
-            border-color: $color_warning50;
+            @include colored-box($color_warning100, $color_warning25, $color_warning50);
         }
 
         &.error {
-            color: $color_danger100;
-            background-color: $color_danger25;
-            border-color: $color_danger50;
+            @include colored-box($color_danger100, $color_danger25, $color_danger50);
         }
     }
 }
@@ -512,7 +472,7 @@ details {
     background: $color_primary5;
     margin: 1em 0;
     padding: 5px 10px;
-    border-radius: 4px;
+    border-radius: $widget_border_radius;
 
     > summary:first-of-type {
         font-weight: 600;

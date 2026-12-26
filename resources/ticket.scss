@@ -13,11 +13,11 @@ form#ticket-form {
 
 #ticket-list {
     .fa-check-circle-o {
-        color: #44AD41;
+        color: $color_icon_good;
     }
 
     .fa-exclamation-circle {
-        color: #DE2121;
+        color: $color_icon_bad;
     }
 }
 
@@ -53,11 +53,11 @@ div.ticket-title {
     }
 
     .fa-check-circle-o {
-        color: #44AD41;
+        color: $color_icon_good;
     }
 
     .fa-exclamation-circle {
-        color: #DE2121;
+        color: $color_icon_bad;
     }
 
     small {
@@ -129,11 +129,11 @@ div.ticket-title {
     display: block;
     width: 100%;
     background: linear-gradient(to bottom, #4bad00 0%, #278811 100%);
-    border-color: #24710e;
+    border-color: $color_button_close;
     font-weight: 600;
 
     &:hover {
-        background: #24710e;
+        background: $color_button_close;
     }
 }
 
@@ -141,11 +141,11 @@ div.ticket-title {
     display: block;
     width: 100%;
     background: linear-gradient(to bottom, #ff130f, #b03d17);
-    border-color: #853011;
+    border-color: $color_button_reopen;
     font-weight: 600;
 
     &:hover {
-        background: #853011;
+        background: $color_button_reopen;
     }
 }
 
