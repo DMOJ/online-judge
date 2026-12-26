@@ -7,7 +7,7 @@ from django.contrib.auth.mixins import LoginRequiredMixin
 from django.core.cache import cache
 from django.core.cache.utils import make_template_fragment_key
 from django.core.exceptions import PermissionDenied
-from django.db.models import Count, IntegerField, OuterRef, Q, Subquery, Value
+from django.db.models import Count, Exists, IntegerField, OuterRef, Q, Value
 from django.forms import Form, modelformset_factory
 from django.http import Http404, HttpResponsePermanentRedirect, HttpResponseRedirect
 from django.shortcuts import get_object_or_404
@@ -115,8 +115,8 @@ class OrganizationHome(OrganizationDetailView):
 
         classes = self.object.classes.filter(is_active=True)
         if self.request.user.is_authenticated:
-            classes = classes.annotate(joined=Subquery(
-                self.request.profile.classes.filter(id=OuterRef('id')).values('id'),
+            classes = classes.annotate(joined=Exists(
+                self.request.profile.classes.filter(id=OuterRef('id')),
             )).order_by('-joined', 'name')
         else:
             classes = classes.annotate(joined=Value(0, output_field=IntegerField()))
