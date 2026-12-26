@@ -1,15 +1,5 @@
 @use "vars" as *;
 
-@-ms-viewport {
-    min-width: 480px;
-    max-width: device-width;
-}
-
-@viewport {
-    min-width: 480px;
-    max-width: device-width;
-}
-
 a {
     color: $color_link75;
     text-decoration: none;
