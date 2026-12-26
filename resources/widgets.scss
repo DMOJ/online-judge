@@ -32,23 +32,23 @@
     font-weight: 400;
     line-height: 1.4;
     background: rgb(51, 122, 183) none repeat scroll 0 (0% / auto) padding-box border-box;
-    background: linear-gradient(to bottom, #337ab7 0, #265a88 100%) repeat-x;
+    background: linear-gradient(to bottom, #337ab7 0, $color_button_bottom 100%) repeat-x;
     border-radius: $widget_border_radius;
     padding: 6px 12px;
     display: block;
-    border: 1px solid #245580;
+    border: 1px solid $color_button_border;
     text-align: center;
 
     // 4k hack
     font-size: $base_font_size;
 
     &:hover {
-        background: #265a88;
+        background: $color_button_bottom;
     }
 
     &:active {
-        border-color: #245580;
-        background: #265a88;
+        border-color: $color_button_border;
+        background: $color_button_bottom;
     }
 
     &.full {
@@ -511,7 +511,7 @@ details {
     background: $color_primary5;
     margin: 1em 0;
     padding: 5px 10px;
-    border-radius: 4px;
+    border-radius: $widget_border_radius;
 
     > summary:first-of-type {
         font-weight: 600;

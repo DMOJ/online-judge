@@ -124,11 +124,11 @@ ul.problem-list {
 }
 
 .solved-problem-color {
-    color: #44ad41;
+    color: $color_icon_good;
 }
 
 .unsolved-problem-color {
-    color: #de2121;
+    color: $color_icon_bad;
 }
 
 .attempted-problem-color {
@@ -136,11 +136,11 @@ ul.problem-list {
 }
 
 .has-editorial-color {
-    color: #44ad41;
+    color: $color_icon_good;
 }
 
 .no-editorial-color {
-    color: #de2121;
+    color: $color_icon_bad;
 }
 
 .submissions-left {

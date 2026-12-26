@@ -30,20 +30,20 @@
     }
 
     &:first-child {
-        border-top-left-radius: 4px;
-        border-top-right-radius: 4px;
+        border-top-left-radius: $table_header_rounding;
+        border-top-right-radius: $table_header_rounding;
 
         .sub-result {
-            border-top-left-radius: 4px;
+            border-top-left-radius: $table_header_rounding;
         }
     }
 
     &:last-child {
-        border-bottom-left-radius: 4px;
-        border-bottom-right-radius: 4px;
+        border-bottom-left-radius: $table_header_rounding;
+        border-bottom-right-radius: $table_header_rounding;
 
         .sub-result {
-            border-bottom-left-radius: 4px;
+            border-bottom-left-radius: $table_header_rounding;
         }
     }
 
@@ -278,9 +278,9 @@ label[for="language"], label[for="status"] {
         padding-left: 1em;
         padding-bottom: 3px;
         padding-top: 3px;
-        border: 1px solid #2980b9;
+        border: 1px solid $highlight_blue;
         border-left-width: 0.5em;
-        border-radius: 4px;
+        border-radius: $widget_border_radius;
         color: $color_primary75;
     }
 
