@@ -175,6 +175,7 @@ form.contest-join-pseudotab {
 
 .contest-participation-operation {
     float: right;
+    padding: 0 5px;
 
     .fa {
         color: $color_primary75;
@@ -183,8 +184,6 @@ form.contest-join-pseudotab {
     a + a {
         padding-left: 1px;
     }
-
-    padding: 0 5px;
 }
 
 #ranking-table {
