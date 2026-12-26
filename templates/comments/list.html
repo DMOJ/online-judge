@@ -82,9 +82,11 @@
                                     <a href="#comment-{{ node.id }}" title="{{ _('Link') }}"
                                        class="comment-link"><i class="fa fa-link fa-fw"></i></a>
                                     {% if logged_in and not comment_lock %}
-                                        {% if perms.judge.change_comment %}
+                                        {% if not is_new_user and (perms.judge.change_comment or node.time > reply_cutoff) %}
                                             <a href="javascript:reply_comment({{ node.id }})"
                                                title="{{ _('Reply') }}"><i class="fa fa-reply fa-fw"></i></a>
+                                        {% endif %}
+                                        {% if perms.judge.change_comment %}
                                             <a data-featherlight="{{ url('comment_edit_ajax', node.id) }}"
                                                href="{{ url('comment_edit', node.id) }}" title="{{ _('Edit') }}"
                                                class="edit-link"><i class="fa fa-pencil fa-fw"></i></a>
@@ -96,10 +98,6 @@
                                             <a href="{{ url('admin:judge_comment_change', node.id) }}"
                                                title="{{ _('Admin') }}"><i class="fa fa-cog fa-fw"></i></a>
                                         {% else %}
-                                            {% if node.time > reply_cutoff %}
-                                                <a href="javascript:reply_comment({{ node.id }})"
-                                                   title="{{ _('Reply') }}"><i class="fa fa-reply fa-fw"></i></a>
-                                            {% endif %}
                                             {% if node.author.id == profile.id and not profile.mute %}
                                                 <a data-featherlight="{{ url('comment_edit_ajax', node.id) }}"
                                                    href="{{ url('comment_edit', node.id) }}" title="{{ _('Edit') }}"
