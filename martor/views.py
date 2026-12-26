@@ -32,7 +32,7 @@ def markdown_search_user(request):
     data = {}
     username = request.GET.get('username')
     if username is not None \
-            and username != '' \
+            and len(username) >= 3 \
             and ' ' not in username:
         users = User.objects.filter(username__icontains=username, is_active=True)
         if users:

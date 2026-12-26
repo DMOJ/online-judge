@@ -103,18 +103,12 @@
                     var curTokens = obj.value.split(/\s+/);
                     var lastToken = curTokens[curTokens.length - 1];
 
-                    var matches = true;
-                    var match_str = '[user:';
-                    for (var i = 0; i < match_str.length; i++) {
-                        matches &= match_str[i] == lastToken[i];
-                    }
-
-                    if (matches) {
-                        username = lastToken.replace(/([\[user:/\]/])/g, '');
+                    // The server only searches for three letters or more.
+                    if (prefix.length > 2 && lastToken.startsWith('[user:' + prefix)) {
                         $.ajax({
                             url: textareaId.data('search-users-url'),
                             data: {
-                                'username': username,
+                                'username': prefix,
                                 'csrfmiddlewaretoken': getCookie('csrftoken')
                             },
                             success: function (data) {
@@ -130,9 +124,13 @@
                                             meta: 'username' // this should return as text only.
                                         };
                                     }));
+                                } else {
+                                    callback(null, []);
                                 }
                             }// end success
                         });
+                    } else {
+                        callback(null, []);
                     }
                 }
             }
