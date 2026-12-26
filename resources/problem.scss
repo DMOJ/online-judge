@@ -212,7 +212,7 @@ ul.problem-list {
     overflow: hidden;
 
     .button {
-        display: inline-block !important;
+        display: inline-block;
         padding: 6px 12px;
     }
 
@@ -254,8 +254,8 @@ ul.problem-list {
     }
 
     .select2-results__option {
-        color: $color_problem_submit_select2 !important;
-        background: $color_primary0 !important;
+        color: $color_problem_submit_select2;
+        background: $color_primary0;
         padding: 4px 0;
         break-inside: avoid-column;
     }
@@ -270,7 +270,7 @@ ul.problem-list {
     }
 
     .select2-results__options {
-        overflow-y: visible !important;
+        overflow-y: visible;
     }
 
     .select2-results {

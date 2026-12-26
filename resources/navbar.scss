@@ -134,7 +134,7 @@ nav {
                 display: none;
                 color: #fff;
                 background: $color_navbar;
-                margin: 0 !important;
+                margin: 0;
                 box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.4);
 
                 li {
@@ -149,7 +149,7 @@ nav {
                     display: block;
 
                     a, button {
-                        padding: 8px 20px 8px 8px !important;
+                        padding: 8px 20px 8px 8px;
                         font-size: 0.8em;
                         line-height: 18px;
                         display: block;
@@ -169,7 +169,7 @@ nav {
             }
 
             &:hover > ul, &:active > ul, &:focus > ul {
-                display: block !important;
+                display: block;
             }
 
             &.home-nav-element a:hover {
@@ -281,7 +281,7 @@ nav {
             }
 
             ul {
-                left: 0 !important;
+                left: 0;
             }
         }
     }

@@ -224,7 +224,7 @@ form.contest-join-pseudotab {
     }
 
     .user-name a, .user-name form {
-        display: inline-block !important;
+        display: inline-block;
     }
 
     .rating-column {
@@ -257,7 +257,7 @@ form.contest-join-pseudotab {
     }
 
     .disqualified {
-        background-color: $color_contest_ranking_disqualified !important;
+        background-color: $color_contest_ranking_disqualified;
     }
 
     .full-score, .full-score a {
@@ -311,8 +311,8 @@ form.contest-join-pseudotab {
 
     .organization-column {
         display: none;
-        text-align: left !important;
-        border-right: none !important;
+        text-align: left;
+        border-right: none;
 
         a {
             color: $color_primary50;

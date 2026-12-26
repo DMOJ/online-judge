@@ -45,7 +45,7 @@ form .martor-preview {
 
     .ui.tabular.menu + .attached:not(.top).segment,
     .ui.tabular.menu + .attached:not(.top).segment + .attached:not(.top).segment {
-        width: auto !important;
+        width: auto;
     }
 
     .resizable .resizable-b {
@@ -100,7 +100,7 @@ form .martor-preview {
 .main-martor-fullscreen {
     background: $color_primary0;
     position: fixed;
-    z-index: $z_markdown_editor !important;
+    z-index: $z_markdown_editor;
     max-height: 100%;
     height: 100%;
     width: 100%;
@@ -161,7 +161,7 @@ form .enable-living {
 }
 
 body.overflow {
-    overflow: hidden !important;
+    overflow: hidden;
 }
 
 .button, input[type=submit], input[type=button], .submit-row input, a.button {
