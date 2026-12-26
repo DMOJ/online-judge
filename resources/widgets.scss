@@ -152,7 +152,7 @@ textarea {
 }
 
 // Bootstrap-y tabs
-.ul_tab_a_active {
+%active-tab {
     color: $color_primary100;
     // Cover up the bottom border of active tabs with this color
     background: $color_pageBg;
@@ -208,14 +208,14 @@ textarea {
             display: block;
 
             &.active > a, &.active > span {
-                @extend .ul_tab_a_active;
+                @extend %active-tab;
 
                 &:hover {
-                    @extend .ul_tab_a_active;
+                    @extend %active-tab;
                 }
 
                 &:focus {
-                    @extend .ul_tab_a_active;
+                    @extend %active-tab;
                 }
             }
 
