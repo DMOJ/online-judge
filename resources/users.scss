@@ -177,6 +177,10 @@ img.user-gravatar {
     margin-bottom: 0.2em;
 }
 
+#organization-table td:first-child {
+    overflow-wrap: anywhere;
+}
+
 #rating-chart {
     height: 400px;
     margin-top: 1em;

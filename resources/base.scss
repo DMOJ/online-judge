@@ -62,6 +62,7 @@ div {
 
 pre {
     white-space: pre-wrap;
+    overflow-wrap: break-word;
 }
 
 hr {
@@ -132,6 +133,8 @@ b {
 }
 
 h2 {
+    max-width: 100%;
+    overflow-wrap: break-word;
     font-weight: 400;
     font-size: 2em;
     border-radius: $widget_border_radius;

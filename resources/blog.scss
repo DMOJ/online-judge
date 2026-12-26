@@ -1,6 +1,7 @@
 @use "vars" as *;
 
 .blog-content {
+    overflow-wrap: break-word;
     padding-right: 0em;
     flex: 73.5%;
     vertical-align: top;
@@ -8,6 +9,14 @@
     .post {
         border-bottom: 2px solid $color_primary25;
         margin: 0.5em 1.4em;
+
+        .post-authors {
+            overflow-wrap: anywhere;
+        }
+
+        .summary {
+            overflow-x: auto;
+        }
 
         &:first-child {
             margin-top: 1.1em;
@@ -49,6 +58,8 @@
 }
 
 .blog-sidebox {
+    overflow-wrap: anywhere;
+
     ul {
         list-style: none;
         padding-left: 1em;
@@ -78,6 +89,7 @@
 @media (min-width: 800px) {
     .blog-content, .blog-sidebar {
         display: block !important;
+        min-width: 0;
     }
 
     .blog-content {

@@ -66,10 +66,23 @@ a.view-pdf {
     display: -webkit-flex;
     display: -ms-flexbox;
     display: flex;
+    flex-wrap: wrap;
 
     .spacer {
         display: inline-block;
         flex: 1 1 1px;
+    }
+
+    // Stays next to the state of the problem.
+    > a + h2 {
+        max-width: calc(100% - 1.1em);
+    }
+
+    .organization-tags {
+        align-self: center;
+        box-sizing: border-box;
+        max-width: 100%;
+        overflow-wrap: anywhere;
     }
 }
 

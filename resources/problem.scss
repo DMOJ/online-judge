@@ -113,6 +113,7 @@ ul.problem-list {
 
 .authors-value, .judges-value {
     padding-left: 1.5em;
+    overflow-wrap: anywhere;
 }
 
 .lang-name:after {
@@ -167,7 +168,6 @@ ul.problem-list {
     margin-right: 0.45em;
     position: relative;
     background-color: $color_primary25;
-    transform: translateY(+35%);
     display: inline-block;
 }
 
