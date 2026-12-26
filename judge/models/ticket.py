@@ -1,6 +1,7 @@
 from django.contrib.contenttypes.fields import GenericForeignKey
 from django.contrib.contenttypes.models import ContentType
 from django.db import models
+from django.urls import reverse
 from django.utils.translation import gettext_lazy as _
 
 from judge.models.profile import Profile
@@ -20,6 +21,9 @@ class Ticket(models.Model):
     object_id = models.PositiveIntegerField(verbose_name=_('linked item ID'))
     linked_item = GenericForeignKey()
     is_open = models.BooleanField(verbose_name=_('is ticket open?'), default=True)
+
+    def get_absolute_url(self):
+        return reverse('ticket', args=(self.id,))
 
     class Meta:
         verbose_name = _('ticket')
