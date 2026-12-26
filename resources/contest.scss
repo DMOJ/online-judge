@@ -175,6 +175,7 @@ form.contest-join-pseudotab {
 
 .contest-participation-operation {
     float: right;
+    padding: 0 5px;
 
     .fa {
         color: $color_primary75;
@@ -183,8 +184,6 @@ form.contest-join-pseudotab {
     a + a {
         padding-left: 1px;
     }
-
-    padding: 0 5px;
 }
 
 #ranking-table {
@@ -193,7 +192,7 @@ form.contest-join-pseudotab {
         position: relative;
     }
 
-    .userinfo a, .user-name a, .user-name form {
+    .user-name a, .user-name form {
         display: inline-block !important;
     }
 
@@ -215,11 +214,11 @@ form.contest-join-pseudotab {
 
     /* Make problem table headers green on hover */
     th a:hover {
-        color: #0F0;
+        color: #0f0;
     }
 
     .rank {
-        min-width: 2.5em
+        min-width: 2.5em;
     }
 
     .points {
@@ -246,11 +245,11 @@ form.contest-join-pseudotab {
 
     .pretest-full-score, .pretest-full-score a {
         font-weight: bold;
-        color: #2980b9;
+        color: $highlight_blue;
     }
 
     .pretest-partial-score, .pretest-partial-score a {
-        color: #2980b9;
+        color: $highlight_blue;
     }
 
     .pretest-failed-score, .pretest-failed-score a {

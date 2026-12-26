@@ -7,7 +7,7 @@
             text-align: left;
             padding: 0 1rem;
         }
-        
+
         // Numeric columns are center-aligned
         &.solved, &.points, &.ac-rate, &.editorial, &.users {
             padding: 0 10px;
@@ -17,7 +17,7 @@
             width: 100%; // Fill up all spare space with problem titles
         }
     }
-    
+
     th a {
         color: inherit;
     }
@@ -55,6 +55,11 @@
     .filter-form-group {
         margin-top: 5px;
     }
+
+    .form-label {
+        margin-top: 0.5em;
+        font-style: italic;
+    }
 }
 
 #content-right {
@@ -80,13 +85,13 @@ label[for="category"], label[for="type"] {
     display: block;
 }
 
-#category {
-    margin-top: 0.5em;
+#category, #types {
     width: 100%;
+    visibility: hidden;
 }
 
-#types {
-    width: 100%;
+#category {
+    margin-top: 0.5em;
 }
 
 span.type-tag {
@@ -123,24 +128,16 @@ ul.problem-list {
     margin-left: 1.5em;
 }
 
-.solved-problem-color {
-    color: #44AD41;
+.solved-problem-color, .has-editorial-color {
+    color: $color_icon_good;
 }
 
-.unsolved-problem-color {
-    color: #DE2121;
+.unsolved-problem-color, .no-editorial-color {
+    color: $color_icon_bad;
 }
 
 .attempted-problem-color {
     color: orange;
-}
-
-.has-editorial-color {
-    color: #44AD41;
-}
-
-.no-editorial-color {
-    color: #DE2121;
 }
 
 .submissions-left {
@@ -253,12 +250,14 @@ ul.problem-list {
     }
 
     .select2-results__message {
-        white-space: nowrap
+        white-space: nowrap;
     }
 
     .select2-results__option {
         color: $color_problem_submit_select2 !important;
         background: $color_primary0 !important;
+        padding: 4px 0;
+        break-inside: avoid-column;
     }
 
     .select2-results__option--highlighted {
@@ -270,21 +269,11 @@ ul.problem-list {
         color: $color_primary100 !important;
     }
 
-    .select2-results__option {
-        padding: 4px 0px;
-    }
-
     .select2-results__options {
         overflow-y: visible !important;
     }
 
-    .select2-results__option {
-        break-inside: avoid-column;
-    }
-
     .select2-results {
-        -webkit-columns: 10 7em;
-        -moz-columns: 10 7em;
         columns: 10 7em;
         padding-left: 1.5em;
         padding-top: 0.5em;
@@ -292,7 +281,7 @@ ul.problem-list {
 
     #result-version-info {
         border-bottom: 1px solid $color_primary50;
-        margin: 0px 1em;
+        margin: 0 1em;
         color: $color_problem_submit_select2;
         font-weight: 600;
         padding: 0.2em 0;
@@ -316,15 +305,6 @@ ul.problem-list {
     #problem-table tr .category {
         display: none;
     }
-}
-
-#category, #types {
-    visibility: hidden;
-}
-
-#filter-form .form-label {
-    margin-top: 0.5em;
-    font-style: italic;
 }
 
 #point-slider {

@@ -7,7 +7,7 @@
 }
 
 #submissions-table {
-    background: rgba($color_primary100, .01);
+    background: rgba($color_primary100, 0.01);
 }
 
 .submissions-status-table {
@@ -30,20 +30,20 @@
     }
 
     &:first-child {
-        border-top-left-radius: 4px;
-        border-top-right-radius: 4px;
+        border-top-left-radius: $table_header_rounding;
+        border-top-right-radius: $table_header_rounding;
 
         .sub-result {
-            border-top-left-radius: 4px;
+            border-top-left-radius: $table_header_rounding;
         }
     }
 
     &:last-child {
-        border-bottom-left-radius: 4px;
-        border-bottom-right-radius: 4px;
+        border-bottom-left-radius: $table_header_rounding;
+        border-bottom-right-radius: $table_header_rounding;
 
         .sub-result {
-            border-bottom-left-radius: 4px;
+            border-bottom-left-radius: $table_header_rounding;
         }
     }
 
@@ -171,7 +171,7 @@ label[for="language"], label[for="status"] {
     padding-top: 0;
 }
 
-@media(max-width: 700px) {
+@media (max-width: 700px) {
     .sub-main {
         padding-left: 10px !important;
         flex-direction: column !important;
@@ -231,10 +231,6 @@ label[for="language"], label[for="status"] {
     padding-left: 15px;
 }
 
-.source-wrap {
-    overflow-x: auto;
-}
-
 .statistics-table {
     .status {
         font-weight: bold;
@@ -247,8 +243,12 @@ label[for="language"], label[for="status"] {
 }
 
 #test-cases {
-    .toggle .fa {
-        margin-left: -1.28571em;
+    .toggle {
+        font-weight: normal;
+
+        .fa {
+            margin-left: -1.28571em;
+        }
     }
 
     .batch-cases {
@@ -278,24 +278,20 @@ label[for="language"], label[for="status"] {
         padding-left: 1em;
         padding-bottom: 3px;
         padding-top: 3px;
-        border: 1px solid #2980b9;
-        border-left-width: .5em;
-        border-radius: 4px;
+        border: 1px solid $highlight_blue;
+        border-left-width: 0.5em;
+        border-radius: $widget_border_radius;
         color: $color_primary75;
     }
 
     .case-output {
-        margin: 0;
-        margin-right: 1em;
+        margin: 0 1em 0 0;
+        word-wrap: anywhere;
     }
 
     table td {
         margin: 0;
         padding: 0 5px 0 0;
-    }
-
-    .toggle {
-        font-weight: normal;
     }
 
     .case-feedback {
@@ -305,10 +301,6 @@ label[for="language"], label[for="status"] {
     td.case-output + td.case-ext-feedback {
         width: 50%;
     }
-
-    .case-output {
-        word-wrap: anywhere;
-    }
 }
 
 .case-AC {
@@ -317,7 +309,7 @@ label[for="language"], label[for="status"] {
 }
 
 .case-_AC {
-    color: #BBCC00;
+    color: #bc0;
     font-weight: bold;
 }
 
@@ -346,6 +338,8 @@ label[for="language"], label[for="status"] {
 }
 
 .source-wrap {
+    overflow-x: auto;
+
     .line {
         position: relative;
     }

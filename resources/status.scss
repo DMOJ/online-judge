@@ -1,35 +1,25 @@
-.AB {
-    background-color: #CCC;
-    color: black;
-}
-
 .AC {
     background-color: #53f23f;
     color: green;
 }
 
 ._AC {
-    background-color: #DFFF00;
+    background-color: #dfff00;
     color: green;
 }
 
 .WA {
-    background-color: #CCC;
+    background-color: #ccc;
     color: #ef1b53;
 }
 
-.TLE, .MLE {
-    background-color: #CCC;
+.AB, .CE, .MLE, .TLE {
+    background-color: #ccc;
     color: black;
 }
 
-.OLE, .IR, .RTE, .OTH {
-    background-color: #FAB623;
-    color: black;
-}
-
-.CE {
-    background-color: #CCC;
+.IR, .OLE, .OTH, .RTE {
+    background-color: #fab623;
     color: black;
 }
 
@@ -38,7 +28,7 @@
     color: black;
 }
 
-.QU, .G {
+.G, .QU {
     background: white;
     color: black;
 }

@@ -102,14 +102,14 @@ a {
     }
 
     .comment .detail {
-        margin: 0px 15px 0px;
+        margin: 0 15px;
         width: 100%;
 
         .header {
             display: flex;
             flex-wrap: wrap;
             justify-content: space-between;
-            padding: 2px 0px;
+            padding: 2px 0;
             font-weight: normal;
             border-bottom: 1px $color_primary50 solid;
             color: $color_primary50;
