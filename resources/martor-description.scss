@@ -25,10 +25,6 @@ form .martor-preview {
         padding: 0;
     }
 
-    .markdown-selector.markdown-emoji {
-        display: none !important;
-    }
-
     .tab-martor-menu {
         flex-wrap: wrap;
     }
@@ -100,14 +96,6 @@ form .martor-preview {
     }
 }
 
-.emoji-loader-init {
-    min-height: 200px !important;
-}
-
-.insert-emoji {
-    cursor: pointer;
-}
-
 /* Full Screen Mode */
 .main-martor-fullscreen {
     background: $color_primary0;
@@ -129,10 +117,6 @@ form .martor-preview {
         height: 90%;
         position: relative;
     }
-}
-
-.marked-emoji {
-    max-width: 20px;
 }
 
 .martor {
