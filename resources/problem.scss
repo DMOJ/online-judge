@@ -7,7 +7,7 @@
             text-align: left;
             padding: 0 1rem;
         }
-        
+
         // Numeric columns are center-aligned
         &.solved, &.points, &.ac-rate, &.editorial, &.users {
             padding: 0 10px;
@@ -17,7 +17,7 @@
             width: 100%; // Fill up all spare space with problem titles
         }
     }
-    
+
     th a {
         color: inherit;
     }
@@ -124,11 +124,11 @@ ul.problem-list {
 }
 
 .solved-problem-color {
-    color: #44AD41;
+    color: $color_icon_good;
 }
 
 .unsolved-problem-color {
-    color: #DE2121;
+    color: $color_icon_bad;
 }
 
 .attempted-problem-color {
@@ -136,11 +136,11 @@ ul.problem-list {
 }
 
 .has-editorial-color {
-    color: #44AD41;
+    color: $color_icon_good;
 }
 
 .no-editorial-color {
-    color: #DE2121;
+    color: $color_icon_bad;
 }
 
 .submissions-left {
@@ -253,7 +253,7 @@ ul.problem-list {
     }
 
     .select2-results__message {
-        white-space: nowrap
+        white-space: nowrap;
     }
 
     .select2-results__option {
@@ -283,8 +283,6 @@ ul.problem-list {
     }
 
     .select2-results {
-        -webkit-columns: 10 7em;
-        -moz-columns: 10 7em;
         columns: 10 7em;
         padding-left: 1.5em;
         padding-top: 0.5em;
