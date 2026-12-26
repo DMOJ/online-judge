@@ -55,6 +55,11 @@
     .filter-form-group {
         margin-top: 5px;
     }
+
+    .form-label {
+        margin-top: 0.5em;
+        font-style: italic;
+    }
 }
 
 #content-right {
@@ -80,13 +85,13 @@ label[for="category"], label[for="type"] {
     display: block;
 }
 
-#category {
-    margin-top: 0.5em;
+#category, #types {
     width: 100%;
+    visibility: hidden;
 }
 
-#types {
-    width: 100%;
+#category {
+    margin-top: 0.5em;
 }
 
 span.type-tag {
@@ -259,6 +264,8 @@ ul.problem-list {
     .select2-results__option {
         color: $color_problem_submit_select2 !important;
         background: $color_primary0 !important;
+        padding: 4px 0px;
+        break-inside: avoid-column;
     }
 
     .select2-results__option--highlighted {
@@ -270,16 +277,8 @@ ul.problem-list {
         color: $color_primary100 !important;
     }
 
-    .select2-results__option {
-        padding: 4px 0px;
-    }
-
     .select2-results__options {
         overflow-y: visible !important;
-    }
-
-    .select2-results__option {
-        break-inside: avoid-column;
     }
 
     .select2-results {
@@ -314,15 +313,6 @@ ul.problem-list {
     #problem-table tr .category {
         display: none;
     }
-}
-
-#category, #types {
-    visibility: hidden;
-}
-
-#filter-form .form-label {
-    margin-top: 0.5em;
-    font-style: italic;
 }
 
 #point-slider {
