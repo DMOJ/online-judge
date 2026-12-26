@@ -1,32 +1,7 @@
 {% extends "base.html" %}
 
-{% block media %}
-    <style>
-        #problem-clone-panel {
-            position: relative;
-            margin: 5em auto auto -10em;
-            top: 40%;
-            left: 50%;
-        }
-
-        #problem-code-container {
-            margin: 0.5em 0;
-        }
-
-        #id_code {
-            width: 100%;
-        }
-
-        ul.errorlist {
-            list-style-type: none;
-            padding-left: 0;
-            text-align: center;
-        }
-    </style>
-{% endblock %}
-
 {% block body %}
-    <form id="problem-clone-panel" action="" method="post" class="form-area">
+    <form id="problem-clone-panel" action="" method="post" class="form-area clone-panel">
         {% csrf_token %}
         {% if form.errors %}
             <div id="form-errors">

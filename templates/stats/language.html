@@ -1,30 +1,22 @@
 {% extends "stats/base.html" %}
-{% block media %}
-    <style>
-        .chart {
-            margin: 10px 0;
-        }
-    </style>
-{% endblock %}
-
 {% block chart_body %}
     <h3>{{ _('Submission Statistics') }}</h3>
-    <div id="status-counts" class="chart">
+    <div id="status-counts" class="stats-chart">
         <canvas width="400" height="300"></canvas>
     </div>
 
     <h3>{{ _('Submissions by Language') }}</h3>
-    <div id="lang-all" class="chart">
+    <div id="lang-all" class="stats-chart">
         <canvas width="400" height="300"></canvas>
     </div>
 
     <h3>{{ _('AC Submissions by Language') }}</h3>
-    <div id="lang-ac" class="chart">
+    <div id="lang-ac" class="stats-chart">
         <canvas width="400" height="300"></canvas>
     </div>
 
     <h3>{{ _('Language AC Rate') }}</h3>
-    <div id="ac-rate" class="chart">
+    <div id="ac-rate" class="stats-chart">
         <canvas></canvas>
     </div>
 {% endblock %}
