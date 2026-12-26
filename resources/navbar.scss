@@ -27,6 +27,7 @@
     & > ul {
         display: block;
         margin: 0;
+        padding: 0;
 
         & > li {
             & > a {
@@ -54,7 +55,16 @@
             }
 
             & > ul {
-                left: 0;
+                $menu_width: 150px;
+                width: $menu_width;
+                left: clamp(100% - 100vw, 0px, 100% - $menu_width);
+
+                a, button {
+                    height: auto;
+                    line-height: 1.6;
+                    white-space: normal;
+                    word-break: break-word;
+                }
             }
         }
     }
@@ -273,7 +283,55 @@ nav {
 }
 
 @media not all and (max-width: 760px) {
+    #nav-container {
+        display: flex;
+    }
+
+    #user-links {
+        position: relative;
+        display: flex;
+        flex: 1;
+        justify-content: flex-end;
+        align-items: flex-start;
+        height: auto;
+        contain: size;
+
+        .anon {
+            flex: none;
+        }
+
+        & > ul {
+            display: flex;
+            min-width: 78px;
+
+            & > li {
+                min-width: 0;
+
+                & > a > span {
+                    display: flex;
+                    align-items: center;
+
+                    & > img {
+                        flex: none;
+                    }
+
+                    & > span {
+                        // Leaves space for the marks above and below letters.
+                        margin: -0.4em 0;
+                        padding: 0.4em 0;
+                        overflow: hidden;
+                        text-overflow: ellipsis;
+                    }
+                }
+            }
+        }
+    }
+
     #nav-list {
+        flex: none;
+        max-width: calc(100% + 5px);
+        box-sizing: border-box;
+
         li {
             &.home-menu-item {
                 display: none;
