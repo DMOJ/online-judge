@@ -332,7 +332,6 @@ ul.pagination {
     font-weight: 700;
     line-height: 1;
     color: $color_primary100;
-    filter: alpha(opacity=20);
     opacity: 0.2;
 }
 
@@ -351,7 +350,6 @@ a.close {
         color: #000;
         text-decoration: none;
         cursor: pointer;
-        filter: alpha(opacity=50);
         opacity: 0.5;
     }
 }
