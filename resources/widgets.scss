@@ -1,5 +1,34 @@
 @use "vars" as *;
 
+@mixin text-input {
+    padding: 4px 8px;
+    color: $color_primary75;
+    background: $color_primary0 none;
+    border: 1px solid $color_primary25;
+    border-radius: $widget_border_radius;
+    box-shadow: 0 1px 1px rgba($color_primary100, 0.075) inset;
+    transition: border-color 0.15s ease-in-out 0s, box-shadow 0.15s ease-in-out 0s;
+    box-sizing: border-box;
+    @content;
+
+    &:hover {
+        border-color: rgba(82, 168, 236, 0.8);
+        box-shadow: inset 0 1px 1px rgba($color_primary100, 0.075), 0 0 4px rgba(82, 168, 236, 0.6);
+    }
+
+    &:focus {
+        border-color: rgba(82, 168, 236, 0.8);
+        box-shadow: inset 0 1px 1px rgba($color_primary100, 0.075), 0 0 8px rgba(82, 168, 236, 0.6);
+        outline: 0;
+    }
+}
+
+@mixin colored-box($text, $background, $border) {
+    color: $text;
+    background-color: $background;
+    border-color: $border;
+}
+
 .social i {
     display: inline;
     font-size: 1.9em;
@@ -70,28 +99,10 @@
 
 input {
     &[type=text], &[type=password], &[type=email], &[type=number] {
-        padding: 4px 8px;
-        color: $color_primary75;
-        background: $color_primary0 none;
-        border: 1px solid $color_primary25;
-        border-radius: $widget_border_radius;
-        box-shadow: 0 1px 1px rgba($color_primary100, 0.075) inset;
-        transition: border-color 0.15s ease-in-out 0s, box-shadow 0.15s ease-in-out 0s;
-        box-sizing: border-box;
-
-        // Need this explicitly because UA stylesheet for Chrome on 4k makes
-        // everything look bad otherwise (forces it to 9.3px)
-        font-size: $base_font_size;
-
-        &:hover {
-            border-color: rgba(82, 168, 236, 0.8);
-            box-shadow: inset 0 1px 1px rgba($color_primary100, 0.075), 0 0 4px rgba(82, 168, 236, 0.6);
-        }
-
-        &:focus {
-            border-color: rgba(82, 168, 236, 0.8);
-            box-shadow: inset 0 1px 1px rgba($color_primary100, 0.075), 0 0 8px rgba(82, 168, 236, 0.6);
-            outline: 0;
+        @include text-input {
+            // Need this explicitly because UA stylesheet for Chrome on 4k makes
+            // everything look bad otherwise (forces it to 9.3px)
+            font-size: $base_font_size;
         }
     }
 
@@ -117,25 +128,7 @@ input {
 }
 
 textarea {
-    padding: 4px 8px;
-    color: $color_primary75;
-    background: $color_primary0 none;
-    border: 1px solid $color_primary25;
-    border-radius: $widget_border_radius;
-    box-shadow: 0 1px 1px rgba($color_primary100, 0.075) inset;
-    transition: border-color 0.15s ease-in-out 0s, box-shadow 0.15s ease-in-out 0s;
-    box-sizing: border-box;
-}
-
-textarea:hover {
-    border-color: rgba(82, 168, 236, 0.8);
-    box-shadow: inset 0 1px 1px rgba($color_primary100, 0.075), 0 0 4px rgba(82, 168, 236, 0.6);
-}
-
-textarea:focus {
-    border-color: rgba(82, 168, 236, 0.8);
-    box-shadow: inset 0 1px 1px rgba($color_primary100, 0.075), 0 0 8px rgba(82, 168, 236, 0.6);
-    outline: 0;
+    @include text-input;
 }
 
 // Bootstrap-y copy button
@@ -324,21 +317,15 @@ ul.pagination {
 }
 
 .alert-info {
-    color: $color_info100;
-    background-color: $color_info25;
-    border-color: $color_info50;
+    @include colored-box($color_info100, $color_info25, $color_info50);
 }
 
 .alert-warning {
-    color: $color_warning100;
-    background-color: $color_warning25;
-    border-color: $color_warning50;
+    @include colored-box($color_warning100, $color_warning25, $color_warning50);
 }
 
 .alert-danger {
-    color: $color_danger100;
-    background-color: $color_danger25;
-    border-color: $color_danger50;
+    @include colored-box($color_danger100, $color_danger25, $color_danger50);
 }
 
 .alert-dismissable, .alert-dismissible {
@@ -475,33 +462,23 @@ a.close {
         border-radius: 5px;
 
         &.debug {
-            color: $color_primary75;
-            background-color: $color_primary10;
-            border-color: $color_primary25;
+            @include colored-box($color_primary75, $color_primary10, $color_primary25);
         }
 
         &.info {
-            color: $color_info100;
-            background-color: $color_info25;
-            border-color: $color_info50;
+            @include colored-box($color_info100, $color_info25, $color_info50);
         }
 
         &.success {
-            color: $color_success100;
-            background-color: $color_success25;
-            border-color: $color_success50;
+            @include colored-box($color_success100, $color_success25, $color_success50);
         }
 
         &.warning {
-            color: $color_warning100;
-            background-color: $color_warning25;
-            border-color: $color_warning50;
+            @include colored-box($color_warning100, $color_warning25, $color_warning50);
         }
 
         &.error {
-            color: $color_danger100;
-            background-color: $color_danger25;
-            border-color: $color_danger50;
+            @include colored-box($color_danger100, $color_danger25, $color_danger50);
         }
     }
 }
