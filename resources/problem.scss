@@ -128,24 +128,16 @@ ul.problem-list {
     margin-left: 1.5em;
 }
 
-.solved-problem-color {
+.solved-problem-color, .has-editorial-color {
     color: $color_icon_good;
 }
 
-.unsolved-problem-color {
+.unsolved-problem-color, .no-editorial-color {
     color: $color_icon_bad;
 }
 
 .attempted-problem-color {
     color: orange;
-}
-
-.has-editorial-color {
-    color: $color_icon_good;
-}
-
-.no-editorial-color {
-    color: $color_icon_bad;
 }
 
 .submissions-left {

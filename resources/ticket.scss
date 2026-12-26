@@ -11,7 +11,7 @@ form#ticket-form {
     }
 }
 
-#ticket-list {
+#ticket-list, div.ticket-title {
     .fa-check-circle-o {
         color: $color_icon_good;
     }
@@ -50,14 +50,6 @@ div.ticket-title {
 
     .title {
         overflow-wrap: anywhere;
-    }
-
-    .fa-check-circle-o {
-        color: $color_icon_good;
-    }
-
-    .fa-exclamation-circle {
-        color: $color_icon_bad;
     }
 
     small {
