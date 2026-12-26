@@ -96,6 +96,10 @@ tr:target {
     display: inline-block;
 }
 
+.hide-solved-problems label {
+    vertical-align: middle;
+}
+
 .hide-solved-problems > span:before {
     content: "";
     position: absolute;

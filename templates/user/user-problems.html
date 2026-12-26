@@ -80,9 +80,9 @@
     {% if request.user.is_authenticated and request.user != user.user %}
         <div class="hide-solved-problems"><span>
             <form name="form" action="" method="get">
-                <input id="hide_solved" style="vertical-align:middle" onclick="form.submit()" type="checkbox"
+                <input id="hide_solved" onclick="form.submit()" type="checkbox"
                        name="hide_solved"{% if hide_solved %} checked{% endif %} value="1">
-                <label style="vertical-align:middle" for="hide_solved">{{ _("Hide problems I've solved") }}</label>
+                <label for="hide_solved">{{ _("Hide problems I've solved") }}</label>
             </form>
         </span></div>
     {% else %}
