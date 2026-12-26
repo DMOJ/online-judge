@@ -409,24 +409,26 @@ class ProblemList(QueryStringSortMixin, TitleMixin, SolvedProblemMixin, ListView
 
     def get_contest_queryset(self):
         queryset = self.profile.current_contest.contest.contest_problems.select_related('problem__group') \
-            .defer('problem__description').order_by('problem__code') \
+            .only('contest', 'problem__code', 'problem__name', 'problem__group__full_name', 'points', 'partial') \
             .annotate(user_count=Count('submission__participation', distinct=True)) \
             .annotate(i18n_translation=FilteredRelation(
                 'problem__translations', condition=Q(problem__translations__language=self.request.LANGUAGE_CODE),
             )).annotate(i18n_name=Coalesce(
                 F('i18n_translation__name'), F('problem__name'), output_field=CharField(),
             )).order_by('order')
+        if self.show_types:
+            queryset = queryset.prefetch_related('problem__types')
         return [{
-            'id': p['problem_id'],
-            'code': p['problem__code'],
-            'name': p['problem__name'],
-            'i18n_name': p['i18n_name'],
-            'group': {'full_name': p['problem__group__full_name']},
-            'points': p['points'],
-            'partial': p['partial'],
-            'user_count': p['user_count'],
-        } for p in queryset.values('problem_id', 'problem__code', 'problem__name', 'i18n_name',
-                                   'problem__group__full_name', 'points', 'partial', 'user_count')]
+            'id': p.problem_id,
+            'code': p.problem.code,
+            'name': p.problem.name,
+            'i18n_name': p.i18n_name,
+            'group': {'full_name': p.problem.group.full_name},
+            'points': p.points,
+            'partial': p.partial,
+            'user_count': p.user_count,
+            'types_list': p.problem.types_list if self.show_types else [],
+        } for p in queryset]
 
     @staticmethod
     def apply_full_text(queryset, query):
@@ -491,7 +493,7 @@ class ProblemList(QueryStringSortMixin, TitleMixin, SolvedProblemMixin, ListView
     def get_context_data(self, **kwargs):
         context = super(ProblemList, self).get_context_data(**kwargs)
         context['hide_solved'] = 0 if self.in_contest else int(self.hide_solved)
-        context['show_types'] = 0 if self.in_contest else int(self.show_types)
+        context['show_types'] = int(self.show_types)
         context['has_public_editorial'] = 0 if self.in_contest else int(self.has_public_editorial)
         context['full_text'] = 0 if self.in_contest else int(self.full_text)
         context['category'] = self.category
@@ -546,7 +548,10 @@ class ProblemList(QueryStringSortMixin, TitleMixin, SolvedProblemMixin, ListView
 
     def setup_problem_list(self, request):
         self.hide_solved = self.GET_with_session(request, 'hide_solved')
-        self.show_types = self.GET_with_session(request, 'show_types')
+        if self.in_contest:
+            self.show_types = not self.contest.hide_problem_tags
+        else:
+            self.show_types = self.GET_with_session(request, 'show_types')
         self.full_text = self.GET_with_session(request, 'full_text')
         self.has_public_editorial = self.GET_with_session(request, 'has_public_editorial')
 
