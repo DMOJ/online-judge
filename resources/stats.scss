@@ -1,0 +1,55 @@
+@use "vars" as *;
+
+.stats-charts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, max(420px, 34%)), 1fr));
+    gap: $page_gap;
+
+    > * {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+
+        > :last-child {
+            flex: 1;
+        }
+    }
+
+    .stats-pie {
+        margin: auto;
+    }
+}
+
+.stats-chart {
+    position: relative;
+    height: calc(var(--bars, 0) * 20px + 40px);
+    margin: 10px 0;
+}
+
+.stats-stacked {
+    height: calc(var(--bars) * 20px + 72px);
+}
+
+.stats-pie, .stats-beside-pie {
+    min-height: 260px;
+}
+
+.stats-pie {
+    max-width: 460px;
+    max-height: 340px;
+
+    canvas {
+        color: $color_primary100;
+    }
+
+    @media (max-width: 430px) {
+        height: calc(var(--bars, 0) * 12px + 240px);
+        max-height: none;
+    }
+}
+
+@media (max-width: $phone) {
+    .stats-beside-pie {
+        min-height: 0;
+    }
+}

@@ -1,77 +1,96 @@
 <script type="text/javascript" src="{{ static('libs/chart.js/Chart.js') }}"></script>
+<script type="text/javascript" src="{{ static('charts.js') }}"></script>
 <script type="text/javascript">
-    function draw_pie_chart(data, $chart) {
-        var ctx = $chart.find('canvas')[0].getContext('2d');
-        var chart = new Chart(ctx, {
-            type: 'pie',
+    function chart_font() {
+        const {defaultFontSize, defaultFontStyle, defaultFontFamily} = Chart.defaults.global;
+        return Chart.helpers.fontString(defaultFontSize, defaultFontStyle, defaultFontFamily);
+    }
+
+    function create_chart($chart, type, data, options, plugins) {
+        const canvas = $chart.css('--bars', data.labels.length).find('canvas')[0];
+        return new Chart(canvas, {
+            type: type,
             data: data,
-            options: {
-                maintainAspectRatio: false,
-                responsive: false,
-                animation: false,
-                legend: {
-                    position: 'right',
-                    labels: {
-                        fontColor: 'black',
-                        boxWidth: 20,
-                    },
+            options: Object.assign({maintainAspectRatio: false, animation: false}, options),
+            plugins: plugins,
+        });
+    }
+
+    function label_axis($chart, options) {
+        const $canvas = $chart.find('canvas'), ctx = $canvas[0].getContext('2d');
+        return Object.assign({
+            maxBarThickness: 16,
+            ticks: {
+                autoSkip: false,
+                callback: label => {
+                    ctx.font = chart_font();
+                    let text = label;
+                    for (let end = label.length; end > 0 && ctx.measureText(text).width > $canvas.width() * 0.4; end--) {
+                        text = label.slice(0, end).trim() + '…';
+                    }
+                    return text;
+                },
+            },
+        }, options);
+    }
+
+    function draw_pie_chart(data, $chart) {
+        const phone = matchMedia('(max-width: 430px)');
+        const position = () => phone.matches ? 'bottom' : 'right';
+        create_chart($chart, 'pie', data, {
+            onResize: chart => {
+                chart.options.legend.position = position();
+            },
+            legend: {
+                position: position(),
+                labels: {
+                    boxWidth: 20,
+                    fontColor: $chart.find('canvas').css('color'),
                 },
             },
         });
     }
 
     function draw_bar_chart(data, $chart) {
-        var ctx = $chart.find('canvas')[0].getContext('2d');
-        ctx.canvas.height = 20 * data.labels.length + 100;
-        var chart = new Chart(ctx, {
-            type: 'horizontalBar',
-            data: data,
-            options: {
-                maintainAspectRatio: false,
-                legend: {
-                    display: false,
-                },
-                tooltips: {
-                    callbacks: {
-                        label: function(tooltipItem, data) {
-                            return (Math.round(tooltipItem.value * 100) / 100) + '%';
-                        },
-                    },
-                },
-                scales: {
-                    xAxes: [{
-                        ticks: {
-                            min: 0,
-                        },
-                    }],
-                },
+        const percent = value => (Math.round(value * 10) / 10) + '%';
+        create_chart($chart, 'horizontalBar', data, {
+            layout: {padding: {right: 44}},
+            legend: {display: false},
+            tooltips: {callbacks: {label: item => percent(item.xLabel)}},
+            scales: {
+                xAxes: [{ticks: {min: 0, max: 100, callback: percent}}],
+                yAxes: [label_axis($chart)],
             },
-        });
+        }, [{
+            afterDatasetsDraw(chart) {
+                const ctx = chart.ctx;
+                ctx.save();
+                ctx.fillStyle = Chart.defaults.global.defaultFontColor;
+                ctx.font = chart_font();
+                ctx.textBaseline = 'middle';
+                chart.getDatasetMeta(0).data.forEach((bar, i) => {
+                    const {x, y} = bar.tooltipPosition();
+                    ctx.fillText(percent(data.datasets[0].data[i]), x + 4, y);
+                });
+                ctx.restore();
+            },
+        }]);
     }
 
     function draw_stacked_bar_chart(data, $chart) {
-        var ctx = $chart.find('canvas')[0].getContext('2d');
-        ctx.canvas.height = 20 * data.labels.length + 100;
-        var chart = new Chart(ctx, {
-            type: 'horizontalBar',
-            data: data,
-            options: {
-                maintainAspectRatio: false,
-                tooltips: {
-                    mode: 'index',
-                    intersect: false,
-                },
-                scales: {
-                    xAxes: [{
-                        stacked: true,
-                        ticks: {
-                            min: 0,
-                        },
-                    }],
-                    yAxes: [{
-                        stacked: true,
-                    }],
-                },
+        create_chart($chart, 'horizontalBar', data, {
+            legend: {
+                position: 'bottom',
+                labels: {boxWidth: 20},
+            },
+            tooltips: {
+                mode: 'index',
+                axis: 'y',
+                intersect: false,
+            },
+            scales: {
+                xAxes: [{stacked: true, ticks: {min: 0}}],
+                yAxes: [label_axis($chart, {stacked: true})],
             },
         });
     }

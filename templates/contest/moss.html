@@ -8,19 +8,6 @@
     {% include "contest/contest-tabs.html" %}
 {% endblock %}
 
-{% block content_media %}
-    <style>
-        .panes {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-        }
-        .pane {
-            padding: 20px;
-        }
-    </style>
-{% endblock %}
-
 {% block content_js_media %}
     <script type="text/javascript">
         $(function () {
@@ -33,57 +20,58 @@
         });
     </script>
 {% endblock %}
+
+{% block body_class %}parts{% endblock %}
+
 {% block body %}
     {% if has_results %}
-        <table class="table striped">
-            <thead>
-            <tr>
-                <th class="header">{{ _('Problem') }}</th>
-                {% for lang in languages %}
-                    <th class="header">{{ lang }}</th>
-                {% endfor %}
-            </tr>
-            </thead>
-            <tbody>
-                {% for problem, results in moss_results %}
-                    <tr id="problem-{{ problem.code }}">
-                        <td>
-                            <a href="{{ url('problem_detail', problem.code) }}">{{ problem.name }}</a>
-                        </td>
-                        {% for result in results %}
+        <div class="h-scrollable-table">
+            <table class="table striped text-first">
+                <thead>
+                <tr>
+                    <th class="header">{{ _('Problem') }}</th>
+                    {% for lang in languages %}
+                        <th class="header">{{ lang }}</th>
+                    {% endfor %}
+                </tr>
+                </thead>
+                <tbody>
+                    {% for problem, results in moss_results %}
+                        <tr id="problem-{{ problem.code }}">
                             <td>
-                                {% if result.submission_count %}
-                                    <a href="{{ result.url }}">{% trans trimmed count=result.submission_count %}
-                                        {{ count }} submission
-                                    {% pluralize %}
-                                        {{ count }} submissions
-                                    {% endtrans %}</a>
-                                {% else %}
-                                    {{ _('No submissions') }}
-                                {% endif %}
+                                <a href="{{ url('problem_detail', problem.code) }}">{{ problem.name }}</a>
                             </td>
-                        {% endfor %}
-                    </tr>
-                {% endfor %}
-            </tbody>
-        </table>
-    {% endif %}
-    <div class="panes">
-        <div class="pane">
-            <form method="post" action="{{ url('contest_moss', contest.key) }}">
-                {% csrf_token %}
-                <input type="submit" class="unselectable button full contest-moss" style="padding: 10px;"
-                       value="{% if has_results %} {{ _('Re-MOSS contest') }} {% else %} {{ _('MOSS contest') }} {% endif %}">
-            </form>
+                            {% for result in results %}
+                                <td>
+                                    {% if result.submission_count %}
+                                        <a href="{{ result.url }}">{% trans trimmed count=result.submission_count %}
+                                            {{ count }} submission
+                                        {% pluralize %}
+                                            {{ count }} submissions
+                                        {% endtrans %}</a>
+                                    {% else %}
+                                        {{ _('No submissions') }}
+                                    {% endif %}
+                                </td>
+                            {% endfor %}
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
         </div>
+    {% endif %}
+    <div class="form-submit-group">
+        <form method="post" action="{{ url('contest_moss', contest.key) }}">
+            {% csrf_token %}
+            <input type="submit" class="unselectable button full contest-moss"
+                   value="{% if has_results %} {{ _('Re-MOSS contest') }} {% else %} {{ _('MOSS contest') }} {% endif %}">
+        </form>
         {% if has_results %}
-            <div class="pane">
-                <form method="post" action="{{ url('contest_moss_delete', contest.key) }}">
-                    {% csrf_token %}
-                    <input type="submit" class="unselectable button full contest-moss-delete" style="padding: 10px;"
-                           value="{{ _('Delete MOSS results') }}">
-                </form>
-            </div>
+            <form method="post" action="{{ url('contest_moss_delete', contest.key) }}">
+                {% csrf_token %}
+                <input type="submit" class="unselectable button button-danger full contest-moss-delete"
+                       value="{{ _('Delete MOSS results') }}">
+            </form>
         {% endif %}
     </div>
 {% endblock %}
