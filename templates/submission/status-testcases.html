@@ -17,15 +17,15 @@
         {% if submission.error %}
             <h3>{{ _('Compilation Warnings') }}</h3>
             <pre>{{ submission.error|ansi2html }}</pre>
-            <hr class="half-hr"><br>
+            <hr class="half-hr">
         {% endif %}
         {% if is_pretest %}
             <h3>{{ _('Pretest Execution Results') }}</h3>
         {% else %}
             <h3>{{ _('Execution Results') }}</h3>
         {% endif %}
-        <br>
         {% if statuses or not submission.is_graded %}
+            <div class="case-statuses">
             {% for case in statuses %}
                 {% if case.status == "AC" %}
                     <span class="fa fa-check case-AC"></span>
@@ -43,40 +43,43 @@
             {% if not submission.is_graded %}
                 <span class="fa fa-spinner fa-pulse"></span>
             {% endif %}
-            <br><br>
+            </div>
         {% endif %}
         {% set test_case_id = counter() %}
+        {% if batches %}
+            <div class="case-list">
         {% for batch in batches %}
             {% if batch.id %}
-                <b>{{ _('Batch #%(id)d', id=test_case_id()) }}</b>
-                ({{ _('%(points)s/%(total)s points', points=batch.points|floatformat(0), total=batch.total|floatformat(0)) }})
-                <br>
+                <div class="batch-title">
+                    <b>{{ _('Batch #%(id)d', id=test_case_id()) }}</b>
+                    ({{ _('%(points)s/%(total)s points', points=batch.points|floatformat(0), total=batch.total|floatformat(0)) }})
+                </div>
                 <div class="batch-cases">
             {% endif %}
         <table class="submissions-status-table">{% for case in batch.cases %}
             {% set print_case_output = case.status != 'AC' and case.output and (prefix_length is none or prefix_length > 0) %}
             <tr id="{{ case.id }}" class="case-row toggle closed">
-                <td>
+                <td class="case-name">
                     {%- if print_case_output or case.extended_feedback -%}
                         <i class="fa fa-chevron-right fa-fw"></i>
                     {%- endif -%}
                     {%- if batch.id -%}
-                        <b>{{ _('Case #%(id)d:', id=loop.index) }}</b>
+                        {{ _('Case #%(id)d:', id=loop.index) }}
                     {%- elif is_pretest -%}
-                        <b>{{ _('Pretest #%(id)d:', id=test_case_id()) }}</b>
+                        {{ _('Pretest #%(id)d:', id=test_case_id()) }}
                     {%- else -%}
-                        <b>{{ _('Test case #%(id)d:', id=test_case_id()) }}</b>
+                        {{ _('Test case #%(id)d:', id=test_case_id()) }}
                     {%- endif -%}
                 </td>
 
-                <td>
+                <td class="case-verdict">
                     <span title="{{ case.long_status }}" class="case-{{ case.result_class }}">
                         {%- if case.status == 'SC' %}&mdash;{% else %}{{ case.status }}{% endif -%}
                     </span>
-                    {%- if case.feedback %}&nbsp;({{ case.feedback }}){% endif -%}
+                    {%- if case.feedback %} <span class="case-message">({{ case.feedback }})</span>{% endif -%}
                 </td>
 
-                <td>
+                <td class="case-time">
                     {%- if case.status != 'SC' -%}
                         {%- if case.status == 'TLE' -%}
                             [&gt;<span>{{ time_limit|floatformat(3) }}s,</span>
@@ -86,10 +89,10 @@
                     {%- endif -%}
                 </td>
 
-                <td>{% if case.status != 'SC' %}{{ case.memory|kbdetailformat }}]{% endif %}</td>
+                <td class="case-memory">{% if case.status != 'SC' %}{{ case.memory|kbdetailformat }}]{% endif %}</td>
 
                 {% if not batch.id %}
-                    <td>({{ case.points|floatformat(0) }}/{{ case.total|floatformat(0) }})</td>
+                    <td class="case-points">({{ case.points|floatformat(0) }}/{{ case.total|floatformat(0) }})</td>
                 {% endif %}
             </tr>
 
@@ -121,10 +124,10 @@
         </table>
 
         {% if batch.id %}</div>{% endif %}
-            <br>
         {% endfor %}
+            </div>
+        {% endif %}
         {% if submission.is_graded %}
-            <br>
             {% if submission.result != "AB" %}
                 <b>{{ _('Resources:') }}</b>
                 {% if submission.result == "TLE" %}

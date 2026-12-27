@@ -28,10 +28,10 @@
         <div>
             {{ link_user(submission.user) }}
             <br class="xs-br">
-            <span class="time">{{ relative_time(submission.date) }}</span>
+            <span class="time sub-time">{{ relative_time(submission.date) }}</span>
             {% if not request.in_contest and submission.contest_object_id %}
                 <a href="{{ url('contest_view', submission.contest_object.key) }}"
-                   class="submission-contest">
+                   class="grayed">
                     <i title="{{ submission.contest_object.name }}" class="fa fa-dot-circle-o"></i>
                 </a>
             {% endif %}
@@ -62,8 +62,8 @@
                         <i class="fa fa-refresh fa-fw"></i><span class="label">{{ _('rejudge') }}</span>
                     </a>
                 {% else %}
-                    <i class="fa fa-refresh fa-fw grey-icon"></i>
-                    <span class="label grey-label"
+                    <i class="fa fa-refresh fa-fw grayed"></i>
+                    <span class="label grayed"
                           title="{{ _('This submission has been locked, and cannot be rejudged.') }}">
                         {{ _('locked') }}
                     </span>

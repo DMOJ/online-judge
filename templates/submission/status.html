@@ -68,8 +68,7 @@
     {% endif %}
 {% endblock %}
 
-{% block body %}
-    <br>
+{% block submission_body %}
     <div><a href="{{ url('submission_source', submission.id) }}">{{ _('View source') }}</a></div>
     {% if request.user == submission.user.user or perms.judge.resubmit_other %}
         <div><a href="{{ url('problem_submit', submission.problem.code, submission.id) }}">{{ _('Resubmit') }}</a></div>
@@ -94,23 +93,18 @@
         </div>
     {% endif %}
 
-    <br>
     <hr class="half-hr">
-    <br>
 
     <div id="test-cases">{% include "submission/status-testcases.html" %}</div>
 
     {% if not submission.is_graded %}
         {% if request.user == submission.user.user or perms.judge.abort_any_submission %}
             <div id="abort-button">
-                <br>
                 <hr class="half-hr">
-                <br>
                 <form action="{{ url('submission_abort', submission.id) }}" method="post"
                       title="{{ _('Press Ctrl-Enter or Command-Enter to abort.') }}">
                     {% csrf_token %}
-                    <input style="float:left" type="submit" value="{{ _('Abort') }}" class="button">
-                    <br><br>
+                    <input type="submit" value="{{ _('Abort') }}" class="button button-secondary">
                 </form>
             </div>
         {% endif %}

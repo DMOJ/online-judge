@@ -24,33 +24,8 @@
             padding-bottom: 0;
         }
 
-        .sub-id {
-            width: 4em;
-            min-width: 4em;
-        }
-
-        .sub-username {
-            width: 5em;
-        }
-
-        .sub-result {
-            width: 3em;
-        }
-
-        .sub-language {
-            width: 6em;
-        }
-
-        .sub-date {
-            min-width: 8em;
-        }
-
-        .sub-case {
-            min-width: 3em;
-        }
-
-        .sub-case-status {
-            text-decoration: underline;
+        #case-table {
+            white-space: nowrap;
         }
     </style>
 {% endblock %}
@@ -60,10 +35,10 @@
         <thead>
         <tr>
             <th class="sub-id">{{ _('ID') }}</th>
-            <th class="sub-username">{{ _('Username') }}</th>
+            <th class="text-cell">{{ _('Username') }}</th>
             <th class="sub-result">{{ _('Result') }}</th>
-            <th class="sub-language">{{ _('Language') }}</th>
-            <th class="sub-date">{{ _('Date') }}</th>
+            <th class="text-cell">{{ _('Language') }}</th>
+            <th class="text-cell">{{ _('Date') }}</th>
             {% for case in range(num_cases) %}
                 <th class="sub-case">{{ loop.index }}</th>
             {% endfor %}
@@ -73,10 +48,10 @@
         {% for sub in submissions %}
             <tr>
                 <td><a href="{{ url('submission_source', sub.id) }}">{{ sub.id }}</a></td>
-                <td>{{ link_user(sub.user) }}</td>
+                <td class="text-cell">{{ link_user(sub.user) }}</td>
                 <td><span class="case-{{ sub.result }}">{{ sub.result }}</span></td>
-                <td>{{ sub.language.name }}</td>
-                <td><span class="time">{{ relative_time(sub.date) }}</span></td>
+                <td class="text-cell">{{ sub.language.name }}</td>
+                <td class="text-cell"><span class="time">{{ relative_time(sub.date) }}</span></td>
                 {% for case in sub.test_cases.all() %}
                     <td data-partial-output="{{ case.output }}">
                         {% if case.status == 'SC' %}

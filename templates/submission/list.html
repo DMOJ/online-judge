@@ -46,6 +46,7 @@
         {% endif %}
 
         <script src="{{ static('libs/chart.js/Chart.js') }}"></script>
+        <script src="{{ static('charts.js') }}"></script>
         <script type="text/javascript">
             $(function () {
                 var info_float = $('.info-float');
@@ -90,7 +91,6 @@
                 var colors = {{ results_colors_json }};
 
                 var ctx = $('#status-graph').find('canvas')[0].getContext('2d');
-                var font = $('body').css('font-family');
                 if (chart !== null) {
                     chart.destroy();
                 }
@@ -110,12 +110,8 @@
                         }),
                     },
                     options: {
+                        responsive: false,
                         animation: false,
-                        scaleFontFamily: font,
-                        tooltips: {
-                            titleFontFamily: font,
-                            bodyFontFamily: font,
-                        },
                         legend: {
                             display: false,
                         },
@@ -261,38 +257,18 @@
 {% endblock %}
 
 {% block media %}
-    {% if perms.judge.change_submission and perms.judge.rejudge_submission %}
-        <style>
-            td.sub-prop, col.sub-prop {
-                width: 22%
-            }
-
-            col.sub-info, td.sub-info {
-                width: 78%
-            }
-
-            #status, #language {
-                visibility: hidden;
-            }
-        </style>
-    {% endif %}
-
     <style>
-        .total {
+        #statistics-table .sidebox-content {
             text-align: center;
-            margin-bottom: 0.5em;
         }
 
         #status-graph {
-            padding: 1em 0em;
-        }
-
-        #status-graph canvas {
-            display: block;
-            margin: 0 auto;
+            margin-bottom: 8px;
         }
     </style>
 {% endblock %}
+
+{% block body_class %}parts{% endblock %}
 
 {% block body %}
     {% if page_obj.has_other_pages() %}
@@ -300,14 +276,14 @@
     {% endif %}
 
     <div id="common-content">
-        <div id="content-right" class="submission">
-            <div class="info-float">
+        <div id="content-right" class="submission submission-filter">
+            <div class="info-float parts">
                 <div class="sidebox">
                     <h3>{{ _('Filter submissions') }} <i class="fa fa-search"></i></h3>
                     <div class="sidebox-content">
                         <form id="filter-form" name="form" action="{{ first_page_href }}" method="get">
                             <div class="filter-form-group">
-                                <label for="status"><i>{{ _('Status') }}</i></label>
+                                <label for="status">{{ _('Status') }}</label>
                                 <select id="status" name="status" multiple>
                                     {% for id, name in all_statuses %}
                                         <option {% if id in selected_statuses %}selected{% endif %}
@@ -316,7 +292,7 @@
                                 </select>
                             </div>
                             <div class="filter-form-group">
-                                <label for="language"><i>{{ _('Language') }}</i></label>
+                                <label for="language">{{ _('Language') }}</label>
                                 <select id="language" name="language" multiple>
                                     {% for code, name in all_languages %}
                                         <option {% if code in selected_languages %}selected{% endif %}
