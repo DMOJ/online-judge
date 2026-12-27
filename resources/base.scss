@@ -2,7 +2,7 @@
 @use "mixins";
 
 :root {
-    color-scheme: if($is_light_theme, light, dark);
+    color-scheme: $color_scheme;
     accent-color: $highlight_blue;
     @include mixins.larger-text;
 }
