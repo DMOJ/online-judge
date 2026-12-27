@@ -1,10 +1,7 @@
-<div id="comments" class="comment-area">
-    <h2><i style="padding-right: 0.3em" class="fa fa-comments"></i>{{ _('Comments') }}</h2>
-
+<h2 class="comments-title"><i class="fa fa-comments"></i>{{ _('Comments') }}</h2>
+<div id="comments" class="comment-area parts">
     {% if not comment_lock and not has_comments %}
-        <p class="no-comments-message">{{ _('There are no comments at the moment.') }}</p>
-    {% else %}
-        <div class="comment-header-space"></div>
+        <p class="grayed">{{ _('There are no comments at the moment.') }}</p>
     {% endif %}
 
     {% if comment_lock %}
@@ -22,7 +19,7 @@
                     data-max-revision="{{ node.revisions - 1 }}"
                     data-revision-ajax="{{ url('comment_revision_ajax', node.id) }}" class="comment">
                     <div class="comment-display{% if node.score <= vote_hide_threshold %} bad-comment{% endif %}">
-                        <div class="info">
+                        <div class="info comment-info">
                             <div class="vote">
                                 {% if logged_in %}
                                     <a href="javascript:comment_upvote({{ node.id }})"
@@ -31,7 +28,6 @@
                                     <a href="javascript:alert({{ _('Please log in to vote')|htmltojs }})" title="{{ _('Please log in to vote') }}"
                                        class="upvote-link fa fa-chevron-up fa-fw"></a>
                                 {% endif %}
-                                <br>
                                 <div class="comment-score">{{ node.score }}</div>
                                 {% if logged_in %}
                                     <a href="javascript:comment_downvote({{ node.id }})"
@@ -43,7 +39,7 @@
                             </div>
                             {% with author=node.author, user=node.author.user %}
                                 <a href="{{ url('user_page', user.username) }}" class="user gravatar-main">
-                                    <img src="{{ gravatar(author, 75) }}" class="user-gravatar">
+                                    <img src="{{ gravatar(author, 75) }}" height="75" width="75" class="user-gravatar">
                                 </a>
                             {% endwith %}
                         </div>
@@ -52,15 +48,14 @@
                                 <span>
                                     {% with author=node.author, user=node.author.user %}
                                         <a href="{{ url('user_page', user.username) }}" class="user gravatar-mobile">
-                                            <img src="{{ gravatar(author, 10) }}" class="user-gravatar">
+                                            <img src="{{ gravatar(author, 16) }}" height="16" width="16" class="user-gravatar">
                                         </a>
                                     {% endwith %}
-                                    {{ link_user(node.author) }}&nbsp;
+                                    {{ link_user(node.author) }}
                                 </span>
                                 {% with abs=_('commented on {time}'), rel=_('commented {time}') %}
                                     {{ relative_time(node.time, abs=abs, rel=rel) }}
                                 {% endwith %}
-                                <span class="comment-spacer"></span>
                                 <span class="comment-operation">
                                 {% if node.revisions > 1 %}
                                     <span class="comment-edits">
@@ -137,10 +132,9 @@
         <div id="new-comment" class="form-area comment-submit">
             {% block comment_submit_title %}
                 <h3>{{ _('New comment') }}</h3>
-                <hr>
             {% endblock %}
             {% if is_new_user %}
-                <div style="margin-bottom: 0" class="alert alert-info">
+                <div class="alert alert-info">
                     {{ _('You must solve at least one problem before your voice can be heard.') }}
                 </div>
             {% else %}

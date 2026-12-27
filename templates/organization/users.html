@@ -2,24 +2,20 @@
 {% block users_media %}
     <style>
         .kick-form .button {
-            margin: -8px 0;
+            margin: -3px 0;
+            vertical-align: top;
         }
 
         form.kick-form a.button {
-            visibility: hidden;
+            opacity: 0;
+            pointer-events: none;
         }
 
-        tr:hover td > form.kick-form a.button {
-            visibility: visible;
+        tr:is(:hover, :focus-within) a.button {
+            opacity: 1;
+            pointer-events: auto;
         }
     </style>
-
-    {% if is_admin %}
-        <style>#organization-users-table td:nth-child(3), #organization-users th:nth-child(3) {
-            border-right: none;
-        }
-        </style>
-    {% endif %}
 {% endblock %}
 
 {% block users_js_media %}

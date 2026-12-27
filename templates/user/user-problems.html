@@ -48,11 +48,11 @@
     {% endif %}
 
     {% if authored %}
-        <div class="user-problem-group">
+        <div class="parts">
             <h3 class="unselectable toggle closed">
                 <span class="fa fa-chevron-right fa-fw"></span>{{ _('Authored problems') }} ({{ authored|length }})
             </h3>
-            <table style="display: none" class="table striped toggled">
+            <table style="display: none" class="table striped text-first toggled">
                 <thead>
                 <tr>
                     <th>{{ _('Problem') }}</th>
@@ -90,13 +90,13 @@
     {% endif %}
 
     {% for group in best_submissions %}
-        <div class="user-problem-group">
+        <div class="parts">
             <h3 class="unselectable toggle closed"><span class="fa fa-chevron-right fa-fw"></span>
                 {%- with points_str=group.points|floatformat(-3) -%}
                     {{ _('%(group)s (%(val)s points)', group=group.name, val=points_str) }}
                 {%- endwith -%}
             </h3>
-            <table style="display: none" class="table striped toggled">
+            <table style="display: none" class="table striped text-first toggled">
                 <thead>
                 <tr>
                     <th>{{ _('Problem') }}</th>

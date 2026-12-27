@@ -1,9 +1,9 @@
-<table {% if table_id %}id="{{ table_id }}"{% endif %} class="users-table table striped">
+<table {% if table_id %}id="{{ table_id }}"{% endif %} class="users-table table striped{% if table_class %} {{ table_class }}{% endif %}">
     <thead>
     <tr>
         <th class="header rank">{{ rank_header or _("Rank") }}</th>
         {% block after_rank_head %}{% endblock %}
-        <th class="header username">{{ _('Username') }}</th>
+        <th class="header username text-cell full">{{ _('Username') }}</th>
         {% block before_point_head %}{% endblock %}
 
         <th class="header points">
@@ -20,7 +20,7 @@
         <tr id="user-{{ user.user.username }}" {% block row_extra scoped %}{% endblock %}>
             <td>{{ rank }}</td>
             {% block after_rank scoped %}{% endblock %}
-            <td class="user-name">{{ link_user(user) }} {% block user_data scoped %}{% endblock %}</td>
+            <td class="user-name text-cell">{{ link_user(user) }} {% block user_data scoped %}{% endblock %}</td>
             {% block before_point scoped %}{% endblock %}
             {% block point scoped %}
                 <td title="{{ user.performance_points|floatformat(2) }}" class="user-points">

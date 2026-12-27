@@ -6,6 +6,7 @@
         $(function () {
             $('#search-handle').replaceWith($('<select>').attr({
                 id: 'search-handle',
+                class: 'select2-search-control',
                 name: 'handle',
                 onchange: 'form.submit()'
             }));
@@ -49,6 +50,8 @@
     {% block users_media %}{% endblock %}
 {% endblock %}
 
+{% block body_class %}parts{% endblock %}
+
 {% block body %}
     {% if page_obj and page_obj.has_other_pages() %}
         <div class="top-pagination-bar">
@@ -63,7 +66,7 @@
     {% endif %}
 
     <div id="common-content">
-        <div id="content-left" class="users">
+        <div id="content-left" class="users parts">
             {% block before_users_table %}{% endblock %}
 
             <div class="h-scrollable-table">

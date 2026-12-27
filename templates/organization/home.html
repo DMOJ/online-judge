@@ -2,21 +2,8 @@
 
 {% block content_media %}
     <style>
-        .class-list td {
-            vertical-align: middle;
-        }
-
-        .class-list td:first-child {
-            text-align: left;
-            padding: 0.5em 0.5em 0.5em 1em;
-        }
-
         .class-list td:last-child {
             width: 8em;
-        }
-
-        .class-description {
-            color: #777;
         }
     </style>
 {% endblock %}
@@ -42,7 +29,7 @@
         {% if request.profile in organization %}
             <form method="post" action="{{ url('leave_organization', organization.id, organization.slug) }}">
                 {% csrf_token %}
-                <input type="submit" class="unselectable button full leave-organization" value="{{ _('Leave organization') }}">
+                <input type="submit" class="unselectable button button-secondary full leave-organization" value="{{ _('Leave organization') }}">
             </form>
         {% elif organization.is_open %}
             <form method="post" action="{{ url('join_organization', organization.id, organization.slug) }}">
@@ -84,14 +71,14 @@
 
     {% if classes %}
         <hr>
-        <table class="table striped class-list">
+        <table class="table striped text-first class-list">
             <thead><tr><th>{{ _('Class') }}</th><th></th></tr></thead>
             <tbody>
                 {% for class in classes %}
                     <tr>
                         <td>
                             <a href="{{ class.get_absolute_url() }}">{{ class.name }}</a>
-                            <div class="class-description">{{ class.description }}</div>
+                            <div class="grayed">{{ class.description }}</div>
                         </td>
                         <td>{% if class.joined %}
                             {{ _('Joined') }}

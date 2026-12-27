@@ -15,6 +15,8 @@
     {% endif %}
 {% endblock %}
 
+{% block body_class %}parts{% endblock %}
+
 {% block body %}
     <div class="post-full">
         <div class="time">
@@ -38,15 +40,19 @@
     
     {% if enable_social %}
         <hr>
-        <span class="social">
-            {{ post_to_facebook(request, contest, '<i class="fa fa-facebook-official"></i>') }}
-            {{ post_to_twitter(request, SITE_NAME + ':', contest, '<i class="fa fa-twitter"></i>') }}
-        </span>
     {% endif %}
+    <div>
+        {% if enable_social %}
+            <span class="social">
+                {{ post_to_facebook(request, contest, '<i class="fa fa-facebook-official"></i>') }}
+                {{ post_to_twitter(request, SITE_NAME + ':', contest, '<i class="fa fa-twitter"></i>') }}
+            </span>
+        {% endif %}
 
-    {% if enable_comments %}
-        {% include "comments/list.html" %}
-    {% endif %}
+        {% if enable_comments %}
+            {% include "comments/list.html" %}
+        {% endif %}
+    </div>
 {% endblock %}
 
 {% block bodyend %}

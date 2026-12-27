@@ -1,14 +1,6 @@
 {% extends "base.html" %}
-{% block media %}
-    <style>
-        th {
-            text-align: left
-        }
-    </style>
-{% endblock %}
-
 {% block body %}
-    <table>
+    <table class="text-all">
         <tr>
             <th>{{ _('User:') }}</th>
             <td>{{ link_user(object.user) }}</td>
@@ -29,7 +21,7 @@
             <th colspan="2">{{ _('Reason:') }}</th>
         </tr>
         <tr>
-            <td colspan="2" style="padding-left: 2em">{{ object.reason }}</td>
+            <td colspan="2">{{ object.reason }}</td>
         </tr>
     </table>
 {% endblock %}

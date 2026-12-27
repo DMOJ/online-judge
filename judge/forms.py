@@ -51,16 +51,16 @@ class ProfileForm(ModelForm):
         model = Profile
         fields = ['about', 'organizations', 'timezone', 'language', 'ace_theme', 'site_theme', 'user_script']
         widgets = {
-            'timezone': Select2Widget(attrs={'style': 'width:200px'}),
-            'language': Select2Widget(attrs={'style': 'width:200px'}),
-            'ace_theme': Select2Widget(attrs={'style': 'width:200px'}),
-            'site_theme': Select2Widget(attrs={'style': 'width:200px'}),
+            'timezone': Select2Widget(attrs={'style': 'width: 100%'}),
+            'language': Select2Widget(attrs={'style': 'width: 100%'}),
+            'ace_theme': Select2Widget(attrs={'style': 'width: 100%'}),
+            'site_theme': Select2Widget(attrs={'style': 'width: 100%'}),
         }
 
         has_math_config = bool(settings.MATHOID_URL)
         if has_math_config:
             fields.append('math_engine')
-            widgets['math_engine'] = Select2Widget(attrs={'style': 'width:200px'})
+            widgets['math_engine'] = Select2Widget(attrs={'style': 'width: 100%'})
 
         widgets['about'] = MartorWidget(attrs={'data-markdownfy-url': reverse_lazy('profile_preview')})
 
