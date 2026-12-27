@@ -155,8 +155,8 @@
 
 {% block body %}
     <div class="ticket-container">
-        <div class="ticket-messages">
-            <main id="messages">
+        <div class="ticket-messages parts">
+            <main id="messages" class="parts">
                 {% for message in ticket_messages %}
                     {% include "ticket/message.html" %}
                 {% endfor %}
@@ -165,10 +165,10 @@
             <section class="ticket-message new-message">
                 <div class="info">
                     <a href="{{ url('user_page', request.user.username) }}" class="user">
-                        <img src="{{ gravatar(request.user, 80) }}" class="user-gravatar">
+                        <img src="{{ gravatar(request.user, 80) }}" height="80" width="80" class="user-gravatar">
                     </a>
                 </div>
-                <div class="detail">
+                <div class="detail ticket-message-box">
                     <form action="" method="post">
                         {% csrf_token %}
                         {% if form.non_field_errors() or form.body.errors %}
@@ -184,7 +184,7 @@
             </section>
         </div>
         <aside class="ticket-sidebar">
-            <div class="ticket-info">
+            <div class="ticket-info parts">
                 <div class="info-box">
                     <div class="info-title">{{ _('Associated object') }}</div>
                     <div class="info-data">
@@ -203,14 +203,14 @@
                         {% if assignees %}
                             {{ link_users(assignees) }}
                         {% else %}
-                            <div class="info-empty">{{ _('No one is assigned.') }}</div>
+                            <div class="info-empty grayed">{{ _('No one is assigned.') }}</div>
                         {% endif %}
                     </div>
                 </div>
 
-                <button data-ajax="{{ url('ticket_close', ticket.id) }}" data-open="0" class="close-ticket"
+                <button data-ajax="{{ url('ticket_close', ticket.id) }}" data-open="0" class="close-ticket button-success full"
                         {% if not ticket.is_open %}style="display: none"{% endif %}>{{ _('Close ticket') }}</button>
-                <button data-ajax="{{ url('ticket_open', ticket.id) }}" data-open="1" class="open-ticket"
+                <button data-ajax="{{ url('ticket_open', ticket.id) }}" data-open="1" class="open-ticket button-danger full"
                         {% if ticket.is_open %}style="display: none"{% endif %}>{{ _('Reopen ticket') }}</button>
 
                 {% if perms.judge.change_ticket or request.profile in assignees %}
@@ -221,7 +221,7 @@
                             </a>
                         </div>
                         <div id="ticket-notes" class="info-data">
-                            <div{% if ticket.notes %} style="display: none"{% endif %} class="info-empty">
+                            <div{% if ticket.notes %} style="display: none"{% endif %} class="info-empty grayed">
                                 {{ _('Nothing here.') }}
                             </div>
                             <div class="info-real">{{ ticket.notes|linebreaks }}</div>

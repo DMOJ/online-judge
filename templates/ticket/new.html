@@ -8,7 +8,7 @@
     <form id="ticket-form" action="" method="POST" class="form-area">
         {% block guideline_message %}{% endblock %}
         {% csrf_token %}
-        <div class="title-block{% if form.title.errors %} error{% endif %}">{{ form.title }}</div>
+        <div class="title-block{% if form.title.errors %} fullwidth-error{% endif %}">{{ form.title }}</div>
         {% if form.errors %}
             <div class="form-errors">
                 {{ form.non_field_errors() }}

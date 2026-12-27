@@ -1,24 +1,4 @@
 {% extends "base.html" %}
-{% block media %}
-    <style>
-        .table td.language {
-            white-space: nowrap;
-        }
-
-        .table td.info .content-description {
-            margin: -1em 1em -1em 1em;
-        }
-
-        td.info {
-            width: 100%;
-        }
-
-        .table td {
-            text-align: left;
-        }
-    </style>
-{% endblock %}
-
 {% block title_ruler %}{% endblock %}
 
 {% block title_row %}
@@ -28,7 +8,7 @@
 
 {% block body %}
     <div class="h-scrollable-table">
-        <table class="table striped">
+        <table id="runtimes" class="table striped text-all">
             <thead>
             <tr>
                 <th>{{ _('ID') }}</th>
@@ -43,7 +23,7 @@
                     <tr>
                         <td>{{ language.short_display_name }}</td>
                         <td class="language">{{ language.name }}</td>
-                        <td class="info">
+                        <td class="full">
                             <code>{{ runtime_versions(language.runtime_versions()) }}</code>
                             {% if language.description %}
                                 <div class="content-description">

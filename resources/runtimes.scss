@@ -1,0 +1,62 @@
+@use "vars" as *;
+@use "mixins";
+@use "base-description";
+
+#judge-versions {
+    @include mixins.same-text;
+
+    .version {
+        font: $font_small $monospace-fonts;
+    }
+
+    .version-blank {
+        color: $color_muted;
+    }
+
+    .version-latest {
+        background: $color_success25;
+        color: $color_success100;
+    }
+
+    .version-outdated {
+        background: $color_danger25;
+        color: $color_danger100;
+    }
+
+    tr:first-child {
+        position: sticky;
+        top: $navbar_height - 1px;
+    }
+
+    @media (max-width: $phone) {
+        display: block;
+        overflow-x: auto;
+
+        > tbody {
+            display: table;
+            width: 100%;
+        }
+
+        tr:first-child {
+            position: static;
+        }
+    }
+}
+
+#runtimes {
+    .language, td:first-child {
+        white-space: nowrap;
+    }
+
+    code {
+        font: $font_small $monospace-fonts;
+    }
+
+    td > div {
+        @include mixins.small-print;
+        margin-top: 3px;
+        line-height: inherit;
+        @include base-description.trim-top;
+        @include base-description.trim-bottom;
+    }
+}
