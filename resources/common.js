@@ -61,11 +61,11 @@ function register_toggle(link) {
     link.click(function () {
         var toggled = link.next('.toggled');
         if (toggled.is(':visible')) {
-            toggled.hide(400);
+            toggled.hide(150);
             link.removeClass('open');
             link.addClass('closed');
         } else {
-            toggled.show(400);
+            toggled.show(150);
             link.addClass('open');
             link.removeClass('closed');
         }
@@ -110,40 +110,22 @@ window.fix_div = function (div, height) {
 };
 
 $(function () {
-    if (typeof window.orientation !== 'undefined') {
-        $(window).resize(function () {
-            var width = Math.max(document.documentElement.clientWidth, window.innerWidth || 0);
-            $('#viewport').attr('content', width > 480 ? 'initial-scale=1' : 'width=480');
-        });
-    }
-
     var $nav_list = $('#nav-list');
     $('#navicon').click(function (event) {
         event.stopPropagation();
-        $nav_list.toggleClass('show-list');
-        if ($nav_list.is(':hidden'))
-            $(this).blur().removeClass('hover');
-        else {
-            $(this).addClass('hover');
-        }
-    }).hover(function () {
-        $(this).addClass('hover');
-    }, function () {
-        $(this).removeClass('hover');
+        $('#navigation').toggleClass('show-list');
     });
 
-    $nav_list.find('li a .nav-expand').click(function (event) {
-        event.preventDefault();
-        $(this).parent().siblings('ul').toggleClass('show-list');
+    $nav_list.find('button.nav-expand').click(function () {
+        $(this).attr('aria-expanded', $(this).attr('aria-expanded') !== 'true');
     });
 
-    $nav_list.find('li a').each(function () {
-        if (!$(this).siblings('ul').length)
-            return;
-        $(this).on('contextmenu', function (event) {
+    $nav_list.find('.nav-expand').each(function () {
+        var $button = $(this);
+        $button.prev().on('contextmenu', function (event) {
             event.preventDefault();
         }).on('taphold', function () {
-            $(this).siblings('ul').css('display', 'block');
+            $button.attr('aria-expanded', true);
         });
     });
 
@@ -151,8 +133,13 @@ $(function () {
         event.stopPropagation();
     });
 
+    $('#navigation').find('a').focus(function () {
+        if (!this.matches(':focus-visible'))
+            $(this).blur();
+    });
+
     $('html').click(function () {
-        $nav_list.removeClass('show-list');
+        $('#navigation').removeClass('show-list');
     });
 
     $.ajaxSetup({
