@@ -1,64 +1,132 @@
 @use "vars" as *;
+@use "mixins";
 
 .h-scrollable-table {
-    overflow-x: auto;
+    position: relative;
+    overflow: var(--table-overflow, auto);
+    @include mixins.same-text;
 }
 
 .table {
+    @include mixins.box;
+    clip-path: inset(0 round $widget_border_radius);
     border-spacing: 0;
     width: 100%;
-    margin-left: auto;
-    margin-right: auto;
-    margin-bottom: 0.5em;
-    background: rgba($color_primary100, 0.01);
+    margin: 0 auto;
+    font-variant-numeric: tabular-nums;
+
+    // Firefox cuts off the bottom border with `clip-path`.
+    @supports (overflow-clip-margin: 1px) {
+        clip-path: none;
+        overflow: clip;
+        overflow-clip-margin: 1px;
+    }
+
+    &:has(> thead) {
+        border-top-color: $color_head;
+    }
+
+    th, td {
+        padding: 6px 12px;
+        border-bottom: 1px solid $color_primary25;
+        vertical-align: middle;
+        text-align: center;
+
+        @media screen and (max-width: $phone) {
+            padding-inline: 8px;
+        }
+
+        @media (max-width: 374px) {
+            padding-inline: 6px;
+        }
+    }
 
     th {
-        height: 2em;
-        color: $color_primary0;
-        background-color: $color_primary75;
-        border-color: $color_primary50;
-        border-width: 0 1px 1px 0;
-        border-style: solid;
-        padding: 4px 10px;
-        vertical-align: middle;
-        text-align: center;
+        background: $color_head;
+        color: $color_head_text;
         white-space: nowrap;
-        font-weight: 600;
-        font-size: 1.1em;
+
+        // Firefox draws the border of the table over cells without a position.
+        position: relative;
+        box-shadow: -1px 0 $color_head, 1px 0 $color_head;
+
+        a {
+            color: inherit;
+
+            &:focus-visible {
+                outline-color: $color_head_text;
+            }
+        }
+
+        &:focus-visible {
+            outline-color: $color_head_text;
+            outline-offset: -4px;
+        }
     }
 
-    td {
-        border-color: $color_primary25;
-        border-width: 0 1px 1px 0;
-        border-style: solid;
-        padding: 7px 5px;
-        vertical-align: middle;
-        text-align: center;
+    thead th, tr:not(:has(td)) > th {
+        border-bottom-color: $color_head;
     }
 
-    // Border fixes
-    th:first-child, td:first-child {
-        border-left-width: 1px;
+    > :first-child > tr:first-child {
+        > th {
+            box-shadow: -1px 0 $color_head, 1px 0 $color_head, 0 -1px $color_head;
+        }
+
+        > td:first-child {
+            border-top-left-radius: $widget_inner_radius;
+        }
+
+        > td:last-child {
+            border-top-right-radius: $widget_inner_radius;
+        }
     }
 
-    tr:first-child th, tr:first-child td {
-        border-top-width: 1px;
-    }
+    > :last-child > tr:last-child {
+        > * {
+            border-bottom: 0;
+        }
 
-    // Rounded corners for <th>
-    tr:first-child th:first-child {
-        border-top-left-radius: $table_header_rounding;
-    }
+        > :first-child {
+            border-bottom-left-radius: $widget_inner_radius;
+        }
 
-    tr:first-child th:last-child {
-        border-top-right-radius: $table_header_rounding;
-    }
-
-    tbody tr:last-child th:first-child {
-        border-bottom-left-radius: $table_header_rounding;
+        > :last-child {
+            border-bottom-right-radius: $widget_inner_radius;
+        }
     }
 }
 
-.striped tr:nth-child(even) {
-    background: rgba($color_primary100, 0.03);
+.dense {
+    th, td {
+        @media (max-width: 1199px) {
+            padding-inline: 8px;
+        }
+
+        @media (max-width: 399px) {
+            padding-inline: 4px;
+        }
+    }
+}
+
+.striped {
+    tr:nth-child(even) {
+        background: $color_primary5;
+    }
+
+    tbody tr:hover {
+        background: $highlight_blue_soft;
+    }
+}
+
+.table tr:is(:target, .highlight) {
+    background: $highlight_blue_soft;
+}
+
+.table tr.highlight > :first-child {
+    box-shadow: inset 3px 0 $highlight_blue;
+}
+
+.text-all :is(th, td), .text-first :is(th, td):first-child, .table .text-cell {
+    text-align: left;
 }

@@ -1,0 +1,82 @@
+@use "vars" as *;
+
+// Bootstrap-y pagination
+ul.pagination a:hover {
+    background: $color_head_hover;
+    text-decoration: none;
+}
+
+ul.pagination a:focus-visible {
+    outline-color: $color_head_text;
+    outline-offset: -4px;
+}
+
+ul.pagination {
+    display: inline-flex;
+    flex-wrap: wrap;
+    padding-left: 1px;
+    margin: 0;
+    list-style: none;
+
+    > li {
+        display: flex;
+        margin-left: -1px;
+        background: $color_head;
+
+        &:first-child, &:first-child > a, &:first-child > span {
+            border-top-left-radius: $widget_border_radius;
+            border-bottom-left-radius: $widget_border_radius;
+        }
+
+        &:last-child, &:last-child > a, &:last-child > span {
+            border-top-right-radius: $widget_border_radius;
+            border-bottom-right-radius: $widget_border_radius;
+        }
+
+        > a, > span {
+            padding: 5px clamp(4px, 5.5vw - 12.5px, 12px);
+            line-height: 20px;
+            color: $color_head_text;
+            border: 1px solid transparent;
+        }
+
+        + li > a, + li > span {
+            border-left-color: $color_head_hover;
+        }
+    }
+
+    > .disabled-page > a, > .disabled-page > span {
+        color: $color_head_text_muted;
+    }
+
+    > .active-page > a, > .active-page > span {
+        background-color: $highlight_blue;
+        border-color: $highlight_blue;
+    }
+
+    @media screen and (max-width: $phone) {
+        > .wide-only {
+            display: none;
+        }
+    }
+
+    @media not screen and (max-width: $phone) {
+        > .narrow-only {
+            display: none;
+        }
+    }
+}
+
+.top-pagination-bar {
+    --part-margin: #{$title_gap - $page_gap};
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+
+    > form {
+        flex: 1 1 150px;
+        max-width: 225px;
+        margin-left: auto;
+    }
+}
