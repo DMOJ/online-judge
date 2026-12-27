@@ -189,48 +189,50 @@
         <hr>
         <div class="contest-problems">
             <h2 style="margin-bottom: 0.2em"><i class="fa fa-fw fa-question-circle"></i>{{ _('Problems') }} </h2>
-            <table class="table striped">
-                <thead>
-                <tr>
-                    <th>{{ _('Problem') }}</th>
-                    <th>{{ _('Points') }}</th>
-                    <th>{{ _('AC Rate') }}</th>
-                    <th>{{ _('Users') }}</th>
-                    {% if metadata.has_public_editorials %}
-                        <th>{{ _('Editorials') }}</th>
-                    {% endif %}
-                </tr>
-                </thead>
-                <tbody>
-                {% for problem in contest_problems %}
+            <div class="h-scrollable-table">
+                <table class="table striped">
+                    <thead>
                     <tr>
-                        <td>
-                            {% if problem.is_public or request.user.is_superuser or is_editor %}
-                                <a href="{{ url('problem_detail', problem.code) }}">{{ problem.i18n_name or problem.name }}</a>
-                            {% else %}
-                                {{ problem.i18n_name or problem.name }}
-                            {% endif %}
-                        </td>
-                        <td>{{ problem.points|floatformat }}{% if problem.partial %}p{% endif %}</td>
-                        <td>{{ problem.ac_rate|floatformat(1) }}%</td>
-                        <td>
-                            {% if problem.is_public %}
-                                <a href="{{ url('ranked_submissions', problem.code) }}">{{ problem.user_count }}</a>
-                            {% else %}
-                                {{ problem.user_count }}
-                            {% endif %}
-                        </td>
+                        <th>{{ _('Problem') }}</th>
+                        <th>{{ _('Points') }}</th>
+                        <th>{{ _('AC Rate') }}</th>
+                        <th>{{ _('Users') }}</th>
                         {% if metadata.has_public_editorials %}
-                            <td>
-                                {% if problem.is_public and problem.has_public_editorial %}
-                                    <a href="{{ url('problem_editorial', problem.code) }}">{{ _('Editorial') }}</a>
-                                {% endif %}
-                            </td>
+                            <th>{{ _('Editorials') }}</th>
                         {% endif %}
                     </tr>
-                {% endfor %}
-                </tbody>
-            </table>
+                    </thead>
+                    <tbody>
+                    {% for problem in contest_problems %}
+                        <tr>
+                            <td>
+                                {% if problem.is_public or request.user.is_superuser or is_editor %}
+                                    <a href="{{ url('problem_detail', problem.code) }}">{{ problem.i18n_name or problem.name }}</a>
+                                {% else %}
+                                    {{ problem.i18n_name or problem.name }}
+                                {% endif %}
+                            </td>
+                            <td>{{ problem.points|floatformat }}{% if problem.partial %}p{% endif %}</td>
+                            <td>{{ problem.ac_rate|floatformat(1) }}%</td>
+                            <td>
+                                {% if problem.is_public %}
+                                    <a href="{{ url('ranked_submissions', problem.code) }}">{{ problem.user_count }}</a>
+                                {% else %}
+                                    {{ problem.user_count }}
+                                {% endif %}
+                            </td>
+                            {% if metadata.has_public_editorials %}
+                                <td>
+                                    {% if problem.is_public and problem.has_public_editorial %}
+                                        <a href="{{ url('problem_editorial', problem.code) }}">{{ _('Editorial') }}</a>
+                                    {% endif %}
+                                </td>
+                            {% endif %}
+                        </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
         </div>
     {% endif %}
 
