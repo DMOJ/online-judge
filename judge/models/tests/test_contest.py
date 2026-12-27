@@ -5,6 +5,7 @@ from django.utils import timezone
 from judge.models import Contest, ContestParticipation, ContestTag
 from judge.models.contest import MinValueOrNoneValidator
 from judge.models.tests.util import CommonDataMixin, create_contest, create_contest_participation, create_user
+from judge.ratings import rate_contest
 
 
 class ContestTestCase(CommonDataMixin, TestCase):
@@ -1048,3 +1049,39 @@ class MinValueOrNoneValidatorTestCase(SimpleTestCase):
 
         with self.assertRaises(ValidationError):
             MinValueOrNoneValidator(100)(0)
+
+
+class ContestRatingTestCase(TestCase):
+    def test_disqualify_only_rerates_rated_contests(self):
+        now = timezone.now()
+        users = [create_user(username=f'rating{i}').profile for i in range(2)]
+        contests = []
+        for i in range(4):
+            contest = create_contest(
+                key=f'rating{i}', start_time=now - timezone.timedelta(days=8 - i),
+                end_time=now - timezone.timedelta(days=7 - i), is_rated=True, rate_all=True,
+            )
+            for user, score in zip(users, (100, 50)):
+                ContestParticipation.objects.create(contest=contest, user=user, score=score)
+            contests.append(contest)
+
+        def get_ratings():
+            return [contest.ratings.filter(user=users[0]).values_list('rating', flat=True).first()
+                    for contest in contests]
+
+        rate_contest(contests[0])
+        rate_contest(contests[2])
+        old_ratings = get_ratings()
+
+        contests[0].users.get(user=users[0]).set_disqualified(True)
+        ratings = get_ratings()
+        self.assertLess(ratings[0], old_ratings[0])
+        self.assertLess(ratings[2], old_ratings[2])
+        self.assertIsNone(ratings[1])
+        self.assertIsNone(ratings[3])
+
+        # A contest can still be rated for the first time.
+        contests[1].rate()
+        ratings = get_ratings()
+        self.assertIsNotNone(ratings[1])
+        self.assertIsNone(ratings[3])
