@@ -67,6 +67,10 @@ ul.pagination {
     }
 }
 
+.bottom-pagination-bar {
+    --part-margin-top: #{$title_gap - $page_gap};
+}
+
 .top-pagination-bar {
     --part-margin: #{$title_gap - $page_gap};
     display: flex;
