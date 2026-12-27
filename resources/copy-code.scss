@@ -2,6 +2,7 @@
 
 // Bootstrap-y copy button
 .btn-clipboard {
+    cursor: pointer;
     top: 0;
     right: 0;
     display: block;
@@ -17,4 +18,11 @@
 .copy-clipboard {
     position: relative;
     margin-top: 1.5em;
+}
+
+// clipboard.js focuses a hidden textarea at the top of the window, below the navbar.
+// Without this, `scroll-padding-top` makes the page scroll to it.
+body > textarea[readonly] {
+    position: fixed !important;
+    top: $navbar_height + 6px !important;
 }
