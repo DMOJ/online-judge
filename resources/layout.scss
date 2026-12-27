@@ -1,0 +1,5 @@
+@use "mixins";
+
+.parts {
+    @include mixins.parts;
+}

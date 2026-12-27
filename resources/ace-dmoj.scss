@@ -1,9 +1,26 @@
 @use "vars" as *;
 @use "mixins";
 
+.ace_editor.ace-#{if($is_light_theme, github, twilight)} {
+    background: $color_primary0;
+
+    .ace_gutter {
+        background: $color_primary5;
+        color: $color_muted;
+    }
+
+    .ace_active-line {
+        background: $color_primary5;
+    }
+
+    .ace_gutter-active-line {
+        background: $color_primary10;
+    }
+}
+
 .django-ace-widget {
-    display: inline-block;
     position: relative;
+
     > div {
         position: absolute;
         top: 0;
@@ -15,35 +32,38 @@
     &.loading {
         display: none;
     }
-
-    @include mixins.thin-scrollbars;
 }
 
 .django-ace-toolbar {
-    font-size: 12px;
-    text-align: left;
-    color: $color_primary66;
-    text-shadow: 0 1px 0 $color_primary0;
     border-bottom: 1px solid $color_primary25;
-    background-image: linear-gradient(rgba(0, 0, 0, 0), $color_primary10);
-    background-repeat: repeat-x;
-    clear: both;
+    background: $color_primary10;
     overflow: hidden;
 }
 
 .django-ace-max_min {
     float: right;
-    padding: 5px;
+    padding: 6px;
 
-    background: url($path_to_root + '/ace/img/expand.png') no-repeat 5px 5px;
+    background: url($path_to_root + '/ace/img/expand.png') no-repeat 6px 6px;
     @include vars-img;
     display: block;
     height: 16px;
     width: 16px;
+    opacity: 0.6;
+
+    &:hover {
+        opacity: 1;
+    }
+
+    &:focus-visible {
+        outline-offset: -2px;
+    }
 }
 
 .django-ace-editor {
-    position: relative;
+    @include mixins.box;
+    box-sizing: border-box;
+    overflow: hidden;
 }
 
 .django-ace-editor-fullscreen {

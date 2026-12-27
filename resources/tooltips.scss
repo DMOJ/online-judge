@@ -1,0 +1,62 @@
+@use "vars" as *;
+@use "mixins";
+
+.tooltipped {
+    &::before, &::after {
+        position: absolute;
+        z-index: $z_tooltip;
+        display: none;
+        pointer-events: none;
+    }
+
+    &::before {
+        border: 5px solid transparent;
+        content: "";
+    }
+
+    &::after {
+        @include mixins.tooltip;
+        box-shadow: $floating_shadow;
+        content: attr(aria-label);
+        font: $font_tiny/1.5 $sans-fonts;
+        text-align: center;
+        white-space: pre;
+    }
+
+    &:is(:hover, :active, :focus) {
+        &::before, &::after {
+            display: inline-block;
+        }
+    }
+}
+
+@each $name, $near, $far in (e left right, w right left) {
+    .tooltipped-#{$name} {
+        &::before {
+            top: calc(50% - 5px);
+            #{$near}: 100%;
+            border-#{$near}-width: 0;
+            border-#{$far}-color: $color_head;
+        }
+
+        &::after {
+            #{$near}: calc(100% + 5px);
+            bottom: 50%;
+            transform: translateY(50%);
+        }
+    }
+}
+
+.tooltipped-s {
+    &::before {
+        top: 100%;
+        right: calc(50% - 5px);
+        border-top-width: 0;
+        border-bottom-color: $color_head;
+    }
+
+    &::after {
+        top: calc(100% + 5px);
+        right: calc(50% - 15px);
+    }
+}

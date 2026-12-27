@@ -1,26 +1,53 @@
-$highlight_blue: #2980b9;
-$announcement_red: #ae0000;
+$color_solid_red: #c62828;
+$color_solid_green: #187a34;
+$highlight_blue: #287cb4;
+$highlight_blue_hover: #216694;
 
-$color_navbar: #3b3b3b;
-$color_icon_good: #44ad41;
-$color_icon_bad: #de2121;
+$color_head: #3b3b3b;
+$color_head_text: #fff;
+$color_head_text_muted: #b0b0b0;
+$color_head_hover: rgba($color_head_text, 0.15);
 
-$color_button_bottom: #265a88;
-$color_button_border: #245580;
-$color_button_close: #24710e;
-$color_button_reopen: #853011;
+$font_tiny: var(--font-tiny, 12px);
+$font_small: var(--font-small, 13px);
+$base_font_size: var(--font-base, 14px);
+$font_field: var(--font-field, 14px);
+$font_entry: 16px;
+$font_section: 18px;
+$font_large: 22px;
+$font_title: 28px;
 
-$base_font_size: 14px;
-$widget_border_radius: 4px;
+$page_gap: 16px;
+$title_gap: 8px;
+$page_edge: 14px;
+$tab_padding: 15px;
 
-$table_header_rounding: 4px;
+$navbar_height: 44px;
 
-// What stays on top of the page, from back to front. Lists of Select2 have 1051, tooltips 1000000.
+$phone: 760px;
+
+$widget_border_radius: 6px;
+$widget_inner_radius: $widget_border_radius - 1px;
+$label_border_radius: 4px;
+$floating_shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+
+// What stays on top of the page, from back to front. Lists of Select2 have 1051.
 $z_announcement: 100;
 $z_navbar: 500;
 $z_code_editor: 1000;
 $z_dialog: 1000;
 $z_markdown_editor: 99999;
 $z_contest_timer: 100000;
+$z_tooltip: 1000000;
 
-$monospace-fonts: Consolas, "Andale Mono WT", "Andale Mono", "Lucida Console", "Lucida Sans Typewriter", "DejaVu Sans Mono", "Bitstream Vera Sans Mono", "Liberation Mono", "Nimbus Mono L", Monaco, "Courier New", Courier, monospace;
+$sans-fonts: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial, sans-serif;
+// Until the rest of the site has the new ones
+$announcement_red: #ae0000;
+$color_navbar: #3b3b3b;
+$color_button_bottom: #265a88;
+$color_button_border: #245580;
+$color_button_close: #24710e;
+$color_button_reopen: #853011;
+$table_header_rounding: 4px;
+
+$monospace-fonts: ui-monospace, "SF Mono", "Cascadia Mono", "Segoe UI Mono", Consolas, "Andale Mono WT", "Andale Mono", "Lucida Console", "Lucida Sans Typewriter", "DejaVu Sans Mono", "Bitstream Vera Sans Mono", "Liberation Mono", "Nimbus Mono L", Monaco, "Courier New", Courier, monospace;

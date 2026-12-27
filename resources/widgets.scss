@@ -23,12 +23,6 @@
     }
 }
 
-@mixin colored-box($text, $background, $border) {
-    color: $text;
-    background-color: $background;
-    border-color: $border;
-}
-
 .social i {
     display: inline;
     font-size: 1.9em;
@@ -129,26 +123,6 @@ input {
 
 textarea {
     @include text-input;
-}
-
-// Bootstrap-y copy button
-.btn-clipboard {
-    top: 0;
-    right: 0;
-    display: block;
-    font-size: 12px;
-    color: $color_primary50;
-    cursor: pointer;
-    background-color: $color_pageBg;
-    border: 1px solid $color_primary25;
-    border-radius: 0 $widget_border_radius;
-    position: absolute;
-    padding: 5px 8px;
-}
-
-.copy-clipboard {
-    position: relative;
-    margin-top: 1.5em;
 }
 
 // Bootstrap-y tabs
@@ -296,64 +270,6 @@ ul.pagination {
     margin-top: 10px;
 }
 
-.alert {
-    padding: 15px;
-    margin-bottom: 20px;
-    border: 1px solid transparent;
-    border-radius: $widget_border_radius;
-}
-
-.alert-info {
-    @include colored-box($color_info100, $color_info25, $color_info50);
-}
-
-.alert-warning {
-    @include colored-box($color_warning100, $color_warning25, $color_warning50);
-}
-
-.alert-danger {
-    @include colored-box($color_danger100, $color_danger25, $color_danger50);
-}
-
-.alert-dismissable, .alert-dismissible {
-    padding-right: 35px;
-}
-
-.alert-dismissable .close, .alert-dismissible .close {
-    position: relative;
-    top: -2px;
-    right: -21px;
-    color: inherit;
-}
-
-.close {
-    float: right;
-    font-size: 21px;
-    font-weight: 700;
-    line-height: 1;
-    color: $color_primary100;
-    opacity: 0.2;
-}
-
-a.close {
-    text-decoration: none !important;
-    font-size: 18px !important;
-    line-height: 1;
-
-    &:hover {
-        color: $color_primary100;
-    }
-}
-
-.close {
-    &:focus, &:hover {
-        color: #000;
-        text-decoration: none;
-        cursor: pointer;
-        opacity: 0.5;
-    }
-}
-
 .badge {
     min-width: 10px;
     padding: 0 7px;
@@ -429,59 +345,4 @@ a.close {
     text-align: center;
     color: white;
     font-weight: 600;
-}
-
-.semibold {
-    font-weight: 600;
-}
-
-.messages {
-    list-style-type: none;
-    padding: 0;
-
-    li {
-        padding: 1em 1.5em;
-        margin-bottom: 1em;
-        border: 1px solid transparent;
-        border-radius: 5px;
-
-        &.debug {
-            @include colored-box($color_primary75, $color_primary10, $color_primary25);
-        }
-
-        &.info {
-            @include colored-box($color_info100, $color_info25, $color_info50);
-        }
-
-        &.success {
-            @include colored-box($color_success100, $color_success25, $color_success50);
-        }
-
-        &.warning {
-            @include colored-box($color_warning100, $color_warning25, $color_warning50);
-        }
-
-        &.error {
-            @include colored-box($color_danger100, $color_danger25, $color_danger50);
-        }
-    }
-}
-
-details {
-    border: 1px solid $color_primary25;
-    background: $color_primary5;
-    margin: 1em 0;
-    padding: 5px 10px;
-    border-radius: $widget_border_radius;
-
-    > summary:first-of-type {
-        font-weight: 600;
-        cursor: pointer;
-    }
-
-    &[open] > summary:first-of-type {
-        margin-bottom: 5px;
-        padding-bottom: 5px;
-        border-bottom: 1px solid $color_primary25;
-    }
 }

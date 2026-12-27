@@ -1,9 +1,7 @@
 @use "vars" as *;
 
 @mixin content-description {
-    line-height: 1.5em;
-    font-size: 1em;
-    font-family: "Segoe UI", "Lucida Grande", Arial, sans-serif;
+    line-height: 1.5;
     overflow-wrap: break-word;
     @content;
 
@@ -22,81 +20,61 @@
     }
 
     h1, h2, h3, h4, h5, h6 {
-        font-weight: normal;
-        color: $color_primary90;
-        margin-bottom: 0.75em;
-        padding: 0;
-        background: 0;
-    }
-
-    h3, h4, h5, h6 {
-        font-weight: bold;
+        font-weight: 600;
+        line-height: 1.3;
+        margin: 1em 0 0.5em;
     }
 
     h1 {
-        font-size: 2.5em;
+        font-size: $font_title;
     }
 
-    h2 {
-        font-size: 2em;
-    }
-
-    h3 {
-        font-size: 1.6em;
-        margin: 0;
-        padding: 0;
+    h2, h3 {
+        font-size: $font_large;
     }
 
     h4 {
-        font-size: 1.4em;
-        border-bottom: 1px solid rgba($color_primary100, 0.1);
-        line-height: 1.225;
+        font-size: $font_section;
+        border-bottom: 1px solid $color_primary25;
         padding-bottom: 0.3em;
-        padding-top: 0.5em;
     }
 
     h5 {
-        font-size: 1.15em;
-        margin-top: 0;
+        font-size: $font_entry;
     }
 
     h6 {
-        font-size: 0.9em;
+        font-size: $base_font_size;
     }
 
     blockquote {
-        color: $color_primary50;
+        color: $color_muted;
         margin: 0;
         padding-left: 1.5em;
-        border-left: 0.5em $color_base_description_blockquote solid;
+        border-left: 4px solid $color_primary25;
     }
 
     hr {
         display: block;
         height: 0;
         border: 0;
-        font-style: italic;
         border-bottom: 1px solid $color_primary25;
         margin: 25px 0 20px;
         padding: 0;
     }
 
     pre, code, kbd, samp, span.code {
-        color: $color_primary100;
         page-break-inside: avoid;
         font-family: $monospace-fonts;
-        font-size: 0.98em;
+        font-size: 0.93em;
     }
 
     code, span.code {
         font-family: $monospace-fonts !important;
-        margin: 0 2px;
-        padding: 0 5px;
+        padding: 1px 5px;
         border: 1px solid $color_primary25;
         background-color: $color_primary5;
-        border-radius: $widget_border_radius;
-        font-size: 0.95em;
-        color: $color_primary75;
+        border-radius: $label_border_radius;
     }
 
     pre {
@@ -106,22 +84,14 @@
         padding: 1em;
         border: 1px solid $color_primary25;
         background-color: $color_primary5;
-        color: $color_primary100;
         border-radius: $widget_border_radius;
 
         code, div.code {
             border: 0;
-            line-height: 1em;
-            margin: 0;
             padding: 0;
             background: transparent;
             font-size: 1em;
-            color: $color_primary100;
         }
-    }
-
-    b, strong {
-        font-weight: bold;
     }
 
     dfn {
@@ -129,16 +99,14 @@
     }
 
     ins {
-        background: #ff9;
-        color: #000;
+        background: $color_success25;
+        color: $color_success100;
         text-decoration: none;
     }
 
     mark {
-        background: #ff0;
-        color: #000;
-        font-style: italic;
-        font-weight: bold;
+        background: $color_warning50;
+        color: $color_primary100;
     }
 
     sub {
@@ -179,5 +147,17 @@
 
     td {
         vertical-align: top;
+    }
+}
+
+@mixin trim-top {
+    > :first-child, > :first-child > :first-child {
+        margin-top: 0 !important;
+    }
+}
+
+@mixin trim-bottom {
+    > :last-child, > :last-child > :last-child, > :last-child > .codehilite:last-child > pre {
+        margin-bottom: 0 !important;
     }
 }

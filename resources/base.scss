@@ -1,4 +1,16 @@
 @use "vars" as *;
+@use "mixins";
+
+:root {
+    color-scheme: if($is_light_theme, light, dark);
+    accent-color: $highlight_blue;
+    @include mixins.larger-text;
+}
+
+:focus-visible {
+    outline: 2px solid $highlight_blue;
+    outline-offset: 2px;
+}
 
 a {
     color: $color_link75;
@@ -7,10 +19,7 @@ a {
 
     &:hover {
         color: $color_link100;
-    }
-
-    &:active {
-        color: $color_link200;
+        text-decoration: underline;
     }
 }
 
@@ -27,6 +36,10 @@ table.sortable thead {
     color: #666;
     font-weight: bold;
     cursor: default;
+}
+
+canvas {
+    color: $color_muted;
 }
 
 th {
@@ -52,11 +65,29 @@ pre {
 hr {
     display: block;
     height: 0;
+    margin-inline: 0;
     border: 0;
     font-style: italic;
     border-bottom: 1px solid $color_primary25;
     padding: 0;
     color: rgba(0, 0, 0, 0.2);
+}
+
+details {
+    @include mixins.box;
+    margin: 1em 0;
+    padding: 8px 12px;
+
+    > summary:first-of-type {
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+    &[open] > summary:first-of-type {
+        margin-bottom: 5px;
+        padding-bottom: 5px;
+        border-bottom: 1px solid $color_primary25;
+    }
 }
 
 .dashed {
@@ -67,39 +98,25 @@ th {
     vertical-align: middle;
 }
 
-.form-area {
-    display: inline-block;
-    background: $color_primary5;
-    padding: 5px 10px 10px;
-    border-radius: $widget_border_radius;
-    border: 1px solid $color_primary25;
-}
-
-div.info-float {
-    float: right;
-    padding: 10px;
-}
-
 footer {
-    color: $color_primary50;
-    display: block;
-    width: 100%;
-    position: absolute;
-    bottom: 0;
+    @include mixins.small-print;
+    padding: 9px;
     text-align: center;
-    height: 40px;
     border-top: 1px solid $color_primary25;
     background: $color_primary10;
+    @include mixins.same-text($font_small);
 
     .powered-by {
-        color: $color_primary50;
+        color: $color_muted;
     }
 
     .language-form {
         display: inline;
 
         select {
-            height: 1.5em;
+            height: 24px;
+            padding-block: 0;
+            font-size: $font_small;
         }
     }
 }
@@ -110,9 +127,9 @@ body {
     margin: 0 auto;
     max-width: 107em;
     font-size: $base_font_size;
-    line-height: 1.231;
-    background: $color_primary5;
-    font-family: "Segoe UI", "Lucida Grande", Arial, sans-serif;
+    line-height: 1.357;
+    background: $color_backdrop;
+    font-family: $sans-fonts;
     color: $color_primary100;
     height: 100%;
 }
@@ -121,63 +138,47 @@ body {
     cursor: default;
 }
 
-h1 {
-    font-size: 5em;
-    letter-spacing: -2px;
-    margin: 0;
-    padding: 0;
-    line-height: 1em;
+.grayed {
+    color: $color_muted;
 }
 
-b {
-    font-weight: bold;
+b, strong, th {
+    font-weight: 600;
 }
 
-h2 {
-    font-weight: 400;
-    font-size: 2em;
-    border-radius: $widget_border_radius;
-    padding: 0;
+h1, h2, h3, h4 {
+    font-size: $font_section;
+    font-weight: 600;
     margin: 0;
 }
 
-h3 {
-    font-weight: 400;
-    font-size: 1.4em;
-    border-radius: $widget_border_radius;
-    padding: 0;
-    margin: 0;
-}
-
-h4 {
-    font-size: 1.1em;
-    padding: 0;
-    margin: 0;
+h1, body > h2, #content > h2 {
+    @include mixins.page-title;
 }
 
 #content {
-    margin: 52px auto auto;  // below the navigation bar
+    margin: $navbar_height + 17px auto auto;
     width: 90%;
-    height: 100%;
     min-height: 25em;
-    display: block;
+    flex: 1 0 auto;
 
-    .title {
-        color: $color_primary75;
+    > hr {
+        margin-block: 4px 8px;
     }
 }
 
 html {
+    -moz-text-size-adjust: none;
+    text-size-adjust: 100%;
     position: relative;
     height: 100%;
+    scroll-padding-top: $navbar_height + 6px;
 }
 
 noscript #noscript {
-    font-family: Arial, sans-serif;
-    font-size: 111%;
     color: white;
-    font-weight: bold;
-    background: $announcement_red;
+    font-weight: 600;
+    background: $color_solid_red;
     text-align: center;
     padding: 5px 0;
     left: 0;
@@ -187,34 +188,46 @@ noscript #noscript {
 }
 
 #announcement {
-    font-family: Arial, sans-serif;
-    font-size: 111%;
     color: white;
-    font-weight: bold;
-    background: $announcement_red;
+    font-weight: 600;
+    background: $color_solid_red;
     text-align: center;
     max-width: 30%;
-    position: fixed;
+    position: sticky;
+    align-self: flex-end;
+    margin: 0 12px 8px;
     border-radius: $widget_border_radius;
+    box-shadow: $floating_shadow;
     z-index: $z_announcement;
-    bottom: -4px;
-    right: -4px;
-    padding: 5px 6px 6px 5px;
+    bottom: 5px;
+    padding: 6px 12px;
+    @include mixins.same-text;
 
     a {
-        color: orange;
+        color: white;
+        text-decoration: underline;
+    }
+
+    @media (max-width: 1024px) {
+        max-width: 60%;
+
+        #contest-info ~ #page-container & {
+            bottom: calc(10% + 8px);
+        }
     }
 }
 
 .time {
-    color: $color_primary75;
+    color: var(--time-color, #{$color_muted});
 }
 
 .toggle {
-    font-weight: bold;
+    font-weight: 600;
 
-    .fa {
-        transition: transform 0.4s;
+    @media (prefers-reduced-motion: no-preference) {
+        .fa {
+            transition: transform 0.15s;
+        }
     }
 
     &.open .fa {
@@ -222,36 +235,26 @@ noscript #noscript {
     }
 }
 
-#form-errors, .form-errors {
-    background: rgba(255, 0, 0, 0.3);
-    border: 3px solid red;
-    border-radius: $widget_border_radius;
-    padding: 0 1em 0.1em;
-    margin: 0.3em 0 0.5em;
-}
-
 #contest-info {
-    font-size: 1.25em;
-    border: 5px solid $highlight_blue;
-    border-left: 5px dotted white;
-    border-radius: 0 $widget_border_radius $widget_border_radius 0;
-    background: rgba(0, 0, 0, 0.77);
+    font-size: $font_entry;
+    border-radius: $widget_border_radius;
+    background: $color_head;
+    box-shadow: $floating_shadow;
     z-index: $z_contest_timer;
-    padding: 10px 12px;
-    color: white;
+    max-width: calc(100% - 20px);
+    box-sizing: border-box;
+    padding: 8px 12px;
     cursor: move;
     position: fixed;
     left: 20px;
-    top: 90%;
-    max-width: calc(100% - 20px);
-    box-sizing: border-box;
+    top: min(90%, 100% - 68px);
     display: none;
 
     a {
-        min-height: 1.4em;
-        padding: 0;
-        margin: 0;
-        color: white;
+        padding-left: 12px;
+        border-left: 4px dotted $color_head_text_muted;
+        color: $color_head_text;
+        font-variant-numeric: tabular-nums;
         display: flex;
     }
 
@@ -269,7 +272,15 @@ noscript #noscript {
     }
 }
 
+@media (max-width: 1024px) {
+    #contest-info ~ #page-container footer {
+        padding-bottom: calc(max(10vh, 68px) + 9px);
+    }
+}
+
 #page-container {
+    display: flex;
+    flex-direction: column;
     min-height: 100%;
     position: relative;
     margin: 0 auto;
@@ -279,7 +290,12 @@ noscript #noscript {
 }
 
 #content-body {
-    padding-bottom: 4em;  // room for the footer
+    clear: both;
+    padding-bottom: $page_gap;
+
+    > p:first-child {
+        margin-top: 0;
+    }
 }
 
 .title-line-action {
@@ -306,9 +322,29 @@ math {
     }
 }
 
-@media (max-width: 760px) {
+@media (max-width: $phone) {
     #content {
+        margin: 53px 0 0;
         width: auto;
-        padding: 0 5px;
+        padding: 0 $page_edge;
     }
+
+    #content-body {
+        padding-bottom: 1em;
+    }
+
+    // The footer has more lines there, so it needs its own space. `sticky` only moves it to the end of short pages.
+    footer {
+        position: sticky;
+        top: 100vh;
+        padding-bottom: 5px;
+    }
+}
+
+.form-area {
+    display: inline-block;
+    background: $color_primary5;
+    padding: 5px 10px 10px;
+    border-radius: $widget_border_radius;
+    border: 1px solid $color_primary25;
 }

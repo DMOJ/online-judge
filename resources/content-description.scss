@@ -1,25 +1,45 @@
 @use "vars" as *;
+@use "mixins";
 @use "base-description";
 
 .content-description {
     @include base-description.content-description;
+
+    :where(.table) {
+        margin-bottom: $title_gap;
+    }
+
+    :is(h1, h2, h3, h4, h5, h6) + .codehilite > * {
+        margin-top: $title_gap;
+    }
+
+    :where(.table:is(:not(:has(th)), :has(th + td, [rowspan]))) {
+        border-width: 0 1px 1px 0;
+
+        :is(th, td) {
+            border: solid $color_primary25;
+            border-width: 1px 0 0 1px;
+            box-shadow: none;
+        }
+    }
 }
 
-.display-math {
-    display: block;
-    text-align: center;
-    margin-left: auto;
-    margin-right: auto;
+.parts > .content-description {
+    @include base-description.trim-top;
+    @include base-description.trim-bottom;
 }
 
-@media (min-width: 700px) {
+#common-content {
+    @include mixins.parts;
+}
+
+@media not screen and (max-width: $phone) {
     #common-content {
-        display: flex;
         flex-direction: row-reverse;
     }
 
     #content-left {
-        flex: 5;
+        flex: var(--content-flex, 5);
         width: 100%;
 
         &.split-common-content {
@@ -33,50 +53,21 @@
 
     #content-right {
         flex: 1;
-        max-width: 12.5em;
-        padding-left: 1.5em;
-        padding-top: 1em;
+        max-width: var(--side-width, 12.5em);
 
         .info-float {
-            float: none;
-            padding: 0;
             position: sticky;
-            top: 70px;
-            width: 100%;
+            top: $navbar_height + 26px;
         }
     }
 }
 
-@media not all and (min-width: 700px) {
-    #content-right .info-float {
-        float: none;
-        width: 100% !important;
-        position: static !important;
-        box-sizing: border-box;
-    }
+.info-float hr {
+    margin: 7px 0;
 }
 
-a.view-pdf {
-    padding-top: 0.6em;
-    display: inline-block;
-}
-
-.problem-title {
-    display: flex;
-
-    .spacer {
-        display: inline-block;
-        flex: 1 1 1px;
-    }
-}
-
-.info-float .fa {
-    color: $color_primary100;
-    padding-right: 0.2em;
-}
-
-#problem-types, #allowed-langs {
-    .toggled {
-        margin-left: 1.3em;
+@media screen and (max-width: $phone) {
+    .parts > #common-content, .parts > #common-content .info-float {
+        gap: $title_gap;
     }
 }

@@ -14,7 +14,7 @@ $ratings: (
 }
 
 .deleted-user, .deleted-user a {
-    color: #999;
+    color: $color_rating_none;
     font-weight: normal;
     text-decoration: line-through $color_primary100;
 }
@@ -30,6 +30,8 @@ $ratings: (
 
 svg.rate-box {
     width: 1.2em;
+    overflow: visible;
+    vertical-align: -0.25em;
 
     circle {
         fill: none;
@@ -41,7 +43,7 @@ svg.rate-box {
     }
 
     &.rate-primary0 {
-        @include rate-svg-color($color_primary0);
+        @include rate-svg-color(currentColor);
     }
 
     @each $rating, $color in $ratings {
@@ -91,16 +93,8 @@ svg.rate-box {
 
 .rate-group {
     white-space: nowrap;
-    display: inline-block;
-    color: black;
-
-    .rating {
-        display: inline-block;
-        vertical-align: middle;
-    }
 
     .rate-box {
-        margin-right: 0.2em;
-        vertical-align: middle;
+        margin-right: 4px;
     }
 }
