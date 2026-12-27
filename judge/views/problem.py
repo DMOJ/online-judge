@@ -439,7 +439,7 @@ class ProblemList(QueryStringSortMixin, TitleMixin, SolvedProblemMixin, ListView
 
     def get_normal_queryset(self):
         filter = Q(is_public=True)
-        if not self.request.user.has_perm('see_organization_problem'):
+        if not self.request.user.has_perm('judge.see_organization_problem'):
             org_filter = Q(is_organization_private=False)
             if self.profile is not None:
                 org_filter |= Q(organizations__in=self.profile.organizations.all())
