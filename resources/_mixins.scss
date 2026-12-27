@@ -6,7 +6,7 @@
     gap: $page_gap;
 
     > * {
-        margin-block: 0 var(--part-margin, 0) !important;
+        margin-block: var(--part-margin-top, 0) var(--part-margin, 0) !important;
     }
 
     > :is(h2, h3, h4) {
