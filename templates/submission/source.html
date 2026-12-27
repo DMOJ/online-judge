@@ -1,6 +1,5 @@
 {% extends "submission/info-base.html" %}
-{% block body %}
-    <br>
+{% block submission_body %}
     <div><a href="{{ url('submission_status', submission.id) }}">{{ _('View status') }}</a></div>
     <div><a href="{{ url('submission_source_raw', submission.id) }}">{{ _('View raw source') }}</a></div>
     {% if request.user == submission.user.user or perms.judge.resubmit_other %}
@@ -16,9 +15,7 @@
             </form>
         </div>
     {% endif %}
-    <br>
     <hr class="half-hr">
-    <br>
     <div class="source-wrap">
         <table>
             <tr>
