@@ -211,6 +211,9 @@ class RequestJoinOrganization(LoginRequiredMixin, SingleObjectMixin, FormView):
     form_class = OrganizationRequestForm
 
     def dispatch(self, request, *args, **kwargs):
+        if not request.user.is_authenticated:
+            return self.handle_no_permission()
+
         self.object = self.get_object()
         if self.object.requests.filter(user=self.request.profile, state='P').exists():
             return generic_message(self.request, _("Can't request to join %s") % self.object.name,
