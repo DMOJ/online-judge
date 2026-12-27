@@ -1,7 +1,7 @@
 @use "vars" as *;
 @use "mixins";
 
-.ace_editor.ace-#{if($is_light_theme, github, twilight)} {
+.ace_editor.ace-#{$ace_theme} {
     background: $color_primary0;
 
     .ace_gutter {
