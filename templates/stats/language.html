@@ -1,34 +1,52 @@
 {% extends "stats/base.html" %}
+
+{% block body_class %}parts{% endblock %}
+
 {% block chart_body %}
-    <h3>{{ _('Submission Statistics') }}</h3>
-    <div id="status-counts" class="stats-chart">
-        <canvas width="400" height="300"></canvas>
+    <div class="stats-charts">
+        <div class="sidebox">
+            <h3>{{ _('Submission Statistics') }}</h3>
+            <div class="sidebox-content">
+                <div id="status-counts" class="stats-chart stats-pie">
+                    <canvas></canvas>
+                </div>
+            </div>
+        </div>
     </div>
 
-    <h3>{{ _('Submissions by Language') }}</h3>
-    <div id="lang-all" class="stats-chart">
-        <canvas width="400" height="300"></canvas>
+    <div class="stats-charts">
+        <div class="sidebox">
+            <h3>{{ _('Submissions by Language') }}</h3>
+            <div class="sidebox-content">
+                <div id="lang-all" class="stats-chart stats-pie">
+                    <canvas></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div class="sidebox">
+            <h3>{{ _('AC Submissions by Language') }}</h3>
+            <div class="sidebox-content">
+                <div id="lang-ac" class="stats-chart stats-pie">
+                    <canvas></canvas>
+                </div>
+            </div>
+        </div>
     </div>
 
-    <h3>{{ _('AC Submissions by Language') }}</h3>
-    <div id="lang-ac" class="stats-chart">
-        <canvas width="400" height="300"></canvas>
-    </div>
-
-    <h3>{{ _('Language AC Rate') }}</h3>
-    <div id="ac-rate" class="stats-chart">
-        <canvas></canvas>
+    <div class="sidebox">
+        <h3>{{ _('Language AC Rate') }}</h3>
+        <div class="sidebox-content">
+            <div id="ac-rate" class="stats-chart">
+                <canvas></canvas>
+            </div>
+        </div>
     </div>
 {% endblock %}
 
 {% block bodyend %}
     <script type="text/javascript">
         $(function () {
-            Chart.defaults.global.scaleFontFamily =
-                Chart.defaults.global.tooltipFontFamily =
-                    Chart.defaults.global.tooltipTitleFontFamily =
-                        $('body').css('font-family');
-
             function pie_chart(url, $chart) {
                 $.getJSON(url, function (data) {
                     draw_pie_chart(data, $chart);

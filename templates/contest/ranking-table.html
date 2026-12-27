@@ -4,14 +4,14 @@
     {% if has_rating %}
         <th class="rating-column">{{ _('Rating') }}</th>
     {% endif %}
-    <th class="organization-column">{{ _('Organization') }}</th>
+    <th class="organization-column text-cell">{{ _('Organization') }}</th>
 {% endblock %}
 
 {% block after_rank %}
     {% if has_rating %}
         <td class="rating-column">{% if user.participation_rating %}{{ rating_number(user.participation_rating) }}{% endif %}</td>
     {% endif %}
-    <td class="organization-column">
+    <td class="organization-column text-cell">
         {% if user.organization %}
             <span class="organization"><a href="{{ user.organization.get_absolute_url() }}">
                 {{- user.organization.short_name -}}

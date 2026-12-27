@@ -1,98 +1,145 @@
 @use "vars" as *;
+@use "mixins";
 
 #contest-calendar {
-    border-collapse: collapse;
-    width: 100%;
-
-    th {
-        border: 1px solid $color_primary25;
-        background: $color_primary5;
-    }
+    table-layout: fixed;
 
     td {
-        height: 110px;
-        width: 170px;
+        height: 64px;
+        padding: 4px;
+        text-align: left;
         vertical-align: top;
-        border: 1px solid $color_primary25;
-        transition-duration: 0.2s;
+
+        + td {
+            border-left: 1px solid $color_primary25;
+        }
 
         .num {
             text-align: right;
-            font-weight: bold;
+            font-size: $font_small;
+            font-weight: 600;
             display: block;
-            border-bottom: 1px dashed $color_primary25;
-            padding-right: 0.2em;
-            margin-bottom: 0.4em;
+        }
+
+        .weekday {
+            display: none;
+            color: $color_muted;
+            font-weight: normal;
         }
 
         ul {
-            font-size: 0.75em;
+            font-size: $font_tiny;
+            line-height: 16px;
             padding: 0;
             margin: 0;
+            overflow-wrap: anywhere;
 
             li {
-                margin: 0 0 0.2em 17px;
+                margin: 2px 0;
+                padding-left: 14px;
 
                 i.fa {
-                    color: $color_link200;
+                    left: 0;
+                    width: auto;
+                    color: $color_link75;
                 }
 
-                a {
-                    color: $color_primary75;
-
-                    &:hover {
-                        text-decoration: underline;
-                    }
+                &.end i.fa {
+                    color: $color_muted;
                 }
             }
-        }
-
-        &:hover {
-            background: rgba($color_link100, 0.2);
         }
     }
 
     .noday {
-        background: $color_primary10;
+        background: $color_primary5;
+        color: $color_muted;
     }
 
     .today {
-        background: rgba($color_link200, 0.2);
+        background: $highlight_blue_soft;
     }
+
+    @media (max-width: $phone) {
+        &, tbody, tr {
+            display: block;
+        }
+
+        th, .noday {
+            display: none;
+        }
+
+        td {
+            display: flex;
+            height: auto;
+
+            + td {
+                border-left: 0;
+            }
+
+            .num {
+                display: flex;
+                justify-content: space-between;
+                width: 100px;
+                margin-right: 16px;
+                line-height: 24px;
+            }
+
+            .weekday {
+                display: inline;
+            }
+
+            ul {
+                flex: 1;
+            }
+        }
+
+        tr:last-child > td:has(+ td:not(.noday)) {
+            border-bottom: 1px solid $color_primary25;
+            border-radius: 0;
+        }
+    }
+}
+
+.calendar-navigation {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 4px;
 }
 
 #banner {
     border-bottom: 1px solid $color_primary25;
-    padding-bottom: 1em;
-    color: $color_primary75;
-    font-size: $base_font_size;
+    padding-bottom: 8px;
 
     a.date {
         display: block;
         text-decoration: none;
         text-align: center;
         line-height: 1.3;
-        font-size: 2.3em;
-        padding-bottom: 0.15em;
-        color: $color_link50;
+        font-size: $font_title;
+        font-variant-numeric: tabular-nums;
+        margin-top: 4px;
 
-        &:hover {
-            color: $color_link100;
-        }
-
-        &:active {
-            color: $color_link200;
+        .time-remaining {
+            display: inline-block;
         }
     }
 
     #time {
         text-align: center;
-        display: block;
+        text-wrap: balance;
+        margin: 4px 0 8px;
     }
 
     div#details ul {
-        margin-bottom: 0;
-        list-style: none;
+        margin: 0;
+        padding-left: 20px;
+
+        li {
+            margin-top: 4px;
+        }
+
         p {
             margin: 0;
         }
@@ -100,55 +147,69 @@
 }
 
 .contest-list {
-    td {
-        vertical-align: middle !important;
+    --time-color: #{$color_primary100};
+    line-height: 21px;
 
-        &:nth-child(2) {
-            min-width: 4em;
-        }
+    th {
+        min-width: 42px;
+        padding-block: 8px;
 
-        &:nth-child(3) {
-            min-width: 6em;
+        @media (min-width: $phone + 1px) {
+            min-width: 56px;
         }
     }
 
-    tbody tr {
-        height: 4em;
+    td:first-child {
+        padding-block: 14px;
+        overflow-wrap: anywhere;
+        text-align: left;
+
+        @media (min-width: $phone + 1px) {
+            padding-left: 20px;
+        }
+    }
+
+    .contest-list-title {
+        margin-right: 8px;
+        font-size: $font_section;
     }
 
     .time-left {
-        text-align: left;
-        color: $color_primary50;
-        padding-top: 0.5em;
-    }
+        margin-top: 7px;
+        color: $color_muted;
 
-    .contest-tags {
-        padding-left: 0.75em;
-        vertical-align: top;
+        span {
+            display: inline-block;
+        }
+
+        .contest-length {
+            @media (min-width: $phone + 1px) {
+                &::before {
+                    content: "·";
+                }
+            }
+
+            @media (max-width: $phone) {
+                display: block;
+            }
+        }
     }
 
     .participate-button {
-        display: inline-block;
-        width: 90px;
-    }
-
-    .contest-block {
-        text-align: left;
-        padding: 0.5em 0.5em 0.5em 1em;
-    }
-
-    a.contest-sort-link {
-        color: $color_primary0;
+        width: auto;
+        min-width: 90px;
+        padding-inline: 8px;
+        white-space: normal;
     }
 }
 
 .contest-tag {
-    box-shadow: inset 0 -0.1em 0 rgba(0, 0, 0, 0.12);
-    padding: 0.15em 0.3em;
-    border-radius: 0.15em;
-    font-weight: 600;
-    margin-right: 0.45em;
-    position: relative;
+    @include mixins.tag;
+
+    h2 & {
+        margin-right: 24px;
+        font-size: $font_title;
+    }
 }
 
 .contest-tag-hidden {
@@ -178,78 +239,83 @@
 }
 
 .contest-tag-rated {
-    background-color: #e54c14;
+    background-color: #d34612;
     color: white;
 }
 
 .contest-list-title {
-    font-size: 18px;
+    font-size: $font_entry;
     font-weight: 600;
 }
 
-form.contest-join-pseudotab {
-    display: inline;
-    padding: 6px 8px !important;
-    line-height: 1.7em;
-    margin-left: 0.5em;
-    border-bottom-left-radius: 0;
-    border-bottom-right-radius: 0;
+.contest-join-pseudotab {
+    position: sticky;
+    right: 0;
+    display: flex;
+    align-items: center;
+    margin-bottom: 1px;
+    padding-left: $tab_padding;
+    background: linear-gradient(to right, transparent, $color_pageBg $tab_padding);
+    @include mixins.same-text;
 
-    input {
-        display: inline;
-        border: none;
-        padding: 0;
-        background: none;
-        font-weight: 600;
+    :focus-visible {
+        outline-color: $color_head_text;
+        outline-offset: -4px;
     }
+}
+
+ul:has(> .contest-join-pseudotab) {
+    --tab-align: start;
+    scroll-padding-inline: 12px;
 }
 
 .contest-participation-operation {
     float: right;
-    padding: 0 5px;
 
     .fa {
-        color: $color_primary75;
+        color: $color_muted;
     }
 
-    a + a {
-        padding-left: 1px;
+    form {
+        display: inline;
+    }
+}
+
+.ranking-options {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 16px;
+
+    input {
+        margin: 0 4px 2px 0;
     }
 }
 
 #ranking-table {
-    .user-name {
-        min-width: 20em;
-        position: relative;
-    }
+    @media (max-width: $phone) {
+        .user-name {
+            min-width: 6em;
 
-    .user-name a, .user-name form {
-        display: inline-block;
-    }
-
-    .rating-column {
-        min-width: 3em;
-    }
-
-    td {
-        height: 2.5em;
-
-        a:hover {
-            text-decoration: underline;
+            a {
+                display: inline-block;
+                max-width: 8em;
+                overflow-wrap: anywhere;
+            }
         }
     }
 
-    a {
+    // The parent of the tooltip with the start time.
+    .user-name > span {
+        position: relative;
+    }
+
+    td {
+        height: 35px;
+    }
+
+    .points a, td > a {
         display: block;
-    }
-
-    /* Make problem table headers green on hover */
-    th a:hover {
-        color: #0f0;
-    }
-
-    .rank {
-        min-width: 2.5em;
     }
 
     .points {
@@ -257,52 +323,45 @@ form.contest-join-pseudotab {
     }
 
     .disqualified {
-        background-color: $color_contest_ranking_disqualified;
+        background-color: $color_danger25;
     }
 
     .full-score, .full-score a {
-        font-weight: bold;
-        color: green;
+        font-weight: 600;
+        color: $color_success100;
     }
 
     .partial-score, .partial-score a {
-        color: green;
+        color: $color_partial100;
     }
 
-    .failed-score, .failed-score a {
-        font-weight: bold;
-        color: red;
+    .failed-score, .failed-score a, .pretest-failed-score, .pretest-failed-score a {
+        font-weight: 600;
+        color: $color_danger100;
     }
 
     .pretest-full-score, .pretest-full-score a {
-        font-weight: bold;
-        color: $highlight_blue;
+        font-weight: 600;
+        color: $color_info100;
     }
 
     .pretest-partial-score, .pretest-partial-score a {
-        color: $highlight_blue;
-    }
-
-    .pretest-failed-score, .pretest-failed-score a {
-        font-weight: bold;
-        color: red;
+        color: $color_info100;
     }
 
     .user-points, .user-points a {
-        font-weight: bold;
+        font-weight: 600;
         color: $color_primary100;
     }
 
-    .solving-time {
-        color: $color_primary50;
-        font-weight: normal;
-        font-size: 0.75em;
-        padding-bottom: -0.75em;
+    .solving-time, small {
+        color: $color_muted;
     }
 
-    .point-denominator {
-        border-top: 1px solid $color_primary50;
-        font-size: 0.7em;
+    .solving-time, small, .point-denominator {
+        font-weight: normal;
+        font-size: $font_tiny;
+        line-height: 16px;
     }
 
     .start-time {
@@ -311,12 +370,9 @@ form.contest-join-pseudotab {
 
     .organization-column {
         display: none;
-        text-align: left;
-        border-right: none;
 
         a {
-            color: $color_primary50;
-            font-weight: 600;
+            color: $color_muted;
         }
     }
 }

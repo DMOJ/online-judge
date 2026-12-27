@@ -33,14 +33,14 @@
                 {# Allow users to leave the virtual contest #}
                 {% if in_contest %}
                     <form action="{{ url('contest_leave', contest.key) }}" method="post"
-                          class="contest-join-pseudotab unselectable button">
+                          class="contest-join-pseudotab">
                         {% csrf_token %}
                         <input type="submit" class="leaving-forever" value="{{ _('Leave contest') }}">
                     </form>
                 {% else %}
                     {# Allow users to virtual join #}
                     <form action="{{ url('contest_join', contest.key) }}" method="post"
-                          class="contest-join-pseudotab unselectable button">
+                          class="contest-join-pseudotab">
                         {% csrf_token %}
                         <input type="submit" value="{{ _('Virtual join') }}" class="contest-join">
                     </form>
@@ -49,7 +49,7 @@
                 {# Allow users to leave the contest #}
                 {% if in_contest %}
                     <form action="{{ url('contest_leave', contest.key) }}" method="post"
-                          class="contest-join-pseudotab unselectable button">
+                          class="contest-join-pseudotab">
                         {% csrf_token %}
                         <input type="submit" value="
                             {%- if request.participation.spectate %}
@@ -60,7 +60,7 @@
                     </form>
                 {% elif contest.is_live_joinable_by(request.user) %}
                     <form action="{{ url('contest_join', contest.key) }}" method="post"
-                          class="contest-join-pseudotab unselectable button">
+                          class="contest-join-pseudotab">
                         {% csrf_token %}
                         <input type="submit"
                                class="contest-join{% if not has_joined %} first-join{% endif %}"
@@ -68,13 +68,13 @@
                     </form>
                 {% elif contest.is_spectatable_by(request.user) %}
                     <form action="{{ url('contest_join', contest.key) }}" method="post"
-                          class="contest-join-pseudotab unselectable button">
+                          class="contest-join-pseudotab">
                         {% csrf_token %}
                         <input type="submit" value="{{ _('Spectate contest') }}" class="contest-join">
                     </form>
                 {% else %}
                     <form action="{{ url('contest_join', contest.key) }}" method="post"
-                          class="contest-join-pseudotab unselectable button disabled">
+                          class="contest-join-pseudotab">
                         {% csrf_token %}
                         <input type="submit" class="disabled"
                                title="{{ _('You cannot join this contest.') }}"
@@ -85,7 +85,7 @@
         {% endif %}
     {% elif contest.started %}
         <form action="{{ url('auth_login') }}" method="get"
-              class="contest-join-pseudotab unselectable button">
+              class="contest-join-pseudotab">
             <input type="hidden" name="next" value="{{ LOGIN_RETURN_PATH|urlencode }}">
             <input type="submit" value="{{ _('Log in to participate') }}">
         </form>

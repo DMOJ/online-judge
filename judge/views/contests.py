@@ -12,8 +12,8 @@ from django.conf import settings
 from django.contrib.auth.mixins import LoginRequiredMixin, PermissionRequiredMixin
 from django.core.exceptions import ImproperlyConfigured, ObjectDoesNotExist
 from django.db import IntegrityError
-from django.db.models import BooleanField, Case, Count, F, FloatField, IntegerField, Max, Min, Q, Sum, Value, When
-from django.db.models.expressions import CombinedExpression, Exists, OuterRef
+from django.db.models import BooleanField, Case, Count, F, Max, Min, Q, Sum, Value, When
+from django.db.models.expressions import Exists, OuterRef
 from django.http import Http404, HttpResponse, HttpResponseBadRequest, HttpResponseRedirect
 from django.shortcuts import get_object_or_404, render
 from django.template.defaultfilters import date as date_filter
@@ -599,11 +599,8 @@ class ContestStats(TitleMixin, ContestMixin, DetailView):
 
         queryset = Submission.objects.filter(contest_object=self.object)
 
-        ac_count = Count(Case(When(result='AC', then=Value(1)), output_field=IntegerField()))
-        ac_rate = CombinedExpression(ac_count / Count('problem'), '*', Value(100.0), output_field=FloatField())
-
         status_count_queryset = list(
-            queryset.values('problem__code', 'result').annotate(count=Count('result'))
+            queryset.values('problem__code', 'result').annotate(count=Count('id'))
                     .values_list('problem__code', 'result', 'count'),
         )
         labels, codes = [], []
@@ -611,15 +608,20 @@ class ContestStats(TitleMixin, ContestMixin, DetailView):
         if contest_problems:
             labels, codes = zip(*contest_problems)
         num_problems = len(labels)
-        status_counts = [[] for i in range(num_problems)]
+        status_counts = [defaultdict(int) for i in range(num_problems)]
         for problem_code, result, count in status_count_queryset:
             if problem_code in codes:
-                status_counts[codes.index(problem_code)].append((result, count))
+                status_counts[codes.index(problem_code)][result] = count
 
         result_data = defaultdict(partial(list, [0] * num_problems))
         for i in range(num_problems):
-            for category in _get_result_data(defaultdict(int, status_counts[i]))['categories']:
+            for category in _get_result_data(status_counts[i])['categories']:
                 result_data[category['code']][i] = category['count']
+
+        languages = list(
+            queryset.values('language__name').annotate(count=Count('id'), ac_count=Count('id', filter=Q(result='AC')))
+                    .order_by('-count', 'language__name').values_list('language__name', 'count', 'ac_count'),
+        )
 
         stats = {
             'problem_status_count': {
@@ -633,21 +635,17 @@ class ContestStats(TitleMixin, ContestMixin, DetailView):
                     for name, data in result_data.items()
                 ],
             },
-            'problem_ac_rate': get_bar_chart(
-                queryset.values('contest__problem__order', 'problem__name').annotate(ac_rate=ac_rate)
-                        .order_by('contest__problem__order').values_list('problem__name', 'ac_rate'),
-            ),
-            'language_count': get_pie_chart(
-                queryset.values('language__name').annotate(count=Count('language__name'))
-                        .filter(count__gt=0).order_by('-count').values_list('language__name', 'count'),
-            ),
-            'language_ac_rate': get_bar_chart(
-                queryset.values('language__name').annotate(ac_rate=ac_rate)
-                        .filter(ac_rate__gt=0).values_list('language__name', 'ac_rate'),
-            ),
+            'problem_ac_rate': get_bar_chart([
+                (name, counts['AC'] / sum(counts.values()) * 100)
+                for name, counts in zip(labels, status_counts) if any(counts.values())
+            ]),
+            'language_count': get_pie_chart([(name, count) for name, count, ac_count in languages]),
+            'language_ac_rate': get_bar_chart([(name, ac_count / count * 100) for name, count, ac_count in languages]),
         }
 
+        context['problem_count'] = num_problems
         context['stats'] = mark_safe(json.dumps(stats))
+        context['language_count'] = len(languages)
 
         return context
 
