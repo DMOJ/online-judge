@@ -1,0 +1,185 @@
+@use "vars" as *;
+@use "mixins";
+
+input:is([type=text], [type=password], [type=email], [type=number], [type=url]), select, textarea {
+    @include mixins.control;
+    box-sizing: border-box;
+    max-width: 100%;
+    padding: 5px 10px;
+    font: $font_field/20px $sans-fonts;
+
+    &:focus {
+        @include mixins.control-focus;
+    }
+
+    &:disabled {
+        background: $color_primary10;
+        color: $color_muted;
+    }
+}
+
+select {
+    height: 32px;
+    padding-inline: 6px;
+
+    &[multiple] {
+        height: auto;
+    }
+}
+
+::placeholder {
+    color: $color_muted;
+    opacity: 1;
+}
+
+input[type=file] {
+    font: inherit;
+
+    &::file-selector-button {
+        @include mixins.control;
+        margin-inline-end: 8px;
+        padding: 4px 10px;
+        font: inherit;
+    }
+}
+
+input[type=checkbox] {
+    margin-left: 0;
+    vertical-align: middle;
+    cursor: pointer;
+}
+
+.form-label, .filter-form-group label, .filter-select2 label, .block-header, .inline-header {
+    font-size: $font_small;
+    font-weight: 600;
+}
+
+.inline-header {
+    white-space: nowrap;
+}
+
+.filter-form-group label, .filter-select2 label {
+    display: block;
+    margin-bottom: 4px;
+}
+
+.errorlist {
+    margin: 0 0 4px;
+    padding: 0;
+    list-style: none;
+}
+
+.errorlist, .form-field-error {
+    color: $color_danger100;
+}
+
+.errorlist + input, .fullwidth-error input, .bad-file input {
+    border-color: $color_danger100;
+}
+
+.bad-file {
+    --select2-border-color: #{$color_danger100};
+}
+
+.form-submit-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.django-as-table {
+    &, tbody, tr, th, td {
+        display: block;
+        padding: 0;
+        text-align: left;
+    }
+
+    tr + tr {
+        margin-top: 12px;
+    }
+
+    th {
+        margin-bottom: 4px;
+        font-size: $font_small;
+    }
+
+    .helptext {
+        @include mixins.small-print;
+    }
+}
+
+.form-area {
+    @include mixins.box;
+    display: inline-block;
+    padding: 12px;
+}
+
+.centered-form, .small-form, .auth-flow-form {
+    max-width: 800px;
+    margin: 0 auto;
+
+    &.form-area, .form-area {
+        display: block;
+        box-sizing: border-box;
+    }
+
+    .block-header {
+        display: block;
+        margin: 12px 0 4px;
+    }
+
+    input[type=hidden] + .block-header, div.block-header:first-child {
+        margin-top: 0;
+    }
+
+    .block-field {
+        margin-top: 12px;
+    }
+
+    small {
+        padding-left: 4px;
+        color: $color_muted;
+        font-size: $font_tiny;
+        font-weight: 400;
+    }
+}
+
+.small-form, .auth-flow-form {
+    max-width: 400px;
+
+    input:not([type=checkbox], [type=submit]), select, textarea {
+        width: 100%;
+    }
+
+    h3, h4 {
+        font-size: $base_font_size;
+    }
+}
+
+.auth-flow-form {
+    margin-top: 5%;
+
+    table {
+        border-spacing: 0;
+    }
+
+    th, td {
+        padding: 0;
+    }
+
+    th {
+        padding-right: 8px;
+        color: $color_muted;
+    }
+
+    tr + tr > * {
+        padding-top: 8px;
+    }
+
+    p, h4 {
+        margin: 8px 0;
+    }
+}

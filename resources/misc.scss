@@ -25,59 +25,12 @@
     }
 }
 
-.django-as-table {
-    text-align: left;
-
-    th {
-        vertical-align: top;
-        padding-top: 4px;
-    }
-}
-
-.centered-form {
-    max-width: 800px;
-    margin: auto;
-
-    .submit-bar {
-        float: right;
-    }
-}
-
 @media (min-width: 700px) {
     .xs-br {
         display: none;
     }
 }
 
-#contest-key-container, #problem-code-container {
-    margin: 0.5em 0;
-}
-
-.clone-panel {
-    position: relative;
-    margin: 5em auto auto -10em;
-    top: 40%;
-    left: 50%;
-
-    .fullwidth input {
-        width: 100%;
-    }
-
-    ul.errorlist {
-        list-style-type: none;
-        padding-left: 0;
-        text-align: center;
-    }
-}
-
 .stats-chart {
     margin: 10px 0;
-}
-
-.auth-flow-form {
-    display: flex;
-    flex-flow: column wrap;
-    justify-content: center;
-    align-content: center;
-    padding-top: 5%;
 }

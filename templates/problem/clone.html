@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 
 {% block body %}
-    <form id="problem-clone-panel" action="" method="post" class="form-area clone-panel">
+    <form id="problem-clone-panel" action="" method="post" class="form-area auth-flow-form">
         {% csrf_token %}
         {% if form.errors %}
             <div id="form-errors">
@@ -9,9 +9,10 @@
             </div>
         {% endif %}
 
-        <div><label class="inline-header grayed">{{ _('Enter a new code for the cloned problem:') }}</label></div>
-        <div id="problem-code-container"><span class="fullwidth">{{ form.code }}</span></div>
-        <hr>
-        <button style="float:right;" type="submit">{{ _('Clone!') }}</button>
+        <label for="{{ form.code.id_for_label }}" class="block-header">{{ _('Enter a new code for the cloned problem:') }}</label>
+        {{ form.code }}
+        <div class="form-submit-group">
+            <button type="submit">{{ _('Clone!') }}</button>
+        </div>
     </form>
 {% endblock %}

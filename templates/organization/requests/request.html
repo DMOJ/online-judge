@@ -13,7 +13,7 @@
 {% endblock %}
 
 {% block body %}
-    <form action="" method="post" class="form-area">
+    <form action="" method="post" class="form-area small-form">
         {% csrf_token %}
         {% if form.show_classes %}
             {% if form.class_.errors %}
@@ -21,11 +21,13 @@
                     {{ form.class_.errors }}
                 </div>
             {% endif %}
-            <p><label for="{{ form.class_.id_for_label }}"><b>{{ _('Select your class:') }}</b></label></p>
-            <p>{{ form.class_ }}</p>
+            <label for="{{ form.class_.id_for_label }}" class="block-header">{{ _('Select your class:') }}</label>
+            {{ form.class_ }}
         {% endif %}
-        <p><label for="{{ form.reason.id_for_label }}"><b>{{ _('Your reason for joining:') }}</b></label></p>
-        <p>{{ form.reason }}</p>
-        <button type="submit">{{ _('Request!') }}</button>
+        <label for="{{ form.reason.id_for_label }}" class="block-header">{{ _('Your reason for joining:') }}</label>
+        {{ form.reason }}
+        <div class="form-submit-group">
+            <button type="submit">{{ _('Request!') }}</button>
+        </div>
     </form>
 {% endblock %}

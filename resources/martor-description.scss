@@ -5,6 +5,12 @@
 form .martor-preview {
     @include base-description.content-description {
         min-height: 400px;
+        overflow-x: auto;
+        color: $color_primary100;
+    }
+
+    > :first-child {
+        margin-top: 0;
     }
 
     ul li {
@@ -21,47 +27,77 @@ form .martor-preview {
 }
 
 .section-martor {
-    div[data-tab^="editor-tab-"] {
-        padding: 0;
-    }
+    font-family: $sans-fonts;
 
     .tab-martor-menu {
+        display: flex;
         flex-wrap: wrap;
-    }
+        align-items: flex-end;
+        border-bottom: 1px solid $color_primary25;
 
-    .tab-martor-menu a.item {
-        font-size: 0.8rem;
+        a.item {
+            display: flex;
+            align-items: center;
+            margin: 0 24px -1px 0;
+            padding: 0.5em 0;
+            border-bottom: 2px solid transparent;
+            color: $color_muted;
+            cursor: pointer;
+            font-size: var(--font-small, 0.8rem);
+            text-decoration: none;
+
+            i.icon {
+                margin-right: 0.35714286em;
+            }
+
+            &.active {
+                border-color: $highlight_blue;
+                color: $color_primary100;
+                cursor: default;
+            }
+        }
+
+        .item:not(.active) i.icon {
+            opacity: 0.9;
+        }
     }
 
     .martor-toolbar {
-        flex: 0 1 auto !important;
-        overflow-x: auto;
-        overflow-y: hidden;
+        max-width: 100%;
+        margin: 0 0 1px auto;
+    }
+
+    .segment.tab {
+        position: relative;
+        box-sizing: border-box;
+        width: 100%;
+        margin: 0;
+        padding: 1em;
+        border: 1px solid $color_primary25;
+        border-top: 0;
+        border-radius: 0 0 $widget_border_radius $widget_border_radius;
+        background: $color_pageBg;
+        box-shadow: none;
+    }
+
+    .tab[data-tab^=editor-tab-] {
+        padding: 0;
     }
 
     .martor-field {
         height: 400px;
+        border-radius: inherit;
     }
 
-    .ui.tabular.menu + .attached:not(.top).segment,
-    .ui.tabular.menu + .attached:not(.top).segment + .attached:not(.top).segment {
+    .martor-field > .resizable-b {
+        inset: auto 0 0;
+        z-index: 5;
         width: auto;
+        height: 5px;
+        cursor: ns-resize;
+        touch-action: none;
+        background: $color_primary10;
     }
-
-    .resizable .resizable-b {
-        background: $color_martor_resize_dragger !important;
-    }
-
-    /* Hacks for dark mode only */
-    .ui.basic.inverted.buttons .button, .ui.basic.inverted.button {
-        box-shadow: 0px 0px 0px 0px $color_primary0 inset !important;
-    }
-
-    .ui.attached.inverted.menu {
-        border-bottom: 2px solid $color_primary33 !important;
-    }
-
-    @include mixins.thin-scrollbars;
 }
 
 .ace_scrollbar-v {
@@ -69,13 +105,105 @@ form .martor-preview {
 }
 
 .main-martor {
-    overflow: hidden;
+    min-width: 0;
+
+    .form-submit-group {
+        flex-wrap: nowrap;
+    }
+
+    span.show-on-editor {
+        @include mixins.small-print;
+    }
 }
 
-.martor-toolbar {
-    padding: 0 0.85714286em 4px !important;
+.modal-help-guide {
+    blockquote {
+        margin: 0;
+    }
 
-    .ui.icon .markdown-image-upload {
+    td h3 {
+        font-size: $font_large;
+    }
+
+    @media (max-width: $phone) {
+        table {
+            table-layout: fixed;
+        }
+
+        th:first-child {
+            width: 37%;
+        }
+
+        th:last-child {
+            width: 34%;
+        }
+
+        th, td {
+            padding-inline: 4px;
+        }
+
+        td {
+            overflow-wrap: anywhere;
+        }
+
+        :is(th, td):is(:nth-child(3), :nth-child(4)) {
+            display: none;
+        }
+    }
+
+    img {
+        @include vars-img;
+    }
+}
+
+.martor-toolbar .buttons {
+    display: flex;
+
+    > .icon {
+        width: 32px;
+        padding: 0.5em 0;
+        border-radius: $label_border_radius;
+        color: $color_muted;
+        cursor: pointer;
+        font-size: $base_font_size;
+        line-height: 1;
+        text-align: center;
+
+        &:is(:hover, .active) {
+            background: $color_primary10;
+            color: $color_primary100;
+        }
+
+        &:focus-visible {
+            outline: 2px solid $highlight_blue;
+            outline-offset: -2px;
+        }
+
+        > i.icon {
+            margin: 0;
+            vertical-align: top;
+        }
+
+        &.dropdown > .menu {
+            @include mixins.box;
+            padding: 4px 0;
+            box-shadow: $floating_shadow;
+
+            > .item {
+                min-height: 0;
+                padding: 8px 12px;
+                color: $color_primary100;
+                font-size: 1em;
+
+                &:is(:hover, .selected) {
+                    background: $color_primary10;
+                    color: $color_primary100;
+                }
+            }
+        }
+    }
+
+    .markdown-image-upload {
         position: relative;
         overflow: hidden;
 
@@ -98,24 +226,26 @@ form .martor-preview {
 
 /* Full Screen Mode */
 .main-martor-fullscreen {
-    background: $color_primary0;
+    background: $color_pageBg;
     position: fixed;
     z-index: $z_markdown_editor;
-    max-height: 100%;
-    height: 100%;
-    width: 100%;
-    margin: 0;
-    left: 0;
-    top: 0;
-
-    .fields.martor-toolbar {
-        border-bottom: 1px solid $color_primary10;
-        margin: 0;
-    }
+    inset: 0;
+    box-sizing: border-box;
+    padding: 8px;
 
     .section-martor {
-        height: 90%;
-        position: relative;
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+    }
+
+    .active.segment {
+        flex: 1 1 0;
+        min-height: 0;
+    }
+
+    .martor-field {
+        height: 100% !important;
     }
 }
 
@@ -140,10 +270,6 @@ form .martor-preview-stale {
     right: 0;
 }
 
-.no-border {
-    border: none !important;
-}
-
 /* Live Preview */
 form .enable-living {
     .martor-preview {
@@ -156,14 +282,34 @@ form .enable-living {
 }
 
 /* Django Admin */
+.change-form {
+    .tab-martor-menu > .item {
+        color: #0074a2 !important;
+
+        &.active {
+            font-weight: bold;
+        }
+    }
+
+    #content-main .markdown-help:not(:hover) {
+        color: $color_muted;
+    }
+}
+
+.change-form .martor-preview {
+    h1, h2, h3, h4, h5, h6, pre, code {
+        color: $color_primary100;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+        padding-inline: 0;
+    }
+}
+
 .submit-row a {
     box-sizing: content-box;
 }
 
 body.overflow {
     overflow: hidden;
-}
-
-.button, input[type=submit], input[type=button], .submit-row input, a.button {
-    padding: 5px 15px;
 }

@@ -1,0 +1,83 @@
+@use "sass:color";
+@use "vars" as *;
+@use "mixins";
+
+// Bootstrap-y buttons
+.button:where(:not(.ui)), button:not(:where(.plain-button, .ui, [class^=select2-])), input:where([type=submit]) {
+    color: white;
+    cursor: pointer;
+    vertical-align: middle;
+    white-space: nowrap;
+    background: $highlight_blue;
+    border-radius: $widget_border_radius;
+    padding: 5px 14px;
+    box-sizing: border-box;
+    display: block;
+    border: 1px solid transparent;
+    text-align: center;
+    font: 500 $base_font_size/20px $sans-fonts;
+
+    @media print {
+        border-color: $color_primary33;
+    }
+
+    &:hover {
+        color: white;
+        text-decoration: none;
+        background: $highlight_blue_hover;
+    }
+
+    &.disabled, &:disabled {
+        color: $color_muted;
+        background: $color_primary10;
+        border-color: $color_primary25;
+        opacity: 0.7;
+        cursor: not-allowed;
+    }
+}
+
+:where(.plain-button) {
+    @include mixins.plain-button;
+}
+
+.button-secondary {
+    color: $color_muted;
+    background: $color_pageBg;
+    border-color: $color_primary33;
+
+    &:hover {
+        color: $color_muted;
+        background: $color_primary10;
+    }
+}
+
+.button-success {
+    background: $color_solid_green;
+
+    &:hover:not(.disabled, :disabled) {
+        background: color.mix(black, $color_solid_green, 20%);
+    }
+}
+
+.button-danger {
+    background: $color_solid_red;
+
+    &:hover:not(.disabled, :disabled) {
+        background: color.mix(black, $color_solid_red, 20%);
+    }
+}
+
+@media screen and (max-width: $phone) {
+    .full:is(.button, button):not(td *) {
+        padding-block: 11px;
+    }
+}
+
+.inline-button {
+    display: inline-block;
+}
+
+.button-small {
+    padding: 1px 8px;
+    font-size: $font_small;
+}
