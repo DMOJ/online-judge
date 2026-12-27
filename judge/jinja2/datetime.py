@@ -20,8 +20,11 @@ def localtime_wrapper(func):
     return wrapper
 
 
-registry.filter(localtime_wrapper(date))
-registry.filter(localtime_wrapper(time))
+date = localtime_wrapper(date)
+time = localtime_wrapper(time)
+
+registry.filter(date)
+registry.filter(time)
 
 
 @registry.function
