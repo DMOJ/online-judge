@@ -1,0 +1,18 @@
+@use "vars" as *;
+
+.facebook-this, .tweet-this {
+    display: inline;
+}
+
+.social {
+    font-size: $font_large;
+    float: right;
+
+    a:not(:hover) {
+        color: $color_muted;
+    }
+}
+
+span.social {
+    margin-block: -4px;
+}

@@ -3,96 +3,6 @@
 {% block media %}
     {% include "timezone/media-css.html" %}
     {{ form.media.css }}
-    <style>
-        .sortedm2m-container, .sortedm2m-container p.selector-filter {
-            width: 300px;
-        }
-
-        .sortedm2m-container p.selector-filter input {
-            width: 262px;
-        }
-
-        ul.sortedm2m {
-            width: 284px;
-            min-height: 70px;
-            max-height: 200px;
-            height: 70px
-        }
-
-        .inline-header {
-            float: left;
-            font-size: 1.1em;
-            padding: 4px 8px;
-            padding-left: 0;
-        }
-
-        .block-header {
-            color: #555;
-            font-size: 1.1em;
-            font-weight: 600;
-            padding-bottom: 0.2em;
-            padding-left: 2px;
-            margin-top: 0.75em
-        }
-
-        .fullwidth {
-            display: block;
-            overflow: hidden;
-        }
-
-        .fullwidth input {
-            width: 100%;
-        }
-
-        .fullwidth-error input {
-            width: 100%;
-            border-color: red;
-        }
-
-        .form-field-error {
-            color: red;
-        }
-
-        small {
-            font-size: 0.7em;
-            padding-left: 0.6em;
-        }
-
-        #edit-form {
-            border: unset;
-            background: unset;
-        }
-
-        #content-body {
-            text-align: center;
-        }
-
-        #center-float {
-            display: inline-block;
-            text-align: initial;
-            max-width: 100%;
-            width: 450px;
-        }
-
-        ul.errorlist {
-            margin: 0px;
-            text-align: right;
-            list-style: none;
-        }
-
-        .full-textfield {
-            padding-top: 0.5em;
-        }
-
-        .tos-section {
-            display: inline-block;
-            padding-right: 1em;
-        }
-
-        .pass-req {
-            padding: 0;
-        }
-    </style>
 {% endblock %}
 
 {% block js_media %}
@@ -118,7 +28,7 @@
 {% endblock %}
 
 {% block body %}
-    <div id="center-float">
+    <div class="centered-form small-form">
         <form id="edit-form" action="" method="post" class="form-area">
             {% csrf_token %}
 
@@ -148,7 +58,7 @@
             {% if form.password1.errors %}
                 <div class="form-field-error">{{ form.password1.errors }}</div>
             {% endif %}
-            <div class="block-header">{{ _('Password') }}<sup style="font-size: 0.7em;padding-left: 0.2em;">2</sup>{# -#}
+            <div class="block-header">{{ _('Password') }}<sup>2</sup>{# -#}
                 <small>{{ _('(again, for confirmation)') }}</small>
             </div>
             <span class="fullwidth{% if form.password2.errors %}-error{% endif %}">{{ form.password2 }}</span>
@@ -159,7 +69,7 @@
             <div class="block-header">{{ _('Timezone') }}<small>{{ _('(select your closest major city)') }}</small></div>
             <div class="fullwidth">
                 <div>{{ form.timezone }}
-                    <div style="float: right">
+                    <div class="map-link">
                         {{ _('or') }}
                         <a id="open-map" href="#" data-featherlight=".map-wrap">{{ _('pick from map') }}</a>
                     </div>
@@ -176,26 +86,26 @@
             {% endif %}
 
             {% if form.newsletter %}
-                <div style="padding-top: 0.5em;">{{ form.newsletter }}
-                    <label for="id_newsletter" style="float: unset;"
-                           class="inline-header grayed">{{ _('Notify me about upcoming contests') }}</label>
+                <div class="block-field">{{ form.newsletter }}
+                    <label for="id_newsletter">{{ _('Notify me about upcoming contests') }}</label>
                 </div>
             {% endif %}
 
             {% if form.captcha %}
-                <div style="margin-top: 0.5em">{{ form.captcha }}</div>
+                <div class="block-field">{{ form.captcha }}</div>
                 {% if form.captcha.errors %}
                     <div class="form-field-error">{{ form.captcha.errors }}</div>
                 {% endif %}
             {% endif %}
 
-            <hr>
-            {% if tos_url %}
-                <span class="tos-section">
-                    {{ (_('By registering, you agree to our [Terms & Conditions][0].') + '\n\n  [0]: ' + tos_url)|markdown('default', strip_paragraphs=True) }}
-                </span>
-            {% endif %}
-            <button style="float:right;" type="submit">{{ _('Register!') }}</button>
+            <div class="form-submit-group">
+                {% if tos_url %}
+                    <span class="tos-section">
+                        {{ (_('By registering, you agree to our [Terms & Conditions][0].') + '\n\n  [0]: ' + tos_url)|markdown('default', strip_paragraphs=True) }}
+                    </span>
+                {% endif %}
+                <button type="submit">{{ _('Register!') }}</button>
+            </div>
         </form>
     </div>
 

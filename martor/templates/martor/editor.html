@@ -1,12 +1,12 @@
 {% load i18n %}
 <div class="main-martor main-martor-{{ field_name }}" data-field-name="{{ field_name }}">
   <div class="section-martor">
-    <div class="ui top attached tabular pointing secondary menu tab-martor-menu">
+    <div class="ui tab-martor-menu">
       <a class="item active" data-tab="editor-tab-{{ field_name }}"><i class="edit icon"></i> {% trans "Editor" %}</a>
       <a class="item" data-tab="preview-tab-{{ field_name }}"><i class="eye icon"></i>{% trans "Preview" %}</a>
       {% include "martor/toolbar.html" %}
     </div>
-    <div class="ui bottom attached tab segment active" data-tab="editor-tab-{{ field_name }}">
+    <div class="ui tab segment active" data-tab="editor-tab-{{ field_name }}">
       <div class="ui active dimmer upload-progress" style="display:none">
         <div class="ui text loader">{% trans "Uploading... please wait..." %}</div>
       </div>
@@ -14,19 +14,14 @@
       {{ martor }}
       <i class="angle double down grey icon expand-editor"></i>
     </div>
-    <div class="ui bottom attached tab segment martor-preview" data-tab="preview-tab-{{ field_name }}">
+    <div class="ui tab segment martor-preview" data-tab="preview-tab-{{ field_name }}">
       <p>{% trans "Nothing to preview" %}</p>
     </div>
     {% if editor_msg and button_text %}
-      <hr>
-      <div class="ui tab show-on-editor active">
-        <input style="float: right" type="submit" value="{{ button_text }}" class="button disabled" disabled>
-      </div>
-      <div class="ui tab show-on-preview">
-        <input style="float: right" type="submit" value="{{ button_text }}" class="button">
-      </div>
-      <div class="ui tab show-on-editor active">
-        <p>{{ editor_msg }}</p>
+      <div class="form-submit-group">
+        <span class="show-on-editor">{{ editor_msg }}</span>
+        <input type="submit" value="{{ button_text }}" class="button disabled show-on-editor" disabled>
+        <input type="submit" value="{{ button_text }}" class="button show-on-preview" style="display: none">
       </div>
     {% endif %}
   </div><!-- end  /.section-martor -->

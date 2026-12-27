@@ -119,7 +119,7 @@ class DownloadDataForm(Form):
     submission_results = MultipleChoiceField(
         required=False,
         widget=Select2MultipleWidget(
-            attrs={'style': 'width: 260px', 'data-placeholder': _('Leave empty to include all submissions')},
+            attrs={'style': 'width: 100%', 'data-placeholder': _('Leave empty to include all submissions')},
         ),
         choices=sorted(map(itemgetter(0, 0), Submission.RESULT)),
         label=_('Filter by result:'),

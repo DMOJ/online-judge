@@ -1,9 +1,11 @@
 {% extends "base.html" %}
 
 {% block body %}
-    <form action="" method="post" class="form-area">
+    <form action="" method="post" class="form-area small-form">
         {% csrf_token %}
-        <table border="0" style="text-align:left">{{ form.as_table() }}</table>
-        <input type="submit" style="float:right;" value="{{ _('Continue >') }}">
+        <table class="django-as-table">{{ form.as_table() }}</table>
+        <div class="form-submit-group">
+            <input type="submit" value="{{ _('Continue >') }}">
+        </div>
     </form>
 {% endblock %}

@@ -10,8 +10,11 @@
 @use "martor-description";
 @use "layout";
 @use "widgets";
+@use "social";
+@use "buttons";
 @use "copy-code";
 @use "alerts";
+@use "forms";
 @use "featherlight";
 @use "tooltips";
 @use "select2-dmoj";
@@ -26,3 +29,4 @@
 @use "submission";
 @use "contest";
 @use "misc";
+@use "registration";
