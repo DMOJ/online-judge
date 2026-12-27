@@ -1,5 +1,4 @@
-// Navbar should look the same in every theme, so vars-common should be enough.
-@use "vars-common" as *;
+@use "vars" as *;
 
 #user-links {
     top: 0;

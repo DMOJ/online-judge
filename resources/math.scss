@@ -46,6 +46,9 @@ math {
     font-family: "Latin Modern Math";
 }
 
-img.inline-math {
-    display: inline;
+.display-math {
+    display: block;
+    text-align: center;
+    margin-left: auto;
+    margin-right: auto;
 }

@@ -3,29 +3,23 @@
 $is_light_theme: true;
 
 $color_primary0: #fff;
-$color_primary5: #f8f8f8;   // light background
-$color_primary10: #eee;     // background
-$color_primary25: #ccc;     // border
-$color_primary33: #aaa;     // widget
-$color_primary50: #808080;
-$color_primary66: #555;     // tabs
-$color_primary75: #3b3b3b;  // widget
-$color_primary90: #111;
-$color_primary100: #000;
+$color_primary5: #f7f7f7;   // light background
+$color_primary10: #f1f1f1;  // background
+$color_primary25: #ddd;     // border
+$color_primary33: #c0c0c0;  // widget
+$color_muted: #656565;
+$color_primary100: #1f1f1f;
 
-$color_link50: #5b80b9;     // default (title)
-$color_link75: #1958c1;     // default
-$color_link100: #0645ad;    // hover
-$color_link200: #faa700;    // active
+$color_link75: #1a5fae;     // default
+$color_link100: #12447e;    // hover
 
 $color_pageBg: #fff;
+$color_backdrop: #f7f7f7;
+$color_shade: rgba(black, 0.15);
 
-// custom one-off colours
-$color_base_description_blockquote: #eee;
+$highlight_blue_soft: #e8f1fa;
 
-$color_contest_ranking_disqualified: #ffa8a8;
-
-$color_martor_resize_dragger: #e8e8e8;
+$color_organization_tag: #ccc;
 
 $color_rating_none: #999;
 $color_rating_newbie: #999;
@@ -36,27 +30,39 @@ $color_rating_master: #ffb100;
 $color_rating_grandmaster: #e00;
 $color_rating_target: #700;
 
-$color_select2_search_dropdown: $color_primary0;
-
 $color_user_submission_activity0: #ddd;
 $color_user_submission_activity1: #9be9a8;
 $color_user_submission_activity2: #40c463;
 $color_user_submission_activity3: #2f9c4c;
 $color_user_submission_activity4: #216e39;
 
-$color_info25: #def;
-$color_info50: #bdf;
-$color_info100: #368;
-$color_success25: #ded;
-$color_success50: #adb;
-$color_success100: #173;
-$color_warning25: #ffd;
-$color_warning50: #feb;
-$color_warning100: #863;
-$color_danger25: #edd;
-$color_danger50: #dbb;
-$color_danger100: #944;
+$color_info25: $highlight_blue_soft;
+$color_info50: #b5d3ee;
+$color_info100: #19568f;
+$color_success25: #dff5e3;
+$color_success50: #a5dab1;
+$color_success100: #187a34;
+$color_partial100: #657500;
+$color_warning25: #fdeed9;
+$color_warning50: #eccf94;
+$color_warning100: #a94d00;
+$color_danger25: #fbe4e4;
+$color_danger50: #efb6b6;
+$color_danger100: #c62828;
 
+$color_icon_good: #1a8f3c;  // solved problem, closed ticket
+$color_icon_partial: #c77c02;
+$color_icon_bad: #d33a3a;   // unsolved problem, open ticket
+
+// Until the rest of the site has the new ones
+$color_primary50: #808080;
+$color_primary66: #555;     // tabs
+$color_primary75: #3b3b3b;  // widget
+$color_link50: #5b80b9;     // default (title)
+$color_link200: #faa700;    // active
+$color_contest_ranking_disqualified: #ffa8a8;
+$color_martor_resize_dragger: #e8e8e8;
+$color_select2_search_dropdown: $color_primary0;
 $color_problem_submit_select2: #757575;
 
 $path_to_root: '.';     // relative path from style.css to STATIC_ROOT

@@ -1,22 +1,28 @@
 @use "base";
 @use "navbar";
+
 @use "pygment-github";
 @use "table";
 @use "math";
 @use "status";
+@use "ranks";
+@use "content-description";
+@use "martor-description";
+@use "layout";
+@use "widgets";
+@use "copy-code";
+@use "alerts";
+@use "featherlight";
+@use "tooltips";
+@use "select2-dmoj";
+@use "ace-dmoj";
+
 @use "blog";
 @use "problem";
 @use "problem-vote";
 @use "ticket";
-@use "ranks";
 @use "users";
-@use "content-description";
-@use "martor-description";
-@use "widgets";
-@use "featherlight";
 @use "comments";
 @use "submission";
 @use "contest";
 @use "misc";
-@use "select2-dmoj";
-@use "ace-dmoj";

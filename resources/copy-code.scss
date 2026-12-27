@@ -1,0 +1,20 @@
+@use "vars" as *;
+
+// Bootstrap-y copy button
+.btn-clipboard {
+    top: 0;
+    right: 0;
+    display: block;
+    font-size: $font_tiny;
+    color: $color_muted;
+    background-color: $color_pageBg;
+    border: 1px solid $color_primary25;
+    border-radius: 0 $widget_border_radius;
+    position: absolute;
+    padding: 5px 8px;
+}
+
+.copy-clipboard {
+    position: relative;
+    margin-top: 1.5em;
+}

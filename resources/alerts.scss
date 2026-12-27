@@ -1,0 +1,50 @@
+@use "vars" as *;
+@use "mixins";
+
+@mixin colored-box($text, $background, $border) {
+    color: $text;
+    background-color: $background;
+    border-color: $border;
+}
+
+.alert, .messages li, #form-errors, .form-errors {
+    padding: 8px 12px;
+    margin: 0 0 12px;
+    border: 1px solid;
+    border-radius: $widget_border_radius;
+    @include mixins.trim;
+}
+
+.alert-info, .messages .info {
+    @include colored-box($color_info100, $color_info25, $color_info50);
+}
+
+.alert-warning, .messages .warning {
+    @include colored-box($color_warning100, $color_warning25, $color_warning50);
+}
+
+.alert-danger, .messages .error, #form-errors, .form-errors {
+    @include colored-box($color_danger100, $color_danger25, $color_danger50);
+}
+
+.close {
+    float: right;
+    margin-left: 12px;
+    color: inherit;
+    cursor: pointer;
+}
+
+.messages {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    @include mixins.parts;
+
+    .debug {
+        @include colored-box($color_primary100, $color_primary10, $color_primary25);
+    }
+
+    .success {
+        @include colored-box($color_success100, $color_success25, $color_success50);
+    }
+}

@@ -1,5 +1,109 @@
 @use "vars" as *;
 
+@mixin parts {
+    display: flex;
+    flex-direction: column;
+    gap: $page_gap;
+
+    > * {
+        margin-block: 0 var(--part-margin, 0) !important;
+    }
+
+    > :is(h2, h3, h4) {
+        margin-bottom: $title_gap - $page_gap !important;
+    }
+}
+
+@mixin box {
+    background: $color_pageBg;
+    border: 1px solid $color_primary25;
+    border-radius: $widget_border_radius;
+}
+
+@mixin small-print {
+    color: $color_muted;
+    font-size: $font_small;
+}
+
+@mixin trim {
+    > :first-child {
+        margin-top: 0;
+    }
+
+    > :last-child {
+        margin-bottom: 0;
+    }
+}
+
+@mixin page-title {
+    max-width: 100%;
+    overflow-wrap: break-word;
+    font-size: $font_title;
+    font-weight: 400;
+}
+
+@mixin tag {
+    display: inline-block;
+    box-sizing: border-box;
+    max-width: 100%;
+    margin: 0 0.45em 0.2em 0;
+    padding: 0.15em 0.3em;
+    border-radius: 0.15em;
+    box-shadow: inset 0 -0.1em 0 rgba(black, 0.12);
+    font-size: $base_font_size;
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+@mixin tooltip {
+    padding: 4px 8px;
+    border-radius: $label_border_radius;
+    background: $color_head;
+    color: $color_head_text;
+}
+
+// iPhones zoom in on fields with text below 16px.
+@mixin larger-text {
+    @media screen and (max-width: $phone) {
+        --font-tiny: 0.8125rem;
+        --font-small: 0.875rem;
+        --font-base: 0.9375rem;
+        --font-field: 1rem;
+    }
+}
+
+@mixin same-text($size: $base_font_size) {
+    @media screen and (max-width: $phone) {
+        --font-tiny: initial;
+        --font-small: initial;
+        --font-base: initial;
+        --font-field: initial;
+        font-size: $size;
+    }
+}
+
+@mixin plain-button {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+}
+
+@mixin control {
+    background: $color_primary0;
+    border: 1px solid $color_primary33;
+    border-radius: $widget_border_radius;
+    color: $color_primary100;
+}
+
+@mixin control-focus {
+    border-color: $highlight_blue;
+    box-shadow: 0 0 0 3px rgba($highlight_blue, 0.25);
+    outline: 2px solid transparent;
+}
+
 @mixin thin-scrollbars {
     ::-webkit-scrollbar-track {
         -webkit-box-shadow: inset 0 0 6px rgba(0, 0, 0, 0.3);
