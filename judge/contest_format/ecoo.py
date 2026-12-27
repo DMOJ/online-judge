@@ -101,7 +101,7 @@ class ECOOContestFormat(DefaultContestFormat):
     def display_user_problem(self, participation, contest_problem):
         format_data = (participation.format_data or {}).get(str(contest_problem.id))
         if format_data:
-            bonus = format_html('<small> +{bonus}</small>',
+            bonus = format_html('<small>&nbsp;+{bonus}</small>',
                                 bonus=floatformat(format_data['bonus'])) if format_data['bonus'] else ''
 
             return format_html(

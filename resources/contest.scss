@@ -354,12 +354,19 @@ ul:has(> .contest-join-pseudotab) {
         color: $color_primary100;
     }
 
-    .solving-time, small {
+    .solving-time {
         color: $color_muted;
     }
 
-    .solving-time, small, .point-denominator {
+    .penalty {
+        color: $color_danger100;
+    }
+
+    .solving-time, .point-denominator {
         font-weight: normal;
+    }
+
+    .solving-time, small, .point-denominator {
         font-size: $font_tiny;
         line-height: 16px;
     }
