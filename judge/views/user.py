@@ -594,10 +594,10 @@ class EmailChangeActivateView(LoginRequiredMixin, View):
                 base64.urlsafe_b64decode(activation_key.encode()).decode(),
                 max_age=settings.DMOJ_EMAIL_CHANGE_EXPIRY_MINUTES * MINUTES_TO_SECONDS,
             )
-        except (binascii.Error, signing.BadSignature):
-            raise self.EmailChangeFailedError(_('Invalid activation key. Please try again.'))
         except signing.SignatureExpired:
             raise self.EmailChangeFailedError(_('This request has expired. Please try again.'))
+        except (binascii.Error, signing.BadSignature):
+            raise self.EmailChangeFailedError(_('Invalid activation key. Please try again.'))
         if data['id'] != request.user.id:
             raise self.EmailChangeFailedError(
                 _('Please try again while logged in to the account this email change was originally requested from.'),
