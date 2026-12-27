@@ -9,11 +9,20 @@
         <li class="disabled-page"><span>«</span></li>
     {% endif %}
 
+    {% set long_list = page_obj.page_range|length > 7 or page_obj.number > 9 %}
     {% for page in page_obj.page_range %}
         {% if not page %}
-            <li class="disabled-page"><span>...</span></li>
+            <li class="disabled-page{% if long_list %} wide-only{% endif %}"><span>...</span></li>
         {% else %}
-            <li{% if page == page_obj.number %} class="active-page"{% endif %}><a href="
+            {% set distance = (page - page_obj.number)|abs %}
+            {% set single = distance == 2 and page in (2, page_obj.num_pages - 1) %}
+            {% set wide_only = long_list and distance > 1 and not (single or loop.first or loop.last) %}
+            {% if wide_only and distance == 2 %}
+                <li class="disabled-page narrow-only"><span>...</span></li>
+            {% endif %}
+            <li
+                {%- if page == page_obj.number %} class="active-page"{% elif wide_only %} class="wide-only"{% endif -%}
+            ><a href="
                 {%- if page == 1 and first_page_href != None -%}
                     {{ first_page_href }}
                 {%- else -%}

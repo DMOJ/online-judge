@@ -9,7 +9,7 @@
 <div class="tabs">
     <h2>{{ content_title or title }}</h2>
     {% block post_tab_spacer %}{% endblock %}
-    <ul>
+    <ul tabindex="-1">
         {% block tabs %}{% endblock %}
     </ul>
 </div>

@@ -1,0 +1,92 @@
+@use "vars" as *;
+@use "mixins";
+
+@keyframes tab-in-view {
+    from, to {
+        scroll-snap-align: var(--tab-align, center);
+    }
+}
+
+// Bootstrap-y tabs
+.tabs {
+    --part-margin: #{$title_gap - $page_gap};
+    border-bottom: 1px solid $color_primary25;
+    margin: 0 0 $title_gap;
+    display: flex;
+    align-items: flex-end;
+    column-gap: 16px;
+    flex-wrap: wrap;
+
+    .tab-icon {
+        width: 18px;
+        margin-inline-end: 4px;
+    }
+
+    > h2 {
+        @include mixins.page-title;
+        flex-grow: 1;
+        padding-bottom: 4px;
+    }
+
+    > ul {
+        margin: 0 0 -1px;
+        padding: 0;
+        list-style: outside none none;
+        display: flex;
+        overflow-x: auto;
+        overflow-y: hidden;
+        overscroll-behavior-x: contain;
+        scroll-padding-inline: 32px;
+        scroll-snap-type: x mandatory;
+        scrollbar-width: none;
+
+        background:
+            linear-gradient(to right, $color_pageBg 50%, transparent) left top local,
+            linear-gradient(to left, $color_pageBg 50%, transparent) right top local,
+            linear-gradient(to right, $color_shade, transparent) left 1px top 1px,
+            linear-gradient(to left, $color_shade, transparent) right 1px top 1px;
+        background-repeat: no-repeat;
+        background-size: 32px calc(100% - 2px), 32px calc(100% - 2px), 10px calc(100% - 4px), 10px calc(100% - 4px);
+
+        &::-webkit-scrollbar {
+            display: none;
+        }
+
+        > li {
+            &:has(:focus-visible) {
+                scroll-snap-align: var(--tab-align, center);
+            }
+
+            > a:hover {
+                color: $color_primary100;
+                text-decoration: none;
+            }
+
+            > a:focus-visible {
+                outline-offset: -2px;
+            }
+
+            &.active {
+                animation: tab-in-view 0.5s;
+            }
+
+            &.active > a, &.active > span {
+                color: $color_primary100;
+                // Cover up the bottom border of active tabs with this color
+                background: $color_pageBg;
+                border-color: $highlight_blue $color_primary25 $color_pageBg;
+            }
+
+            > a, > span {
+                border: 1px solid transparent;
+                border-top-width: 3px;
+                border-radius: $widget_border_radius $widget_border_radius 0 0;
+                display: block;
+                margin-right: 2px;
+                padding: 10px $tab_padding;
+                color: $color_muted;
+                white-space: nowrap;
+            }
+        }
+    }
+}

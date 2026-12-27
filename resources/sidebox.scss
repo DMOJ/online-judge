@@ -1,0 +1,31 @@
+@use "vars" as *;
+@use "mixins";
+
+.sidebox > h3 {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: $color_head;
+    border: 1px solid $color_head;
+    border-radius: $widget_border_radius $widget_border_radius 0 0;
+    color: $color_head_text;
+    padding: 7px 12px;
+    font-size: $base_font_size;
+}
+
+.sidebox-content {
+    @include mixins.box;
+    border-top: none;
+    border-radius: 0 0 $widget_border_radius $widget_border_radius;
+    padding: 12px;
+    @include mixins.trim;
+
+    &.sidebox-table {
+        border: none;
+        padding: 0;
+
+        .table {
+            margin: 0 !important;
+        }
+    }
+}
