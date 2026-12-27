@@ -9,7 +9,7 @@
     {% if meta_description %}
         <meta name="description" content="{{ meta_description }}">
     {% endif %}
-    <meta id="viewport" name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <!-- Favicons-->
     <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96">
     <link rel="icon" type="image/svg+xml" href="/icon.svg">
@@ -45,7 +45,6 @@
             <link rel="stylesheet" href="{{ static(LIGHT_STYLE_CSS) }}">
         {% endif %}
         {% if INLINE_FONTAWESOME %}<link rel="stylesheet" href="{{ static('libs/fontawesome/font-awesome.css') }}">{% endif %}
-        <link rel="stylesheet" type="text/css" href="{{ static('libs/clipboard/tooltip.css') }}">
         <link rel="stylesheet" type="text/css" href="{{ static('libs/select2/select2.css') }}">
     {% endcompress %}
     <link rel="canonical"
@@ -184,12 +183,16 @@
                 <li>
                     <a href="{{ node.path }}" class="nav-{{ node.key }}{% if node.key in nav_tab %} active{% endif %}">
                         {{ user_trans(node.label) }}
-                        {% if not node.is_leaf_node() %}
-                            <div class="nav-expand">&gt;</div>
-                        {% endif %}
                     </a>
                     {% with children=node.get_children() %}
-                        {% if children %}<ul>{{ loop(children) }}</ul>{% endif %}
+                        {% if children %}
+                            {% set opened = children|selectattr('key', 'in', nav_tab)|first is defined %}
+                            <button type="button" class="plain-button nav-expand" aria-expanded="{{ opened|lower }}"
+                                    aria-label="{{ user_trans(node.label) }} &gt;">
+                                <i class="fa fa-chevron-right"></i>
+                            </button>
+                            <ul>{{ loop(children) }}</ul>
+                        {% endif %}
                     {% endwith %}
                 </li>
             {% endfor %}
@@ -205,7 +208,7 @@
                                 <span>{{ _('Hello, %(username)s.', username=bold(request.profile.display_name)) }}</span>
                             </span>
                         </a>
-                        <ul style="width: 150px">
+                        <ul>
                             {% if request.user.is_staff or request.user.is_superuser %}
                                 <li><a href="{{ url('admin:index') }}">{{ _('Admin') }}</a></li>
                             {% endif %}
@@ -216,7 +219,7 @@
                                 <li>
                                     <form action="{{ url('auth_logout') }}" method="POST">
                                         {% csrf_token %}
-                                        <button type="submit">{{ _('Log out') }}</button>
+                                        <button type="submit" class="plain-button">{{ _('Log out') }}</button>
                                     </form>
                                 </li>
                             {% endif %}
@@ -258,7 +261,6 @@
     <noscript>
         <div id="noscript">{{ _('This site works best with JavaScript enabled.') }}</div>
     </noscript>
-    <br>
     <main id="content">
         {% block title_row %}
             <h2 style="display:inline">
@@ -271,7 +273,7 @@
         {% block title_ruler %}
             <hr>
         {% endblock %}
-        <div id="content-body">{% block body %}{% endblock %}</div>
+        <div id="content-body" class="{% block body_class %}{% endblock %}">{% block body %}{% endblock %}</div>
     </main>
 
     {% if misc_config.announcement %}
@@ -282,7 +284,6 @@
 
     <footer>
         <span id="footer-content">
-            <br>
             <a class="powered-by" href="https://dmoj.ca">{{ _('proudly powered by **DMOJ**')|markdown('default', strip_paragraphs=True) }}</a> |
             {% if misc_config.footer %}
                 {{ misc_config.footer|safe }} |

@@ -1,21 +1,52 @@
+@use "sass:color";
 @use "vars" as *;
+@use "mixins";
+
+@mixin drop-down {
+    > ul {
+        position: absolute;
+        display: none;
+        background: linear-gradient(rgba(0, 0, 0, 0.5), transparent) 0 0 / 100% 3px no-repeat $color_head;
+        min-width: 100%;
+        border-top: 1px solid $color_head;
+        box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.4);
+        font-size: 0.8em;
+
+        a, button {
+            padding: 8px 20px 8px 8px;
+            border-left: 4px solid $highlight_blue;
+        }
+    }
+
+    &:is(:hover, :focus-within) {
+        > ul {
+            display: block;
+        }
+
+        > a:not(.active, :only-child) {
+            background: $color_head_hover;
+        }
+    }
+}
 
 #user-links {
     top: 0;
     right: 0;
     position: absolute;
-    height: 100%;
 
     .anon {
-        padding-right: 10px;
-        display: inline-flex;
-        min-height: 100%;
-        align-items: center;
+        padding: 13px 10px;
+        display: block;
         white-space: nowrap;
-        color: #5c5954;
+        color: $color_head_text_muted;
 
         a {
-            color: #fff;
+            color: $color_head_text;
+
+            &:hover {
+                color: $color_head_text_muted;
+                text-decoration: none;
+            }
         }
     }
 
@@ -24,39 +55,33 @@
     }
 
     & > ul {
-        display: block;
-        margin: 0;
-
         & > li {
+            @include drop-down;
+
             & > a {
-                display: block;
-                padding: 0;
-                height: 100%;
+                padding: 10px;
+                font-size: $font_small;
 
                 & > span {
-                    font-size: 13px;
-                    padding: 10px;
-                    display: block;
-                    white-space: nowrap;
+                    display: flex;
+                    align-items: center;
+                    gap: 6px;
 
                     & > img {
-                        vertical-align: middle;
-                        border-radius: $widget_border_radius;
-                        margin-right: 6px;
-                    }
-
-                    & > span {
-                        vertical-align: middle;
-                        color: #eee;
+                        border-radius: $label_border_radius;
                     }
                 }
             }
 
             & > ul {
-                left: 0;
+                right: 0;
             }
         }
     }
+}
+
+#navigation {
+    @include mixins.same-text;
 }
 
 #nav-shadow {
@@ -65,7 +90,7 @@
 }
 
 #nav-container {
-    background: $color_navbar;
+    background: $color_head;
     height: 100%;
 }
 
@@ -75,119 +100,51 @@ nav {
     left: 0;
     right: 0;
     z-index: $z_navbar;
+    line-height: 18px;
+
+    :focus-visible {
+        outline-color: $color_head_text;
+        outline-offset: -2px;
+    }
 
     ul {
-        margin: 0 0 0 -5px;
-        padding: 0 0 0 1%;
-        display: block;
+        margin: 0;
+        padding: 0;
+        list-style: none;
 
         li {
-            display: inline-block;
-            color: #fff;
             text-transform: uppercase;
             position: relative;
 
-            &.home-nav-element a {
-                padding: 0;
-                height: 44px;
-
-                &:hover {
-                    border-bottom: none;
-                    padding-top: 0;
-                    padding-bottom: 0;
-                }
-            }
-
             a, button {
-                display: inline-block;
-                text-decoration: none;
-                vertical-align: middle;
-                color: #fff;
-                padding: 13px 7px;
-                height: 18px;
-
-                &:link {
-                    color: #fff;
-                }
+                display: block;
+                color: $color_head_text;
+                padding: 13px 9px;
+                white-space: nowrap;
 
                 &:hover {
-                    color: #fff;
-                    background: rgba(255, 255, 255, 0.25);
-                    margin: 0;
+                    color: $color_head_text;
+                    background: $color_head_hover;
+                    text-decoration: none;
                 }
 
                 &.active {
-                    color: #fff;
                     background: $highlight_blue;
-                }
-
-                .nav-expand {
-                    display: none;
-                }
-            }
-
-            ul {
-                padding: 0;
-                position: absolute;
-                left: 5px;
-                display: none;
-                color: #fff;
-                background: $color_navbar;
-                margin: 0;
-                box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.4);
-
-                li {
-                    &:first-child {
-                        a.active {
-                            border-top: 1px solid $color_navbar;
-                        }
-                    }
-                }
-
-                li {
-                    display: block;
-
-                    a, button {
-                        padding: 8px 20px 8px 8px;
-                        font-size: 0.8em;
-                        line-height: 18px;
-                        display: block;
-                        border-left: 4px solid $highlight_blue;
-                        white-space: nowrap;
-                    }
                 }
             }
 
             button {
-                background: none;
                 text-align: left;
-                border: none;
                 width: 100%;
-                border-radius: 0;
-                height: auto;
-            }
-
-            &:hover > ul, &:active > ul, &:focus > ul {
-                display: block;
-            }
-
-            &.home-nav-element a:hover {
-                border-bottom: 0;
-                padding-top: 0;
-                padding-bottom: 0;
-                background: transparent;
             }
         }
     }
 
     .nav-divider {
-        width: 1px;
-        vertical-align: middle;
-        padding-left: 3px;
-        display: inline-block;
+        display: block;
         height: 32px;
-        margin-right: 1px;
-        border-right: 3px solid rgba(255, 255, 255, 0.15);
+        margin: 6px 3px 6px 8px;
+        border-left: 3px solid rgba($color_head_text, 0.15);
     }
 }
 
@@ -195,66 +152,114 @@ nav {
     display: none;
 }
 
-@media (max-width: 760px) {
+@media (max-width: $phone) {
     #navigation {
         height: 36px;
+
+        &.show-list {
+            z-index: $z_contest_timer + 1;
+        }
     }
 
     #navicon {
-        transition-duration: 0.25s;
         display: block;
         line-height: 26px;
-        font-size: 2em;
-        color: #fff;
-        padding: 0 0.25em;
-        margin: 4px 0.25em;
-        white-space: nowrap;
+        font-size: 26px;
+        color: $color_head_text;
+        padding: 5px $page_edge;
         float: left;
 
-        &.hover {
-            color: #4db7fe;
-            text-shadow: 0 0 5px $highlight_blue;
-            transition-duration: 0.25s;
+        &:hover, .show-list & {
+            background: $color_head_hover;
         }
     }
 
     #nav-list {
         display: none;
-        padding: 0;
-        margin: 0;
         position: fixed;
         top: 36px;
-        background: $color_navbar;
+        background: $color_head;
         bottom: 0;
-        width: 8em;
+        width: max-content;
+        min-width: 10em;
+        max-width: calc(100% - 48px);
         left: 0;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        box-shadow: $floating_shadow;
 
-        &.show-list {
+        .show-list & {
             display: block;
         }
 
         li {
-            display: block;
+            display: grid;
+            grid-template-columns: 1fr auto;
 
-            a {
-                display: block;
+            a, button {
+                padding: 13px $page_edge;
+                white-space: normal;
+                overflow-wrap: anywhere;
+            }
 
-                .nav-expand {
-                    float: right;
-                    display: block;
-                    height: inherit;
-                    margin: (-13px) -7px;
-                    padding: inherit;
+            .nav-expand {
+                width: 44px;
+                padding-inline: 0;
+                -webkit-tap-highlight-color: transparent;
+                text-align: center;
+
+                @media (prefers-reduced-motion: no-preference) {
+                    .fa {
+                        transition: transform 0.2s;
+                    }
+                }
+
+                &[aria-expanded=true] .fa {
+                    transform: rotate(90deg);
+                }
+            }
+
+            a:not(.active), a:not(.active) + button {
+                background: none;
+            }
+
+            .active + button {
+                background: $highlight_blue;
+            }
+
+            @media (hover: hover) {
+                &:has(> :is(a, button):hover) > :not(ul, .active, .active + button) {
+                    background: $color_head_hover;
                 }
             }
 
             ul {
-                left: 8em;
-                top: 0;
+                visibility: hidden;
+                height: 0;
+                overflow: hidden;
+                grid-column: 1 / -1;
+                background: rgba(black, 0.25);
 
-                &.show-list {
-                    display: block;
+                .active {
+                    background: color.mix(black, $highlight_blue, 25%);
                 }
+
+                a {
+                    padding-left: 28px;
+                }
+
+                ul a {
+                    padding-left: 42px;
+                }
+
+                ul ul a {
+                    padding-left: 56px;
+                }
+            }
+
+            [aria-expanded=true] + ul {
+                visibility: inherit;
+                height: auto;
             }
 
             &.home-nav-element {
@@ -263,24 +268,80 @@ nav {
         }
     }
 
-    #user-links > ul > li > a > span {
-        padding: 6px 8px;
+    #user-links {
+        > ul > li > a {
+            padding-block: 6px;
+        }
+
+        > ul > li > ul :is(a, button) {
+            padding-block: 13px;
+        }
+
+        .anon {
+            padding-block: 9px;
+        }
     }
 }
 
-@media not all and (max-width: 760px) {
+@media not all and (max-width: $phone) {
+    #nav-container {
+        display: flex;
+    }
+
+    #user-links {
+        position: relative;
+        display: flex;
+        flex: 1;
+        justify-content: flex-end;
+        align-items: flex-start;
+        contain: size;
+
+        .anon {
+            flex: none;
+        }
+
+        > ul {
+            display: flex;
+            min-width: 78px;
+
+            > li {
+                min-width: 0;
+
+                > a > span {
+                    > img {
+                        flex: none;
+                    }
+
+                    > span {
+                        overflow: hidden;
+                        text-overflow: ellipsis;
+                    }
+                }
+            }
+        }
+    }
+
     #nav-list {
+        display: flex;
+        flex: none;
+        box-sizing: border-box;
+        max-width: 100%;
+        padding-left: 10px;
+
         li {
-            &.home-menu-item {
+            @include drop-down;
+
+            &.home-menu-item, .nav-expand {
                 display: none;
             }
 
-            &:not(:hover) > ul {
-                display: none !important;
-            }
+            &.home-nav-element a {
+                padding: 0;
+                background: none;
 
-            ul {
-                left: 0;
+                img {
+                    display: block;
+                }
             }
         }
     }
