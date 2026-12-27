@@ -223,6 +223,11 @@ form.contest-join-pseudotab {
         position: relative;
     }
 
+    /* Place the tooltip next to the name, not at the edge of the cell */
+    .user-name .tooltipped {
+        position: relative;
+    }
+
     .user-name a, .user-name form {
         display: inline-block;
     }
