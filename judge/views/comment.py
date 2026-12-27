@@ -126,7 +126,6 @@ class CommentEditForm(ModelForm):
         widgets = {
             'body': MartorWidget(
                 attrs={
-                    'id': 'id_edit',
                     'data-markdownfy-url': reverse_lazy('comment_preview'),
                 },
             ),
