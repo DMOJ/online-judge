@@ -151,6 +151,18 @@ $(function () {
         event.stopPropagation();
     });
 
+    // On touch screens, the first tap opens the menu, since it also hovers. That happens before `click`.
+    var opens_menu = false;
+    $('#user-links > ul > li > a').on('pointerdown', function (event) {
+        opens_menu = event.pointerType === 'touch' && $(this).next().is(':hidden');
+    }).on('keydown', function () {
+        opens_menu = false;
+    }).click(function (event) {
+        if (opens_menu && event.pointerType !== '')
+            event.preventDefault();
+        opens_menu = false;
+    });
+
     $('html').click(function () {
         $nav_list.removeClass('show-list');
     });
