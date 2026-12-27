@@ -364,10 +364,9 @@ class ProblemList(QueryStringSortMixin, TitleMixin, SolvedProblemMixin, ListView
 
     def get_paginator(self, queryset, per_page, orphans=0,
                       allow_empty_first_page=True, **kwargs):
-        paginator = DiggPaginator(queryset, per_page, body=6, padding=2, orphans=orphans,
-                                  count=queryset.values('pk').count() if not self.in_contest else None,
-                                  allow_empty_first_page=allow_empty_first_page, **kwargs)
+        count = None
         if not self.in_contest:
+            count = queryset.values('pk').count()
             queryset = queryset.add_i18n_name(self.request.LANGUAGE_CODE)
             sort_key = self.order.lstrip('-')
             if sort_key in self.sql_sort:
@@ -398,8 +397,8 @@ class ProblemList(QueryStringSortMixin, TitleMixin, SolvedProblemMixin, ListView
                     queryset = list(queryset)
                     queryset.sort(key=lambda problem: problem.types_list[0] if problem.types_list else '',
                                   reverse=self.order.startswith('-'))
-            paginator.object_list = queryset
-        return paginator
+        return DiggPaginator(queryset, per_page, body=6, padding=2, orphans=orphans, count=count,
+                             allow_empty_first_page=allow_empty_first_page, **kwargs)
 
     @cached_property
     def profile(self):

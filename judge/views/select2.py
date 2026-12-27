@@ -41,7 +41,7 @@ class Select2View(BaseListView):
 
 class UserSelect2View(Select2View):
     def get_queryset(self):
-        return _get_user_queryset(self.term).annotate(username=F('user__username')).only('id')
+        return _get_user_queryset(self.term).annotate(username=F('user__username')).only('id').order_by('user_id')
 
     def get_name(self, obj):
         return obj.username
