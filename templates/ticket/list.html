@@ -145,11 +145,13 @@
     {% endif %}
 {% endblock %}
 
+{% block body_class %}parts{% endblock %}
+
 {% block body %}
     {% if page_obj.has_other_pages() %}
         <div class="top-pagination-bar">{% include "list-pages.html" %}</div>
     {% endif %}
-    <div id="ticket-list-container">
+    <div id="ticket-list-container" class="parts">
         <aside>
             <div>
                 <div id="notification-box">
@@ -186,14 +188,14 @@
                         </select>
                     </div>
 
-                    <button type="submit" style="margin-left: auto" class="submit">{{ _('Go') }}</button>
+                    <button type="submit" class="submit">{{ _('Go') }}</button>
                 </form>
             </div>
         </aside>
 
         <main>
             <div class="h-scrollable-table">
-                <table id="ticket-list" class="table striped">
+                <table id="ticket-list" class="table striped text-all">
                     <thead>
                     <tr>
                         <th></th>

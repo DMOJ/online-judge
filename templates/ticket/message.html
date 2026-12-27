@@ -1,11 +1,11 @@
 <section id="message-{{ message.id }}" class="ticket-message">
     <div class="info">
         <a href="{{ url('user_page', message.user.user.username) }}" class="user">
-            <img src="{{ gravatar(message.user, 80) }}" class="user-gravatar">
+            <img src="{{ gravatar(message.user, 80) }}" height="80" width="80" class="user-gravatar">
         </a>
     </div>
-    <div class="detail">
-        <div class="header">
+    <div class="detail ticket-message-box">
+        <div class="header ticket-message-header">
             {{ link_user(message.user) }}&nbsp;
             <span class="time">
                 {% with abs=_('messaged on {time}'), rel=_('messaged {time}') %}

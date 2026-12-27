@@ -7,7 +7,7 @@
     <th>{{ _('Uptime') }}</th>
     <th>{{ _('Ping') }}</th>
     <th>{{ _('Load') }}</th>
-    <th>{{ _('Runtimes') }}</th>
+    <th class="text-cell">{{ _('Runtimes') }}</th>
 </tr>
 </thead>
 <tbody>
@@ -23,9 +23,9 @@
         {% if see_all_judges %}
             <td>
                 {% if judge.online %}
-                    <i style="color:#44AD41" class="fa fa-check-circle"></i>
+                    <i class="judge-online-color fa fa-check-circle"></i>
                 {% else %}
-                    <i style="color:#DE2121" class="fa fa-minus-circle"></i>
+                    <i class="judge-offline-color fa fa-minus-circle"></i>
                 {% endif %}
             </td>
         {% endif %}
@@ -50,7 +50,7 @@
                 {{ _('N/A') }}
             {% endif %}
         </td>
-        <td>
+        <td class="text-cell">
             {% if judge.online %}
                 {% for key, info in runtime_version_data[judge.name] -%}
                     <a href="javascript:void(0)" data-judge="{{ judge.id }}" data-lang="{{ key }}"

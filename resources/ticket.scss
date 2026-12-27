@@ -1,13 +1,22 @@
 @use "vars" as *;
+@use "mixins";
+@use "base-description";
 
 form#ticket-form {
     display: block;
     margin: 0 auto;
     max-width: 800px;
-    padding-top: 1em;
 
     #id_title {
         width: 100%;
+    }
+
+    .title-block + :not(.body-block) {
+        margin-top: 12px;
+    }
+
+    .body-block {
+        margin-top: 8px;
     }
 }
 
@@ -21,23 +30,34 @@ form#ticket-form {
     }
 }
 
+#ticket-list-container {
+    gap: $title_gap;
+
+    > aside > div {
+        @include mixins.box;
+        padding: 12px;
+    }
+
+    #notification-box {
+        margin-bottom: 8px;
+    }
+}
+
 @media (min-width: 600px) {
     #ticket-list-container {
-        display: flex;
         flex-direction: row-reverse;
+        gap: $page_gap;
 
         & > main {
             flex: 1;
         }
 
         & > aside {
-            flex: 1;
-            max-width: 200px;
-            margin-left: 1em;
+            width: 226px;
 
             & > div {
                 position: sticky;
-                top: 60px;
+                top: $navbar_height + $page_gap;
             }
         }
     }
@@ -46,38 +66,36 @@ form#ticket-form {
 div.ticket-title {
     display: flex;
     align-items: center;
-    column-gap: 0.3em;
+    column-gap: 8px;
 
     .title {
         overflow-wrap: anywhere;
     }
 
     small {
-        color: $color_primary50;
-        font-size: 0.9em;
+        color: $color_muted;
+        font-size: $font_large;
         white-space: nowrap;
     }
 }
 
 .ticket-container {
-    width: 100%;
-    margin: 0 auto;
     display: flex;
-    flex-direction: row;
     flex-wrap: wrap-reverse;
-    max-width: 1200px;
+    gap: $page_gap;
 }
 
 .ticket-sidebar {
-    flex: 1;
-    padding: 10px 0 0 10px;
-    min-width: 150px;
-    max-width: 200px;
+    width: 200px;
+
+    @media (max-width: $phone) {
+        width: 100%;
+    }
 }
 
 .ticket-info {
     position: sticky;
-    top: 60px;
+    top: $navbar_height + $page_gap;
 }
 
 .ticket-messages {
@@ -86,59 +104,31 @@ div.ticket-title {
 }
 
 .info-box {
-    margin: 5px 0 10px;
-    border: 1px $color_primary50 solid;
-    border-radius: 5px;
+    @include mixins.box;
 
     a.edit-notes {
         float: right;
     }
+}
 
-    .fa {
-        color: $color_primary50;
-    }
+.info-title, .ticket-message-header {
+    padding: 7px 12px;
+    border-bottom: 1px solid $color_primary25;
+    border-radius: $widget_inner_radius $widget_inner_radius 0 0;
+    background: $color_primary10;
 }
 
 .info-title {
-    padding: 2px 5px;
     font-weight: 600;
-    border-bottom: 1px $color_primary50 solid;
-    background: $color_primary10;
-    border-radius: 5px 5px 0 0;
+
+    a {
+        color: $color_muted;
+    }
 }
 
 .info-data {
-    padding: 2px 5px;
+    padding: 8px 12px;
     overflow-wrap: anywhere;
-}
-
-.info-empty {
-    color: $color_primary50;
-    font-style: italic;
-}
-
-.close-ticket {
-    display: block;
-    width: 100%;
-    background: linear-gradient(to bottom, #4bad00 0%, #278811 100%);
-    border-color: $color_button_close;
-    font-weight: 600;
-
-    &:hover {
-        background: $color_button_close;
-    }
-}
-
-.open-ticket {
-    display: block;
-    width: 100%;
-    background: linear-gradient(to bottom, #ff130f, #b03d17);
-    border-color: $color_button_reopen;
-    font-weight: 600;
-
-    &:hover {
-        background: $color_button_reopen;
-    }
 }
 
 #ticket-notes .info-real :first-child {
@@ -151,69 +141,56 @@ div.ticket-title {
 
 .ticket-message {
     display: flex;
-    padding-top: 15px;
+    gap: 16px;
 
-    .info {
-        width: 130px;
+    @media (max-width: 600px) {
+        gap: 8px;
 
-        @media (max-width: 600px) {
-            width: 90px;
+        .user > img {
+            width: 40px;
+            height: 40px;
         }
-    }
-
-    img.user-gravatar {
-        margin: 0 auto;
-    }
-
-    .detail {
-        border: 1px $color_primary50 solid;
-        border-radius: 5px;
-        flex: 1;
-        min-width: 0;
-    }
-
-    .header {
-        background: $color_primary10;
-        border-bottom: 1px solid $color_primary50;
-        border-radius: 5px 5px 0 0;
-        padding: 2px 5px;
-        text-align: right;
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: space-between;
-        overflow-wrap: anywhere;
     }
 
     .operation {
         flex: auto;
 
         .fa {
-            color: $color_primary50;
+            color: $color_muted;
         }
     }
+}
 
-    .content {
-        padding: 7px;
+.ticket-message-box {
+    @include mixins.box;
+    flex: 1;
+    min-width: 0;
+}
 
-        > :first-child {
-            margin-top: 0;
-        }
-
-        > :last-child {
-            margin-bottom: 0;
-        }
-    }
+.ticket-message-header {
+    text-align: right;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    overflow-wrap: anywhere;
 }
 
 .ticket-body {
+    padding: 8px 12px;
     word-wrap: break-word;
     word-break: break-word;
+    @include base-description.trim-top;
+    @include base-description.trim-bottom;
 }
 
-.new-message .detail {
-    padding: 8px 10px;
+.new-message .ticket-message-box {
+    padding: 12px;
 }
 
-.new-message .submit, #edit-notes .submit {
-    margin: 10px 0 0 auto;
+#edit-notes {
+    padding-top: 16px;
+}
+
+#ticket-list-container .submit, .new-message .submit, #edit-notes .submit {
+    margin: 12px 0 0 auto;
 }

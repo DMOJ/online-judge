@@ -26,6 +26,7 @@ build_style() {
       sass_processed/martor-description.css \
       sass_processed/select2-dmoj.css \
       sass_processed/style.css \
+      sass_processed/task_status.css \
       --verbose --use autoprefixer -d "$2"
   rm resources/vars.scss
 }

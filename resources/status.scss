@@ -1,3 +1,5 @@
+@use "vars" as *;
+
 .AC {
     background-color: #53f23f;
     color: green;
@@ -28,7 +30,8 @@
     color: black;
 }
 
-.G, .QU {
-    background: white;
-    color: black;
+// Submissions without a verdict yet.
+.G, .QU, .None {
+    background: $color_pageBg;
+    color: $color_primary100;
 }
