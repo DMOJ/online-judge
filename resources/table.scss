@@ -7,6 +7,56 @@
     @include mixins.same-text;
 }
 
+.table-head {
+    display: var(--table-head, block);
+    position: sticky;
+    top: $navbar_height + 26px;
+    z-index: 1;
+    align-self: start;
+    overflow: auto hidden;
+    scrollbar-width: none;
+    background: $color_pageBg;
+    box-shadow: 0 -28px 0 1px $color_pageBg;
+
+    @media (max-width: $phone) {
+        top: 36px;
+    }
+
+    @media not screen {
+        display: none;
+    }
+
+    &::-webkit-scrollbar {
+        display: none;
+    }
+
+    .table {
+        table-layout: fixed;
+        border-bottom: 0;
+        border-end-start-radius: 0;
+        border-end-end-radius: 0;
+    }
+
+    th {
+        box-sizing: border-box;
+    }
+
+    .focus {
+        outline: 2px solid $color_head_text;
+        outline-offset: 2px;
+    }
+}
+
+:has(> .table-head) {
+    display: grid;
+    overflow: visible clip;
+    grid-template-columns: minmax(0, 1fr);
+
+    > * {
+        grid-area: 1 / 1;
+    }
+}
+
 .table {
     @include mixins.box;
     clip-path: inset(0 round $widget_border_radius);
