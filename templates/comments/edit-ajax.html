@@ -10,7 +10,8 @@
             </div>
         {% endif %}
         <div id="comment-form-body">{{ form.body }}</div>
-        <hr>
-        <input style="float: right" type="submit" value="{{ _('Post!') }}" class="button">
+        <div class="form-submit-group">
+            <input type="submit" value="{{ _('Post!') }}" class="button">
+        </div>
     </form>
 </div>

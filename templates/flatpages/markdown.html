@@ -9,6 +9,8 @@
 
 {% block header %}{% include "flatpages/admin_link.html" %}{% endblock %}
 
+{% block body_class %}parts{% endblock %}
+
 {% block body %}
     <div class="content-description">{{ flatpage.content|markdown('flatpage')|reference|str|safe }}</div>
 {% endblock %}

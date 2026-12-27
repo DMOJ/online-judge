@@ -44,50 +44,21 @@
             <br>
         {% endif %}
 
-        <h4 id="submission-activity-header"></h4>
-        <div id="submission-activity" style="display: none;">
+        <h4 id="submission-activity-header">&nbsp;</h4>
+        <div id="submission-activity">
             <div id="submission-activity-actions">
-                <a href="javascript:void(0)" id="prev-year-action">&laquo;</a>
+                <a href="javascript:void(0)" id="prev-year-action" style="display: none">&laquo;</a>
                 &nbsp;<span id="year"></span>&nbsp;
-                <a href="javascript:void(0)" id="next-year-action">&raquo;</a>
+                <a href="javascript:void(0)" id="next-year-action" style="display: none">&raquo;</a>
             </div>
             <div id="submission-activity-display">
                 <table id="submission-activity-table">
-                    <tr id="submission-0">
-                        <th class="submission-date-col info-text">
-                            {{ _('Sun') }}
-                        </th>
-                    </tr>
-                    <tr id="submission-1">
-                        <th class="submission-date-col info-text">
-                            {{ _('Mon') }}
-                        </th>
-                    </tr>
-                    <tr id="submission-2">
-                        <th class="submission-date-col info-text">
-                            {{ _('Tues') }}
-                        </th>
-                    </tr>
-                    <tr id="submission-3">
-                        <th class="submission-date-col info-text">
-                            {{ _('Wed') }}
-                        </th>
-                    </tr>
-                    <tr id="submission-4">
-                        <th class="submission-date-col info-text">
-                            {{ _('Thurs') }}
-                        </th>
-                    </tr>
-                    <tr id="submission-5">
-                        <th class="submission-date-col info-text">
-                            {{ _('Fri') }}
-                        </th>
-                    </tr>
-                    <tr id="submission-6">
-                        <th class="submission-date-col info-text">
-                            {{ _('Sat') }}
-                        </th>
-                    </tr>
+                    {% for day in (_('Sun'), _('Mon'), _('Tues'), _('Wed'), _('Thurs'), _('Fri'), _('Sat')) %}
+                        <tr id="submission-{{ loop.index0 }}">
+                            <th class="submission-date-col info-text">{{ day }}</th>
+                            {% for column in range(53) %}<td class="activity-0"><div></div></td>{% endfor %}
+                        </tr>
+                    {% endfor %}
                 </table>
                 <div class="info-bar">
                     <span id="submission-total-count" class="info-text">
@@ -138,6 +109,7 @@
 
     {% if ratings %}
         <script type="text/javascript" src="{{ static('libs/chart.js/Chart.js') }}"></script>
+        <script type="text/javascript" src="{{ static('charts.js') }}"></script>
         <script type="text/javascript">
             var rating_history = {{ rating_data }};
 

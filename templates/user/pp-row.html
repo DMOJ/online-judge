@@ -12,7 +12,7 @@
         <div class="name">
             <a href="{{ url('problem_detail', breakdown.problem_code) }}">{{ breakdown.problem_name }}</a>
         </div>
-        <div class="time">{{ relative_time(breakdown.sub_date) }}</div>
+        <div class="time sub-time">{{ relative_time(breakdown.sub_date) }}</div>
     </div>
 </div>
 
@@ -20,7 +20,7 @@
     <div class="pp">
         <a href="{{ url('submission_status', breakdown.sub_id) }}">{{ breakdown.points|floatformat(0) }}pp</a>
     </div>
-    <div class="pp-weighted">
+    <div class="grayed">
         {% with percent='<b>%s%%</b>'|safe|format(breakdown.weight|floatformat(0)),
                 pp=breakdown.scaled_points|floatformat(1 if breakdown.scaled_points < 10 else 0) %}
             {{ _('weighted %(percent)s (%(pp)spp)', percent=percent, pp=pp) }}

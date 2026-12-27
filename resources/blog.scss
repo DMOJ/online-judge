@@ -1,47 +1,39 @@
 @use "vars" as *;
+@use "base-description";
 
 .blog-content {
-    padding-right: 0em;
     flex: 73.5%;
-    vertical-align: top;
 
     .post {
-        border-bottom: 2px solid $color_primary25;
-        margin: 0.5em 1.4em;
-
-        &:first-child {
-            margin-top: 1.1em;
-        }
+        border-bottom: 1px solid $color_primary25;
+        margin-bottom: 12px;
 
         &:last-child {
+            margin-bottom: 0;
             border-bottom: none;
         }
 
-        .title {
-            font-weight: 600;
-            font-size: 1.7em;
-
-            a {
-                color: $color_link50;
-
-                &:hover {
-                    color: $color_link100;
-                }
-
-                &:active {
-                    color: $color_link200;
-                }
-            }
+        .summary :is(h1, h2, h3, h4, h5, h6) {
+            font-size: $font_entry;
         }
 
         .comment-count-link {
-            color: $color_primary75;
+            margin-inline-start: 8px;
+            color: $color_muted;
         }
 
-        .comment-icon {
-            padding: 0 0.2em 0 0.5em;
+        .comment-icon, .fa-star {
+            margin-inline-end: 4px;
         }
     }
+
+    .bottom-pagination-bar {
+        margin-top: $page_gap;
+    }
+}
+
+.post-full > .body {
+    @include base-description.trim-bottom;
 }
 
 .blog-sidebar {
@@ -51,89 +43,68 @@
 .blog-sidebox {
     ul {
         list-style: none;
-        padding-left: 1em;
-        padding-right: 0.5em;
+        margin: 0;
+        padding: 0;
 
-        li {
-            margin-bottom: 0.75em;
+        li + li {
+            margin-top: 8px;
         }
     }
 
     .contest {
-        padding: 1.25em 0 1.5em;
+        padding: 12px 0;
         text-align: center;
         border-bottom: 1px solid $color_primary25;
 
+        &:first-child {
+            padding-top: 4px;
+        }
+
         &:last-child {
+            padding-bottom: 4px;
             border-bottom: none;
         }
     }
 
     .sidebox-scrollable-contest {
         overflow-y: auto;
-        max-height: 23em;
+        max-height: 313px;
     }
 }
 
 @media (min-width: 800px) {
-    .blog-content, .blog-sidebar {
-        display: block !important;
-    }
-
-    .blog-content {
-        margin-right: 1em;
-    }
-
-    #mobile.tabs {
+    #mobile {
         display: none;
     }
 
     #blog-container {
-        display: flex;
+        flex-direction: row;
     }
 }
 
-#mobile.tabs {
-    margin: 0 0 1em;
+@media not all and (min-width: 800px) {
+    #blog-container:not(.show-events) .blog-sidebar, #blog-container.show-events .blog-content {
+        display: none;
+    }
 }
 
 .rssatom {
     text-align: right;
-    margin: 0.25em;
+    margin-top: 8px;
     display: block;
+    font-size: $font_small;
 
-    span {
-        width: 1em;
-        height: 1em;
-        padding: 0.1em;
-        font-size: 0.8em;
-        color: white;
-        border-radius: 0.2em;
-        display: inline-block;
-        margin-right: 0.2em;
-        border: 1px solid rgb(201, 90, 18);
-        background: #fb9e39;  // for Opera Mini, which has no gradients
-        background: linear-gradient(135deg, #e46d27 0, #fb9e39 47%, #e46d27 100%);
-
-        i {
-            text-align: center;
-            display: block;
-        }
+    i {
+        color: $color_icon_partial;
     }
 }
 
-.open-tickets {
-    .object {
-        margin-left: 1em;
-        font-style: italic;
-    }
-
-    .author {
-        margin-left: 1em;
-    }
+.open-tickets :is(.object, .author) {
+    margin-left: 12px;
+    font-size: $font_small;
 }
 
 .no-clarifications-message {
-    font-style: italic;
+    color: $color_muted;
     text-align: center;
 }

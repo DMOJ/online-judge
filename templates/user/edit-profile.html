@@ -3,91 +3,6 @@
 {% block user_media %}
     {% include "timezone/media-css.html" %}
     {{ form.media.css }}
-    <style>
-        .sortedm2m-container, .sortedm2m-container p.selector-filter {
-            width: 300px;
-        }
-
-        .sortedm2m-container p.selector-filter input {
-            width: 262px;
-        }
-
-        ul.sortedm2m {
-            width: 284px;
-            min-height: 70px;
-            max-height: 200px;
-            height: 70px
-        }
-
-        .inline-header {
-            float: left;
-            font-size: 1.1em;
-            padding: 4px 8px;
-            padding-left: 0;
-        }
-
-        .block-header {
-            font-size: 1.1em;
-        }
-
-        .block-buttons {
-            margin: 0.5em 0 0.8em;
-        }
-
-        .fullwidth {
-            display: block;
-            overflow: hidden;
-        }
-
-        #edit-form {
-            border: unset;
-            background: unset;
-            display: block;
-            padding-bottom: 30px;
-        }
-
-        .settings {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-        }
-
-        .pane {
-            display: block;
-            width: 337px;
-        }
-
-        .api-token {
-            padding-top: 5px;
-            font-family: Consolas, Liberation Mono, Monaco, Courier New, monospace;
-            font-size: 12px;
-            -webkit-user-select: all;
-            -ms-user-select: all;
-            user-select: all;
-            white-space: nowrap;
-        }
-
-        .ml-5 {
-            margin-left: 5px;
-        }
-
-        #hidden-word {
-            padding-top: 5px;
-            font-family: Consolas, Liberation Mono, Monaco, Courier New, monospace;
-            font-size: 12px;
-        }
-
-        #scratch-codes {
-            font-family: Consolas, Liberation Mono, Monaco, Courier New, monospace;
-            font-size: 12px;
-            white-space: pre;
-        }
-
-        #scratch-codes-text {
-            padding-top: 5px;
-            font-size: 12px;
-        }
-    </style>
 {% endblock %}
 
 {% block js_media %}
@@ -123,7 +38,7 @@
                             if ($('#remove-api-token-button').length == 0) {
                                 $('#generate-api-token-button').after($('<a id="remove-api-token-button" \
                                     href="{{ url('remove_api_token') }}" \
-                                    class="button inline-button ml-5">{{ _('Remove') }}</a>'));
+                                    class="button inline-button button-danger">{{ _('Remove') }}</a>'));
                             }
                         },
                     });
@@ -260,7 +175,7 @@
 
 {% block body %}
     <div class="centered-form">
-        <form id="edit-form" action="" method="post" class="form-area">
+        <form id="edit-form" action="" method="post">
             {% if form.errors %}
                 <div class="alert alert-danger alert-dismissable">
                     <a href="#" class="close">x</a>
@@ -271,32 +186,32 @@
 
             {% csrf_token %}
 
-            <div style="padding-top:0.5em" class="block-header grayed">{{ _('Self-description:') }}</div>
+            <div class="block-header">{{ _('Self-description:') }}</div>
             {{ form.about }}
             <hr>
 
-            <div class="settings" style="padding-top:0.7em">
-                <div class="pane" style="vertical-align:top">
-                    <table style="padding-right:0.8em">
+            <div class="settings">
+                <div class="pane">
+                    <table class="full">
                         <tr title="{{ _('Select your closest major city') }}">
-                            <td><label class="inline-header grayed">{{ _('Time zone:') }}</label></td>
+                            <td><label for="{{ form.timezone.id_for_label }}" class="inline-header">{{ _('Time zone:') }}</label></td>
                             <td><span class="fullwidth">{{ form.timezone }}</span></td>
                         </tr>
                         <tr>
-                            <td><label class="inline-header grayed">{{ _('Language:') }}</label></td>
+                            <td><label for="{{ form.language.id_for_label }}" class="inline-header">{{ _('Language:') }}</label></td>
                             <td><span class="fullwidth">{{ form.language }}</span></td>
                         </tr>
                         <tr{% if not perms.judge.test_site %} style="display: none"{% endif %}>
-                            <td><label class="inline-header grayed">{{ _('Site theme:') }}</label></td>
+                            <td><label for="{{ form.site_theme.id_for_label }}" class="inline-header">{{ _('Site theme:') }}</label></td>
                             <td><span class="fullwidth">{{ form.site_theme }}</span></td>
                         </tr>
                         <tr>
-                            <td><label class="inline-header grayed">{{ _('Editor theme:') }}</label></td>
+                            <td><label for="{{ form.ace_theme.id_for_label }}" class="inline-header">{{ _('Editor theme:') }}</label></td>
                             <td><span class="fullwidth">{{ form.ace_theme }}</span></td>
                         </tr>
                         {% if has_math_config %}
                             <tr>
-                                <td><label class="inline-header grayed">{{ _('Math engine:') }}</label></td>
+                                <td><label for="{{ form.math_engine.id_for_label }}" class="inline-header">{{ _('Math engine:') }}</label></td>
                                 <td><span class="fullwidth">{{ form.math_engine }}</span></td>
                             </tr>
                         {% endif %}
@@ -304,65 +219,59 @@
                 </div>
                 {% if form.organizations %}
                     <div class="pane">
-                        <div style="padding-bottom:0.3em; margin-top:0.3em" class="block-header grayed">
-                            {{- _('Affiliated organizations:') -}}
-                        </div>
+                        <div class="block-header">{{ _('Affiliated organizations:') }}</div>
                         {{ form.organizations }}
                     </div>
                 {% endif %}
             </div>
             <hr>
-            <div class="settings" style="padding-top:0.7em">
+            <div class="settings">
                 <div class="pane">
                     <table border="0">
                         {% if form.newsletter %}
                             <tr><td>
                                 {{ form.newsletter }}
-                                <label for="id_newsletter" style="float: unset" class="inline-header grayed">
-                                        {{- _('Notify me about upcoming contests') -}}
-                                </label>
+                                <label for="id_newsletter">{{ _('Notify me about upcoming contests') }}</label>
                             </td></tr>
                         {% endif %}
                         <tr><td>
                             {{ form.test_site }}
-                            <label for="id_test_site" style="float: unset" class="inline-header grayed">
-                                {{- form.test_site.label -}}
-                            </label>
+                            <label for="id_test_site">{{ form.test_site.label }}</label>
                         </td></tr>
                         <tr><td>
-                            <a href="https://www.gravatar.com/" target="_blank" class="inline-header" rel="noopener">
+                            <a href="https://www.gravatar.com/" target="_blank" rel="noopener">
                                 {{ _('Change your avatar') }}
                             </a>
                         </td></tr>
                         <tr><td>
-                            <a href="{{ url('password_change') }}" class="inline-header">
+                            <a href="{{ url('password_change') }}">
                                 {{ _('Change your password') }}
                             </a>
                         </td></tr>
                         <tr><td>
-                            <a href="{{ url('email_change') }}" class="inline-header">
+                            <a href="{{ url('email_change') }}">
                                 {{ _('Change your email') }}
                             </a>
                         </td></tr>
                         {% if can_download_data %}
                             <tr><td>
-                                <a href="{{ url('user_prepare_data') }}" class="inline-header">
+                                <a href="{{ url('user_prepare_data') }}">
                                     {{ _('Download your data') }}
                                 </a>
                             </td></tr>
                         {% endif %}
                         <tr><td>
-                            <span id="api-token-td" class="inline-header grayed">
-                                {{ _('API token:') }}
+                            <span id="api-token-td">
+                                <span class="inline-header">{{ _('API token:') }}</span>
                                 {% if profile.api_token %}
                                     <a id="generate-api-token-button" href="{{ url('generate_api_token') }}"
-                                        class="button inline-button">{{ _('Regenerate') }}</a>
+                                        class="button inline-button button-secondary">{{ _('Regenerate') }}</a>
                                     <a id="remove-api-token-button" href="{{ url('remove_api_token') }}"
-                                        class="button inline-button ml-5">{{ _('Remove') }}</a>
+                                        class="button inline-button button-danger">{{ _('Remove') }}</a>
                                     <div class="api-token" id="api-token">{{ _('Hidden') }}</div>
                                 {% else %}
                                     <a id="generate-api-token-button" href="{{ url('generate_api_token') }}"
-                                        class="button inline-button">{{ _('Generate') }}</a>
+                                        class="button inline-button button-secondary">{{ _('Generate') }}</a>
                                     <div class="api-token" id="api-token"></div>
                                 {% endif %}
                             </span>
@@ -372,25 +281,25 @@
                 <div class="pane">
                     <div>
                         {% if profile.is_totp_enabled %}
-                            <div class="block-header grayed">{{ _('Two-factor authentication is enabled:') }}</div>
+                            <div class="block-header">{{ _('Two-factor authentication is enabled:') }}</div>
                             <div class="block-buttons">
                                 {% if require_staff_2fa and request.user.is_staff and not profile.is_webauthn_enabled %}
-                                    <a id="disable-2fa-button" class="button inline-button">{{ _('Disable') }}</a>
+                                    <a id="disable-2fa-button" class="button inline-button button-danger">{{ _('Disable') }}</a>
                                 {% else %}
                                     <a href="{{ url('disable_2fa') }}"
-                                       class="button inline-button">{{ _('Disable') }}</a>
+                                       class="button inline-button button-danger">{{ _('Disable') }}</a>
                                 {% endif %}
-                                <a href="{{ url('edit_2fa') }}" class="button inline-button">{{ _('Edit') }}</a>
+                                <a href="{{ url('edit_2fa') }}" class="button inline-button button-secondary">{{ _('Edit') }}</a>
                             </div>
-                            <div class="block-header grayed">
-                                {{ _('Scratch codes:') }}
+                            <div>
+                                <span class="inline-header">{{ _('Scratch codes:') }}</span>
                                 {% if profile.scratch_codes %}
                                     <a id="generate-scratch-codes-button" href="{{ url('generate_scratch_codes') }}"
-                                       class="button inline-button">{{ _('Regenerate') }}</a>
+                                       class="button inline-button button-secondary">{{ _('Regenerate') }}</a>
                                     <div id="hidden-word">{{ _('Hidden') }}</div>
                                 {% else %}
                                     <a id="generate-scratch-codes-button" href="{{ url('generate_scratch_codes') }}"
-                                       class="button inline-button">{{ _('Generate') }}</a>
+                                       class="button inline-button button-secondary">{{ _('Generate') }}</a>
                                 {% endif %}
                                 <div style="display: none" id="scratch-codes-regen">
                                     <div id="scratch-codes-text">
@@ -404,46 +313,38 @@
                                 </div>
                             </div>
                         {% else %}
-                            <div class="block-header grayed">{{ _('Two-factor Authentication is disabled:') }}</div>
+                            <div class="block-header">{{ _('Two-factor Authentication is disabled:') }}</div>
                             <div class="block-buttons">
-                                <a href="{{ url('enable_2fa') }}" class="button inline-button">{{ _('Enable') }}</a>
+                                <a href="{{ url('enable_2fa') }}" class="button inline-button button-secondary">{{ _('Enable') }}</a>
                             </div>
                         {% endif %}
                     </div>
-                    <span class="grayed">
                     {% if HAS_WEBAUTHN %}
-                        <div style="padding-bottom:0.4em" class="block-header grayed">
-                            {{- _('Security keys:') -}}
+                        <div class="block-header">{{ _('Security keys:') }}</div>
+                        {% if profile.is_webauthn_enabled %}
+                            {% for credential in profile.webauthn_credentials.all() %}
+                                <div class="security-key">
+                                    {{ credential.name }}
+                                    <button class="webauthn-delete inline-button button-danger"
+                                            data-delete-url="{{ url('webauthn_delete', credential.id) }}">
+                                        {{ _('Delete') }}
+                                    </button>
+                                </div>
+                            {% endfor %}
+                        {% endif %}
+                        <div class="security-key">
+                            <input id="new-webauthn-name" type="text" placeholder="{{ _('Enter a name for this key') }}">
+                            <button id="new-webauthn" class="button-secondary">{{ _('Add') }}</button>
                         </div>
-                        <table class="table">
-                            {% if profile.is_webauthn_enabled %}
-                                {% for credential in profile.webauthn_credentials.all() %}
-                                    <tr>
-                                        <td>{{ credential.name }}</td>
-                                        <td>
-                                            <button class="webauthn-delete inline-button"
-                                                    data-delete-url="{{ url('webauthn_delete', credential.id) }}">
-                                                {{ _('Delete') }}
-                                            </button>
-                                        </td>
-                                    </tr>
-                                {% endfor %}
-                            {% endif %}
-                            <tr>
-                                <td><input id="new-webauthn-name" type="text" placeholder="{{ _('Enter a name for this key') }}"></td>
-                                <td><button id="new-webauthn" class="inline-button">{{ _('Add') }}</button></td>
-                            </tr>
-                        </table>
                     {% endif %}
-                    </span>
                 </div>
             </div>
             <hr>
-            <div class="block-header grayed">{{ _('User-script:') }}</div>
+            <div class="block-header">{{ _('User-script:') }}</div>
             {{ form.user_script }}
-            <hr>
-
-            <input type="submit" class="submit-bar" value="{{ _('Update profile') }}">
+            <div class="form-submit-group">
+                <input type="submit" value="{{ _('Update profile') }}">
+            </div>
         </form>
     </div>
 {% endblock %}

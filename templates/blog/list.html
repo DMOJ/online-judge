@@ -9,6 +9,17 @@
     <link rel="alternate" type="application/rss+xml" href="{{ url('comment_rss') }}" title="RSS Comment Feed">
     <link rel="alternate" type="application/atom+xml" href="{{ url('problem_atom') }}" title="Atom Problem Feed">
     <link rel="alternate" type="application/rss+xml" href="{{ url('problem_rss') }}" title="RSS Problem Feed">
+    <noscript>
+        <style>
+            #mobile {
+                display: none;
+            }
+
+            #blog-container .blog-sidebar.parts {
+                display: flex;
+            }
+        </style>
+    </noscript>
 {% endblock %}
 
 {% block js_media %}
@@ -18,24 +29,16 @@
                 count_down($(this));
             });
 
-            $('.blog-sidebar').hide();
-            $('#blog-tab').find('a').click(function (e) {
+            $('#mobile a').click(function (e) {
                 e.preventDefault();
-                $('#blog-tab').addClass('active');
-                $('#event-tab').removeClass('active');
-                $('.blog-content').show();
-                $('.blog-sidebar').hide();
-            });
-            $('#event-tab').find('a').click(function (e) {
-                e.preventDefault();
-                $('#event-tab').addClass('active');
-                $('#blog-tab').removeClass('active');
-                $('.blog-content').hide();
-                $('.blog-sidebar').show();
+                $(this).parent().addClass('active').siblings().removeClass('active');
+                $('#blog-container').toggleClass('show-events', $('#event-tab').hasClass('active'));
             });
         });
     </script>
 {% endblock %}
+
+{% block body_class %}parts{% endblock %}
 
 {% block body %}
     {% block before_posts %}{% endblock %}
@@ -47,7 +50,7 @@
             <li id="event-tab" class="tab"><a href="#"><i class="tab-icon fa fa-rss"></i> {{ _('Events') }}</a></li>
         </ul>
     </div>
-    <div id="blog-container">
+    <div id="blog-container" class="parts">
         <div class="blog-content sidebox">
             <h3>{{ _('News') }} <i class="fa fa-terminal"></i></h3>
             <div class="sidebox-content">
@@ -89,7 +92,7 @@
             {% endif %}
         </div>
 
-        <div class="blog-sidebar">
+        <div class="blog-sidebar parts">
             {% if request.in_contest and request.participation.contest.use_clarifications %}
                 <div class="blog-sidebox sidebox">
                     <h3>{{ _('Clarifications') }} <i class="fa fa-question-circle"></i></h3>
@@ -156,9 +159,7 @@
                     <ul>
                         {% for comment in comments %}
                             <li>
-                                <span style="padding-left:0.25em" class="poster">
-                                    {{ link_user(comment.author) }}
-                                </span> &rarr;
+                                <span class="poster">{{ link_user(comment.author) }}</span> &rarr;
                                 <a href="{{ comment.link }}#comment-{{ comment.id }}">{{ comment.page_title }}</a>
                             </li>
                         {% endfor %}
