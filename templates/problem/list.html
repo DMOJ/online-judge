@@ -4,17 +4,11 @@
     <link rel="stylesheet" href="{{ static('libs/nouislider.min.css') }}">
     <noscript>
         <style>#category, #types {
+            height: auto;
             visibility: visible;
         }
         </style>
     </noscript>
-    {% if not request.in_contest %}
-        <style>
-            #problem-table th {
-                padding: 0;
-            }
-        </style>
-    {% endif %}
 {% endblock %}
 
 {% block js_media %}
@@ -151,6 +145,8 @@
     {% include "problem/problem-list-tabs.html" %}
 {% endblock %}
 
+{% block body_class %}parts{% endblock %}
+
 {% block body %}
     {% if page_obj.has_other_pages() %}
         <div class="top-pagination-bar">{% include "list-pages.html" %}</div>
@@ -160,7 +156,7 @@
         {% block before_table %}{% endblock %}
         {% if not request.in_contest %}
             <div id="content-right" class="problems">
-                <div class="info-float">
+                <div class="info-float parts">
                     {% include "problem/search-form.html" %}
                     {% if hot_problems %}
                         <div class="sidebox">
@@ -177,128 +173,130 @@
                 </div>
             </div>
         {% endif %}
-        <div id="content-left" class="problems h-scrollable-table">
-            <table id="problem-table" class="table striped">
-                <thead>
-                <tr>
-                    {% if request.in_contest %}
-                        {% if request.user.is_authenticated %}
-                            <th class="solved"><i class="fa fa-check"></i></th>
-                        {% endif %}
-                        <th class="problem">{{ _('Problem') }}</th>
-                        <th class="category">{{ _('Category') }}</th>
-                        {% if show_types %}
-                            <th>{{ _('Types') }}</th>
-                        {% endif %}
-                        <th class="points">{{ _('Points') }}</th>
-                        <th class="users">{{ _('Users') }}</th>
-                    {% else %}
-                        {% if request.user.is_authenticated %}
-                            <th class="solved">
-                                <a href="{{ sort_links.solved }}">
-                                    <i class="fa fa-check"></i>{{ sort_order.solved }}
+        <div id="content-left" class="problems">
+            <div class="h-scrollable-table">
+                <table id="problem-table" class="problem-table table striped{% if show_types %} dense{% endif %}">
+                    <thead>
+                    <tr>
+                        {% if request.in_contest %}
+                            {% if request.user.is_authenticated %}
+                                <th class="solved"><i class="fa fa-check"></i></th>
+                            {% endif %}
+                            <th class="problem">{{ _('Problem') }}</th>
+                            <th class="category">{{ _('Category') }}</th>
+                            {% if show_types %}
+                                <th class="types">{{ _('Types') }}</th>
+                            {% endif %}
+                            <th class="points">{{ _('Points') }}</th>
+                            <th class="users">{{ _('Users') }}</th>
+                        {% else %}
+                            {% if request.user.is_authenticated %}
+                                <th class="solved">
+                                    <a href="{{ sort_links.solved }}">
+                                        <i class="fa fa-check"></i>{{ sort_order.solved }}
+                                    </a>
+                                </th>
+                            {% endif %}
+                            <th class="problem">
+                                <a href="{{ sort_links.name }}">{{ _('Problem') }}{{ sort_order.name }}</a>
+                            </th>
+                            <th class="category">
+                                <a href="{{ sort_links.group }}">{{ _('Category') }}{{ sort_order.group }}</a>
+                            </th>
+                            {% if show_types %}
+                                <th class="types">
+                                    <a href="{{ sort_links.type }}">{{ _('Types') }}{{ sort_order.type }}</a>
+                                </th>
+                            {% endif %}
+                            <th class="points">
+                                <a href="{{ sort_links.points }}">{{ _('Points') }}{{ sort_order.points }}</a>
+                            </th>
+                            <th class="ac-rate">
+                                <a href="{{ sort_links.ac_rate }}">{{ _('AC %%') }}{{ sort_order.ac_rate }}</a>
+                            </th>
+                            <th class="editorial" title="{{ _('Editorial') }}">
+                                <a href="{{ sort_links.editorial }}">
+                                    <i class="fa fa-book"></i>{{ sort_order.editorial }}
                                 </a>
                             </th>
-                        {% endif %}
-                        <th class="problem">
-                            <a href="{{ sort_links.name }}">{{ _('Problem') }}{{ sort_order.name }}</a>
-                        </th>
-                        <th class="category">
-                            <a href="{{ sort_links.group }}">{{ _('Category') }}{{ sort_order.group }}</a>
-                        </th>
-                        {% if show_types %}
-                            <th class="types">
-                                <a href="{{ sort_links.type }}">{{ _('Types') }}{{ sort_order.type }}</a>
+                            <th class="users">
+                                <a href="{{ sort_links.user_count }}">{{ _('Users') }}{{ sort_order.user_count }}</a>
                             </th>
                         {% endif %}
-                        <th class="points">
-                            <a href="{{ sort_links.points }}">{{ _('Points') }}{{ sort_order.points }}</a>
-                        </th>
-                        <th class="ac-rate">
-                            <a href="{{ sort_links.ac_rate }}">{{ _('AC %%') }}{{ sort_order.ac_rate }}</a>
-                        </th>
-                        <th class="editorial" title="{{ _('Editorial') }}">
-                            <a href="{{ sort_links.editorial }}">
-                                <i class="fa fa-book"></i>{{ sort_order.editorial }}
-                            </a>
-                        </th>
-                        <th class="users">
-                            <a href="{{ sort_links.user_count }}">{{ _('Users') }}{{ sort_order.user_count }}</a>
-                        </th>
-                    {% endif %}
-                </tr>
-                </thead>
-                <tbody>
-                {% for problem in problems %}
-                    <tr>
-                        {% if request.user.is_authenticated %}
-                            {% if problem.id in completed_problem_ids %}
-                                <td solved="1">
-                                    <a href="{{ url('user_submissions', problem.code, request.user.username) }}">
+                    </tr>
+                    </thead>
+                    <tbody>
+                    {% for problem in problems %}
+                        <tr>
+                            {% if request.user.is_authenticated %}
+                                {% if problem.id in completed_problem_ids %}
+                                    <td solved="1">
+                                        <a href="{{ url('user_submissions', problem.code, request.user.username) }}">
+                                            {% if problem.is_public or request.in_contest %}
+                                                <i class="solved-problem-color fa fa-check-circle"></i>
+                                            {% else %}
+                                                <i class="solved-problem-color fa fa-lock"></i>
+                                            {% endif %}
+                                        </a>
+                                    </td>
+                                {% elif problem.id in attempted_problems %}
+                                    <td solved="0">
+                                        <a href="{{ url('user_submissions', problem.code, request.user.username) }}">
+                                            {% if problem.is_public or request.in_contest %}
+                                                <i class="attempted-problem-color fa fa-minus-circle"></i>
+                                            {% else %}
+                                                <i class="attempted-problem-color fa fa-lock"></i>
+                                            {% endif %}
+                                        </a>
+                                    </td>
+                                {% else %}
+                                    <td solved="-1">
                                         {% if problem.is_public or request.in_contest %}
-                                            <i class="solved-problem-color fa fa-check-circle"></i>
+                                            <i class="unsolved-problem-color fa fa-minus-circle"></i>
                                         {% else %}
-                                            <i class="solved-problem-color fa fa-lock"></i>
+                                            <i class="unsolved-problem-color fa fa-lock"></i>
                                         {% endif %}
-                                    </a>
+                                    </td>
+                                {% endif %}
+                            {% endif %}
+                            <td class="problem">
+                                <a href="{{ url('problem_detail', problem.code) }}">{{ problem.i18n_name or problem.name }}</a>
+                            </td>
+                            <td class="category">{{ problem.group.full_name }}</td>
+                            {% if show_types %}
+                                <td class="types">
+                                    {% for type in problem.types_list %}
+                                        <span class="type-tag">{{ type }}</span>{% if not loop.last %}, {% endif %}
+                                    {% endfor %}
                                 </td>
-                            {% elif problem.id in attempted_problems %}
-                                <td solved="0">
-                                    <a href="{{ url('user_submissions', problem.code, request.user.username) }}">
-                                        {% if problem.is_public or request.in_contest %}
-                                            <i class="attempted-problem-color fa fa-minus-circle"></i>
-                                        {% else %}
-                                            <i class="attempted-problem-color fa fa-lock"></i>
-                                        {% endif %}
-                                    </a>
-                                </td>
-                            {% else %}
-                                <td solved="-1">
-                                    {% if problem.is_public or request.in_contest %}
-                                        <i class="unsolved-problem-color fa fa-minus-circle"></i>
+                            {% endif %}
+                            <td class="p">{{ problem.points|floatformat }}{% if problem.partial %}p{% endif %}</td>
+                            {% if not request.in_contest %}
+                                <td class="ac-rate">{{ problem.ac_rate|floatformat(1) }}%</td>
+                                <td>
+                                    {% if problem.has_public_editorial %}
+                                        <a href="{{ url('problem_editorial', problem.code) }}">
+                                            <i class="has-editorial-color fa fa-check-circle"></i>
+                                        </a>
                                     {% else %}
-                                        <i class="unsolved-problem-color fa fa-lock"></i>
+                                        <i class="no-editorial-color fa fa-minus-circle"></i>
                                     {% endif %}
                                 </td>
                             {% endif %}
-                        {% endif %}
-                        <td class="problem">
-                            <a href="{{ url('problem_detail', problem.code) }}">{{ problem.i18n_name or problem.name }}</a>
-                        </td>
-                        <td class="category">{{ problem.group.full_name }}</td>
-                        {% if show_types %}
-                            <td class="types">
-                                {% for type in problem.types_list %}
-                                    <span class="type-tag">{{ type }}</span>{% if not loop.last %}, {% endif %}
-                                {% endfor %}
+                            <td class="users">
+                                <a href="{{ url('ranked_submissions', problem.code) }}">
+                                    {% if not request.in_contest or not hide_contest_scoreboard %}
+                                        {{ problem.user_count }}
+                                    {% else %}
+                                        ???
+                                    {% endif %}
+                                </a>
                             </td>
-                        {% endif %}
-                        <td class="p">{{ problem.points|floatformat }}{% if problem.partial %}p{% endif %}</td>
-                        {% if not request.in_contest %}
-                            <td class="ac-rate">{{ problem.ac_rate|floatformat(1) }}%</td>
-                            <td>
-                                {% if problem.has_public_editorial %}
-                                    <a href="{{ url('problem_editorial', problem.code) }}">
-                                        <i class="has-editorial-color fa fa-check-circle"></i>
-                                    </a>
-                                {% else %}
-                                    <i class="no-editorial-color fa fa-minus-circle"></i>
-                                {% endif %}
-                            </td>
-                        {% endif %}
-                        <td class="users">
-                            <a href="{{ url('ranked_submissions', problem.code) }}">
-                                {% if not request.in_contest or not hide_contest_scoreboard %}
-                                    {{ problem.user_count }}
-                                {% else %}
-                                    ???
-                                {% endif %}
-                            </a>
-                        </td>
-                    </tr>
-                {% endfor %}
-                </tbody>
-            </table>
+                        </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
         </div>
     </div>
    {% if page_obj.has_other_pages() %}

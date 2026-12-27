@@ -32,7 +32,7 @@
                 <label for="show_types">{{ _('Show problem types') }}</label>
             </div>
             <div class="filter-form-group">
-                <label for="category"><i>{{ _('Category') }}</i></label>
+                <label for="category">{{ _('Category') }}</label>
                 <select id="category" name="category">
                     {% if category %}
                         <option value="" selected="selected">{{ _('All') }}</option>
@@ -48,7 +48,7 @@
             </div>
             {% if show_types %}
                 <div class="filter-form-group">
-                    <label for="type"><i>{{ _('Problem types') }}</i></label>
+                    <label for="type">{{ _('Problem types') }}</label>
                     <select id="types" name="type" multiple>
                         {% for type in problem_types %}
                             <option value="{{ type.id }}"{% if type.id in selected_types %} selected{% endif %}>
@@ -66,7 +66,7 @@
             <input id="point-end" type="hidden" name="point_end" {% if point_end and point_end != point_values.max %}value="{{ point_end }}"{% else %}disabled{% endif %}>
             <div class="form-submit-group">
                 <a id="go" class="button">{{ _('Go') }}</a>
-                <a id="random" class="button">{{ _('Random') }}</a>
+                <a id="random" class="button button-secondary">{{ _('Random') }}</a>
             </div>
         </form>
     </div>

@@ -1,38 +1,43 @@
+@use "vars" as *;
+@use "mixins";
+
 .problem-vote-container {
-    margin: 1em;
-    min-width: 25em;
+    width: 28em;
+    max-width: 100%;
 }
 
 .problem-vote-form-header {
     display: flex;
+    flex-wrap: wrap;
     justify-content: space-between;
-    align-items: flex-end;
-    border-bottom: 1px solid #aaa;
+    align-items: baseline;
+    margin-bottom: 12px;
+    padding: 0 24px 8px 0;
+    border-bottom: 1px solid $color_primary25;
 }
 
 .problem-vote-form-title {
-    font-size: 2em;
-    margin-right: 0.5em;
+    font-size: $font_section;
+    font-weight: 600;
 }
 
 .problem-vote-date {
-    font-style: italic;
+    @include mixins.small-print;
 }
 
 .problem-vote-form-info {
-    font-size: 1.2em;
-    margin-right: 0.5em;
+    font-size: $font_small;
+    font-weight: 600;
+    margin-right: 8px;
 }
 
 #problem-vote-form textarea {
-    margin-top: 0.5em;
+    margin-top: 4px;
     width: 100%;
-    font-size: 14px;
 }
 
 .problem-voting-form-error {
-    font-size: 1.2em;
-    color: red;
+    color: $color_danger100;
 }
 
 .problem-vote-submits {
@@ -42,13 +47,9 @@
 }
 
 .problem-vote-stats-bar {
-    font-size: 1.2em;
-    font-weight: 500;
-    margin: 0.6em 0;
     display: flex;
+    flex-wrap: wrap;
     justify-content: space-around;
-}
-
-.problem-vote-stats-bar span {
-    margin: 0 0.6em;
+    gap: 4px 16px;
+    margin-top: 12px;
 }
