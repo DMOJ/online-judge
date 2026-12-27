@@ -53,26 +53,26 @@ Check out the install documentation at [docs.dmoj.ca](https://docs.dmoj.ca/#/sit
 ### Sleek problem statements
 Problems are written in Markdown, with LaTeX-enabled math and figures, as well as syntax highlighting. Problem statements can be saved to PDF for ease of distribution to contestants.
 
-![](https://i.imgur.com/7KD7h5r.png)
+![Problem page with a statement that has formulas and a drawing of a tree, next to its limits, author and judges](https://static.dmoj.ca/data/_other/readme/0d6c10ef33cd/problem.png)
 
 ### Submit in over 60 languages
 Contestants may submit in over 60 programming languages with syntax highlighting. Problem authors can restrict problems to specific languages, and set language-specific resource limits.
 
-![](https://i.imgur.com/8CjfHQb.png)
+![Submission form with C++ code in the editor and the list of languages open](https://static.dmoj.ca/data/_other/readme/0d6c10ef33cd/submit.png)
 
 ### Live submission status
 Submission pages feature live updates, and submissions may be aborted by both submission authors and administrators. Compilation errors and warnings for a number of languages feature color highlighting.
 
-![](https://i.imgur.com/Hom0U3R.png)
+![Submission that is being judged, with a colored compiler warning and the results of two batches of test cases](https://static.dmoj.ca/data/_other/readme/0d6c10ef33cd/submission.png)
 
 Global, per-problem, and per-contest submission lists are live-updating, and can be filtered by status and language.
 
-![](https://i.imgur.com/rc7orzj.png)
+![List of all submissions filtered to C++17, with a pie chart of their results](https://static.dmoj.ca/data/_other/readme/0d6c10ef33cd/submissions.png)
 
 ### Extensible contest system
 Contests feature an optional rating system, and can be configured to run in any timeframe. Users are also able to participate virtually after the contest ends. ICPC, IOI, AtCoder, and ECOO contest formats are supported out-of-the-box, and new formats can be added with custom code.
 
-![](https://i.imgur.com/0V1fzZi.png)
+![Rankings of a contest, with the rating of each user and the points, penalties and time for each problem](https://static.dmoj.ca/data/_other/readme/0d6c10ef33cd/contest-rankings.png)
 
 Contests may be limited to particular organizations, or require access codes to join. Hidden scoreboards are supported. The contest system integrates with [Stanford MOSS](https://theory.stanford.edu/~aiken/moss/) to provide plagiarism checking.
 Editorial support is built-in, and editorials are automatically published once a contest ends.
@@ -81,19 +81,19 @@ Editorial support is built-in, and editorials are automatically published once a
 
 Announcements from administrators, ongoing contests, recent comments and new problems are easily accessible from the home page.
 
-![](https://i.imgur.com/zpQAoDB.png)
+![Home page with news, an ongoing contest, recent comments and new problems](https://static.dmoj.ca/data/_other/readme/0d6c10ef33cd/home.png)
 
 ### Internationalized interface
 Use the site in whatever language you're most comfortable in &mdash; visit [translate.dmoj.ca](https://translate.dmoj.ca/) to check the translation status of your preferred language. Problem authors can provide statements in multiple languages, and DMOJ will display the most relevant one to a reader.
 
-![](https://i.imgur.com/OeuI0o5.png)
+![List of all submissions in Simplified Chinese](https://static.dmoj.ca/data/_other/readme/0d6c10ef33cd/submissions-chinese.png)
 
 ### Highly featured administration interface
 The DMOJ admin interface is highly versatile, and can be efficiently used for anything from managing users to authoring problem statements.
 
-![](https://static.dmoj.ca/data/_other/readme/problem-admin.png)
+![Problem in the administration interface, with its settings and the editor for the statement](https://static.dmoj.ca/data/_other/readme/0d6c10ef33cd/problem-admin.png)
 
-![](https://static.dmoj.ca/data/_other/readme/admin-dashboard.png)
+![Dashboard of the administration interface, with everything that can be managed and recent actions](https://static.dmoj.ca/data/_other/readme/0d6c10ef33cd/admin-dashboard.png)
 
 ## Supported languages
 
