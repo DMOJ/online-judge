@@ -109,10 +109,6 @@
                     editor.focus();
                 });
 
-                $(window).resize(function () {
-                    $('#ace_source').height(Math.max($(window).height() - 353, 100));
-                }).resize();
-
                 $('#problem_submit').submit(function (event) {
                     if ($('#id_source').val().length > 65536) {
                         alert({{ _('Your source code must contain at most 65536 characters.')|htmltojs }});
@@ -129,8 +125,9 @@
     {{ form.media.css }}
 {% endblock %}
 
+{% block body_class %}parts{% endblock %}
+
 {% block body %}
-    <br>
     {% if not no_judges %}
         {% if default_lang not in form.fields.language.queryset %}
             <div class="alert alert-warning alert-dismissable">
@@ -187,7 +184,7 @@
         <hr>
 
         {% if no_judges %}
-            <span style="color: red">{{ _('No judge is available for this problem.') }}</span>
+            <span class="form-field-error">{{ _('No judge is available for this problem.') }}</span>
         {% else %}
             <div class="submit-bar">
                 {{ form.judge }}

@@ -126,16 +126,14 @@
                 }).change();
 
                 function addToolTip(linkClass, editorClass) {
-                    var tooltip_classes = 'tooltipped tooltipped-s';
                     $tr.find(linkClass).mouseover(function () {
                         switch ($tr.attr('data-type')) {
                             case 'C':
                             case 'S':
-                            var $this = $(this).addClass(tooltip_classes);
-                            $this.attr('aria-label', $this.prev().val() || '(none)');
+                            $(this).attr('title', $(this).prev().val() || '(none)');
                         }
                     }).mouseout(function () {
-                        $(this).removeClass(tooltip_classes).removeAttr('aria-label');
+                        $(this).removeAttr('title');
                     }).featherlight($(editorClass), {
                         beforeOpen: function () {
                             switch ($tr.attr('data-type')) {
@@ -254,16 +252,32 @@
 
 {% block media %}
     <style>
+        #problem-data-form .table:not(#case-table) th {
+            width: 25%;
+            white-space: normal;
+        }
+
+        #column-visible {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px 16px;
+            margin: 16px 0 8px;
+        }
+
+        #column-visible label {
+            white-space: nowrap;
+        }
+
+        #case-table tbody:first-of-type tr:last-child td {
+            border-bottom: 0;
+        }
+
         #case-table .select2 {
-            text-align: initial;
+            min-width: 10em;
         }
 
         .order-column {
             width: 1em;
-        }
-
-        .bad-file input, .bad-file .select2-selection {
-            border-color: red;
         }
 
         span.order {
@@ -295,7 +309,7 @@
             width: 0;
             height: 0;
             border: 5px solid transparent;
-            border-left-color: red;
+            border-left-color: currentColor;
             margin-top: -5px;
             left: -5px;
             border-right: none;
@@ -309,10 +323,14 @@
             position: relative;
         }
 
+        .generator-args-editor, .batch-dependencies-editor {
+            width: min(28em, 100vw - 34px);
+        }
+
         .generator-args-editor textarea, .batch-dependencies-editor textarea {
             display: block;
             width: 100%;
-            margin-bottom: 0.5em;
+            margin: 20px 0 12px;
             height: 8em;
         }
 
@@ -326,15 +344,13 @@
         }
 
         .type-column {
-            width: 8em;
+            width: 9em;
+            min-width: 9em;
         }
 
-        ul.errorlist {
-            border: 3px red solid;
-            border-radius: 5px;
-            padding-top: 1em;
-            padding-bottom: 1em;
-            background: #e99;
+        #problem-data-form > .button {
+            display: inline-block;
+            margin: 12px 12px 12px 0;
         }
     </style>
 {% endblock %}
@@ -347,16 +363,18 @@
     {% endif %}
 {% endblock %}
 
+{% block body_class %}parts{% endblock %}
+
 {% block body %}
     {% if data_form.instance.feedback %}
-        <ul class="errorlist">
-            <li>{{ data_form.instance.feedback }}</li>
-        </ul>
+        <div class="alert alert-danger">{{ data_form.instance.feedback }}</div>
     {% endif %}
-    <form action="" method="POST" enctype="multipart/form-data">
+    <form id="problem-data-form" action="" method="POST" enctype="multipart/form-data">
         {% csrf_token %}
         {{ cases_formset.management_form }}
-        <table class="table">{{ data_form.as_table() }}</table>
+        <div class="h-scrollable-table">
+            <table class="table text-all">{{ data_form.as_table() }}</table>
+        </div>
         <div id="column-visible" data-problem="{{ problem.code }}">
             <strong>{{ _('Show columns:') }}</strong>
             <label>
@@ -380,73 +398,75 @@
                 {{ _('Batch dependencies') }}
             </label>
         </div>
-        <table id="case-table" class="table">
-            <thead>
-            <tr>
-                <th class="order-column"></th>
-                <th class="type-column">{{ _('Type') }}</th>
-                <th>{{ _('Input file') }}</th>
-                <th>{{ _('Output file') }}</th>
-                <th>{{ _('Points') }}</th>
-                <th>{{ _('Pretest?') }}</th>
-                <th class="output-prefix">{{ _('Output prefix') }}</th>
-                <th class="output-limit">{{ _('Output limit') }}</th>
-                <th class="checker">{{ _('Checker') }}</th>
-                <th class="generator-args">{{ _('Generator args') }}</th>
-                <th class="batch-dependencies">{{ _('Batch Dependencies') }}</th>
-                {% if cases_formset.can_delete %}
-                    <th>{{ _('Delete?') }}</th>
-                {% endif %}
-            </tr>
-            </thead>
-            <tbody>
-            {% for form in all_case_forms %}
-                {% if form.non_field_errors() %}
-                    <tr>
-                        <td colspan="{{ 9 + cases_formset.can_delete }}">{{ form.non_field_errors() }}</td>
-                    </tr>
-                {% endif %}
-                {% if form.prefix and '__prefix__' in form.prefix %}
-                    </tbody>
-                    <tbody class="extra-row-body" style="display: none">
-                {% endif %}
-                <tr data-type="{{ form['type'].value() }}">
-                    <td>{{ form.id }}{{ form.order.errors }}{{ form.order }}</td>
-                    <td class="type-column">{{ form.type.errors }}{{ form.type }}</td>
-                    <td{% if not (form.empty_permitted or form['type'].value() != 'C' or
-                                  form['input_file'].value() in valid_files) %} class="bad-file"{% endif %}>
-                        {{ form.input_file.errors }}{{ form.input_file }}
-                    </td>
-                    <td{% if not (form.empty_permitted or form['type'].value() != 'C' or
-                                  form['output_file'].value() in valid_files) %} class="bad-file"{% endif %}>
-                        {{ form.output_file.errors }}{{ form.output_file }}
-                    </td>
-                    <td>{{ form.points.errors }}{{ form.points }}</td>
-                    <td>{{ form.is_pretest.errors }}{{ form.is_pretest }}</td>
-                    <td class="output-prefix">{{ form.output_prefix.errors }}{{ form.output_prefix }}</td>
-                    <td class="output-limit">{{ form.output_limit.errors }}{{ form.output_limit }}</td>
-                    <td class="checker">
-                        {{ form.checker.errors }}{{ form.checker }}{{ form.checker_args.errors }}{{ form.checker_args }}
-                    </td>
-                    <td class="generator-args">{{ form.generator_args.errors }}{{ form.generator_args }}
-                        <a href="javascript:void(0)" class="edit-generator-args">
-                            <i class="fa fa-pencil"></i>
-                            {{ _('Edit') }}
-                        </a>
-                    </td>
-                    <td class="batch-dependencies">{{ form.batch_dependencies.errors }}{{ form.batch_dependencies }}
-                        <a href="javascript:void(0)" class="edit-batch-dependencies">
-                            <i class="fa fa-pencil"></i>
-                            {{ _('Edit') }}
-                        </a>
-                    </td>
+        <div class="h-scrollable-table">
+            <table id="case-table" class="table text-all">
+                <thead>
+                <tr>
+                    <th class="order-column"></th>
+                    <th class="type-column">{{ _('Type') }}</th>
+                    <th>{{ _('Input file') }}</th>
+                    <th>{{ _('Output file') }}</th>
+                    <th>{{ _('Points') }}</th>
+                    <th>{{ _('Pretest?') }}</th>
+                    <th class="output-prefix">{{ _('Output prefix') }}</th>
+                    <th class="output-limit">{{ _('Output limit') }}</th>
+                    <th class="checker">{{ _('Checker') }}</th>
+                    <th class="generator-args">{{ _('Generator args') }}</th>
+                    <th class="batch-dependencies">{{ _('Batch Dependencies') }}</th>
                     {% if cases_formset.can_delete %}
-                        <td>{{ form.DELETE }}</td>
+                        <th>{{ _('Delete?') }}</th>
                     {% endif %}
                 </tr>
-            {% endfor %}
-            </tbody>
-        </table>
+                </thead>
+                <tbody>
+                {% for form in all_case_forms %}
+                    {% if form.non_field_errors() %}
+                        <tr>
+                            <td colspan="{{ 9 + cases_formset.can_delete }}">{{ form.non_field_errors() }}</td>
+                        </tr>
+                    {% endif %}
+                    {% if form.prefix and '__prefix__' in form.prefix %}
+                        </tbody>
+                        <tbody class="extra-row-body" style="display: none">
+                    {% endif %}
+                    <tr data-type="{{ form['type'].value() }}">
+                        <td>{{ form.id }}{{ form.order.errors }}{{ form.order }}</td>
+                        <td class="type-column">{{ form.type.errors }}{{ form.type }}</td>
+                        <td{% if not (form.empty_permitted or form['type'].value() != 'C' or
+                                      form['input_file'].value() in valid_files) %} class="bad-file"{% endif %}>
+                            {{ form.input_file.errors }}{{ form.input_file }}
+                        </td>
+                        <td{% if not (form.empty_permitted or form['type'].value() != 'C' or
+                                      form['output_file'].value() in valid_files) %} class="bad-file"{% endif %}>
+                            {{ form.output_file.errors }}{{ form.output_file }}
+                        </td>
+                        <td>{{ form.points.errors }}{{ form.points }}</td>
+                        <td>{{ form.is_pretest.errors }}{{ form.is_pretest }}</td>
+                        <td class="output-prefix">{{ form.output_prefix.errors }}{{ form.output_prefix }}</td>
+                        <td class="output-limit">{{ form.output_limit.errors }}{{ form.output_limit }}</td>
+                        <td class="checker">
+                            {{ form.checker.errors }}{{ form.checker }}{{ form.checker_args.errors }}{{ form.checker_args }}
+                        </td>
+                        <td class="generator-args">{{ form.generator_args.errors }}{{ form.generator_args }}
+                            <a href="javascript:void(0)" class="edit-generator-args">
+                                <i class="fa fa-pencil"></i>
+                                {{ _('Edit') }}
+                            </a>
+                        </td>
+                        <td class="batch-dependencies">{{ form.batch_dependencies.errors }}{{ form.batch_dependencies }}
+                            <a href="javascript:void(0)" class="edit-batch-dependencies">
+                                <i class="fa fa-pencil"></i>
+                                {{ _('Edit') }}
+                            </a>
+                        </td>
+                        {% if cases_formset.can_delete %}
+                            <td>{{ form.DELETE }}</td>
+                        {% endif %}
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
         <input type="submit" value="{{ _('Submit!') }}" class="button">
         <a id="add-case-row" href="#"><i class="fa fa-plus"></i> {{ _('Add new case') }}</a>
     </form>

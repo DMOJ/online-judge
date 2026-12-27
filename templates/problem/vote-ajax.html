@@ -14,7 +14,6 @@
     <form id="delete-problem-vote-form" action="{{ url('delete_problem_vote', problem.code) }}" method="post">
         {% csrf_token %}
     </form>
-    <br>
     <form id="problem-vote-form" action="{{ url('problem_vote', problem.code) }}" method="post">
         {% csrf_token %}
         <span class="problem-vote-form-info">{{ _('Points:') }}</span>
@@ -32,7 +31,7 @@
         <div class="problem-vote-submits">
             <input type="submit" value="{{ _('Vote!') }}">
             {% if vote %}
-                <input type="submit" value="{{ _('Delete vote') }}" form="delete-problem-vote-form">
+                <input type="submit" value="{{ _('Delete vote') }}" class="button-danger" form="delete-problem-vote-form">
             {% endif %}
         </div>
     </form>
