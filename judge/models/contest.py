@@ -485,9 +485,11 @@ class Contest(models.Model):
 
     def rate(self):
         with transaction.atomic():
-            Rating.objects.filter(contest__end_time__range=(self.end_time, self._now)).delete()
+            ratings = Rating.objects.filter(contest__end_time__range=(self.end_time, self._now))
+            contest_ids = {self.id, *ratings.values_list('contest_id', flat=True).distinct()}
+            ratings.filter(contest__in=contest_ids).delete()
             for contest in Contest.objects.filter(
-                is_rated=True, end_time__range=(self.end_time, self._now),
+                id__in=contest_ids, is_rated=True, end_time__range=(self.end_time, self._now),
             ).order_by('end_time'):
                 rate_contest(contest)
 
