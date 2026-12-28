@@ -1,7 +1,7 @@
 from operator import attrgetter
 
 from django import forms
-from django.contrib import admin
+from django.contrib import admin, messages
 from django.core.exceptions import PermissionDenied
 from django.db import transaction
 from django.forms import ModelForm
@@ -252,6 +252,14 @@ class ProblemAdmin(NoBatchDeleteMixin, VersionAdmin):
             any(f in form.changed_data for f in ('is_public', 'organizations', 'points', 'partial'))
         ):
             self._rescore(request, obj.id)
+
+    def save_related(self, request, form, formsets, change):
+        super().save_related(request, form, formsets, change)
+        # `is_editable_by` would use the editors from before the change.
+        if not Problem.get_editable_problems(request.user).filter(id=form.instance.id).exists():
+            form.instance.curators.add(request.profile)
+            self.message_user(request, gettext('You were added as a curator, to keep access to this problem.'),
+                              level=messages.WARNING)
 
     def construct_change_message(self, request, form, *args, **kwargs):
         if form.cleaned_data.get('change_message'):
