@@ -3,6 +3,7 @@ import json
 from django import forms
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.core.exceptions import ImproperlyConfigured, PermissionDenied, ValidationError
+from django.db import transaction
 from django.http import Http404, HttpResponse, HttpResponseBadRequest, HttpResponseRedirect, JsonResponse
 from django.shortcuts import get_object_or_404
 from django.template.defaultfilters import truncatechars
@@ -65,10 +66,12 @@ class NewTicketView(LoginRequiredMixin, SingleObjectFormView):
     def form_valid(self, form):
         ticket = Ticket(user=self.request.profile, title=form.cleaned_data['title'])
         ticket.linked_item = self.object
-        ticket.save()
-        message = TicketMessage(ticket=ticket, user=ticket.user, body=form.cleaned_data['body'])
-        message.save()
-        ticket.assignees.set(self.get_assignees())
+        with transaction.atomic():
+            ticket.save()
+            message = TicketMessage(ticket=ticket, user=ticket.user, body=form.cleaned_data['body'])
+            message.save()
+            ticket.assignees.set(self.get_assignees())
+
         if event.real:
             event.post('tickets', {
                 'type': 'new-ticket', 'id': ticket.id,
