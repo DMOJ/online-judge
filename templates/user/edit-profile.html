@@ -180,7 +180,12 @@
                 <div class="alert alert-danger alert-dismissable">
                     <a href="#" class="close">x</a>
                     {{ form.non_field_errors() }}
-                    {{ form.about.errors }}
+                    {% for field in form %}
+                        {% if field.errors %}
+                            <b>{{ field.label }}</b>
+                            {{ field.errors }}
+                        {% endif %}
+                    {% endfor %}
                 </div>
             {% endif %}
 
