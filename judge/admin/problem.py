@@ -253,6 +253,16 @@ class ProblemAdmin(NoBatchDeleteMixin, VersionAdmin):
         ):
             self._rescore(request, obj.id)
 
+    def save_related(self, request, form, formsets, change):
+        super(ProblemAdmin, self).save_related(request, form, formsets, change)
+        obj = form.instance
+        # `author_ids` and `editor_ids` may have been cached before the authors/curators were saved.
+        for attr in ('author_ids', 'editor_ids'):
+            obj.__dict__.pop(attr, None)
+        if not obj.is_editable_by(request.user):
+            obj.curators.add(request.profile)
+            obj.__dict__.pop('editor_ids', None)
+
     def construct_change_message(self, request, form, *args, **kwargs):
         if form.cleaned_data.get('change_message'):
             return form.cleaned_data['change_message']
