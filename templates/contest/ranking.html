@@ -65,6 +65,7 @@
 
             $('#search-contest').select2({
                 theme: '{{ DMOJ_SELECT2_THEME }}',
+                width: '200px',
                 placeholder: placeholder,
                 ajax: {
                     url: '{{ url('contest_user_search_select2_ajax', contest.key) }}'
