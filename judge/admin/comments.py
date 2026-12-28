@@ -39,7 +39,8 @@ class CommentAdmin(VersionAdmin):
 
     @admin.display(description=_('Hide comments'))
     def hide_comment(self, request, queryset):
-        count = queryset.update(hidden=True)
+        count = queryset.count()
+        Comment.objects.get_queryset_descendants(queryset, include_self=True).update(hidden=True)
         self.message_user(request, ngettext('%d comment successfully hidden.',
                                             '%d comments successfully hidden.',
                                             count) % count)
