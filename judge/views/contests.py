@@ -254,10 +254,10 @@ class ContestMixin(object):
             key = kwargs.get(self.slug_url_kwarg, None)
             if key:
                 return generic_message(request, _('No such contest'),
-                                       _('Could not find a contest with the key "%s".') % key)
+                                       _('Could not find a contest with the key "%s".') % key, status=404)
             else:
                 return generic_message(request, _('No such contest'),
-                                       _('Could not find such contest.'))
+                                       _('Could not find such contest.'), status=404)
         except PrivateContestError as e:
             return render(request, 'contest/private.html', {
                 'error': e, 'title': _('Access to contest "%s" denied') % e.name,
