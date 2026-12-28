@@ -115,7 +115,8 @@ class EmailChangeForm(Form):
 class DownloadDataForm(Form):
     comment_download = BooleanField(required=False, label=_('Download comments?'))
     submission_download = BooleanField(required=False, label=_('Download submissions?'))
-    submission_problem_glob = CharField(initial='*', label=_('Filter by problem code glob:'), max_length=100)
+    submission_problem_glob = CharField(initial='*', empty_value='*', required=False,
+                                        label=_('Filter by problem code glob:'), max_length=100)
     submission_results = MultipleChoiceField(
         required=False,
         widget=Select2MultipleWidget(
@@ -130,16 +131,6 @@ class DownloadDataForm(Form):
         if not any(self.cleaned_data[v] for v in can_download):
             raise ValidationError(_('Please select at least one thing to download.'))
         return self.cleaned_data
-
-    def clean_submission_problem_glob(self):
-        if not self.cleaned_data['submission_download']:
-            return '*'
-        return self.cleaned_data['submission_problem_glob']
-
-    def clean_submission_result(self):
-        if not self.cleaned_data['submission_download']:
-            return ()
-        return self.cleaned_data['submission_result']
 
 
 class ProblemSubmitForm(ModelForm):
