@@ -16,6 +16,9 @@ if (!String.prototype.endsWith) {
     };
 }
 
+// By default, Select2 measures the field once and keeps that width, even if the window gets smaller.
+$.fn.select2.defaults.set('width', '100%');
+
 // https://stackoverflow.com/a/1060034/1090657
 $(function () {
     var hidden = 'hidden';
