@@ -231,7 +231,7 @@ class TicketList(LoginRequiredMixin, ListView):
         return self.request.GET.getlist('assignee')
 
     def GET_with_session(self, key):
-        if not self.request.GET:
+        if not set(self.request.GET) - {'page'}:
             return self.request.session.get(key, False)
         return self.request.GET.get(key, None) == '1'
 
