@@ -15,7 +15,7 @@ from django.db import IntegrityError
 from django.db.models import BooleanField, Case, Count, F, Max, Min, Q, Sum, Value, When
 from django.db.models.expressions import Exists, OuterRef
 from django.http import Http404, HttpResponse, HttpResponseBadRequest, HttpResponseRedirect
-from django.shortcuts import get_object_or_404, render
+from django.shortcuts import render
 from django.template.defaultfilters import date as date_filter
 from django.urls import reverse
 from django.utils import timezone
@@ -813,7 +813,11 @@ class ContestParticipationList(LoginRequiredMixin, ContestRankingBase):
 
     def get(self, request, *args, **kwargs):
         if 'user' in kwargs:
-            self.profile = get_object_or_404(Profile, user__username=kwargs['user'])
+            try:
+                self.profile = Profile.objects.get(user__username=kwargs['user'])
+            except Profile.DoesNotExist:
+                return generic_message(request, _('No such user'), _('No user handle "%s".') % kwargs['user'],
+                                       status=404)
         else:
             self.profile = self.request.profile
         return super().get(request, *args, **kwargs)
