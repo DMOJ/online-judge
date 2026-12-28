@@ -228,7 +228,7 @@ class UserProblemsPage(UserPage):
         return context
 
 
-class UserPerformancePointsAjax(UserProblemsPage):
+class UserPerformancePointsAjax(UserMixin, DetailView):
     template_name = 'user/pp-table-body.html'
 
     def get_context_data(self, **kwargs):
