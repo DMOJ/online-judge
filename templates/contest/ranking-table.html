@@ -66,6 +66,8 @@
 {% block row_extra %}
     {% if user.participation.is_disqualified %}
         class="disqualified"
+    {% elif tab == 'ranking' and user.user == request.user %}
+        class="highlight"
     {% endif %}
 {% endblock %}
 
