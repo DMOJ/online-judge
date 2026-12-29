@@ -193,6 +193,10 @@ class TOTPForm(Form):
         self.profile = kwargs.pop('profile')
         super().__init__(*args, **kwargs)
 
+    def clean_totp_or_scratch_code(self):
+        # Apps show codes as "123 456".
+        return ''.join(self.cleaned_data['totp_or_scratch_code'].split())
+
     def clean(self):
         totp_or_scratch_code = self.cleaned_data.get('totp_or_scratch_code')
         try:
