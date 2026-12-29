@@ -18,14 +18,7 @@
                     url: '{{ url('user_search_select2_ajax') }}'
                 },
                 minimumInputLength: 1,
-                templateResult: function (data, container) {
-                    return $('<span>')
-                        .append($('<img>', {
-                            'class': 'user-search-image', src: data.gravatar_url,
-                            width: 24, height: 24
-                        }))
-                        .append($('<span>', {'class': (data.rank_class || data.display_rank || 'user') + ' user-search-name'}).text(data.text));
-                }
+                templateResult: format_user_result
             }).on('select2:selecting', function () {
                 return !in_user_redirect;
             });
