@@ -1,4 +1,6 @@
-#!/bin/sh
+#!/bin/bash
+set -euo pipefail
+
 if ! [ -x "$(command -v sass)" ]; then
   echo 'Error: sass is not installed.' >&2
   exit 1
@@ -14,11 +16,12 @@ if ! [ -x "$(command -v autoprefixer)" ]; then
   exit 1
 fi
 
-cd "$(dirname "$0")" || exit
+cd "$(dirname "$0")"
+trap 'rm -f resources/vars.scss' EXIT
 
 build_style() {
   echo "Creating $1 style..."
-  cp resources/vars-$1.scss resources/vars.scss
+  cp "resources/vars-$1.scss" resources/vars.scss
   sass resources:sass_processed
   postcss \
       sass_processed/ace-dmoj.css \
@@ -28,7 +31,6 @@ build_style() {
       sass_processed/style.css \
       sass_processed/task_status.css \
       --verbose --use autoprefixer -d "$2"
-  rm resources/vars.scss
 }
 
 build_style 'default' 'resources'
