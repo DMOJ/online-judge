@@ -169,7 +169,7 @@
                     {{ form.language.errors }}
                     <div id="language-select">
                         <select id="id_language" name="language">
-                            {% for lang in form.fields.language.queryset %}
+                            {% for lang in languages %}
                                 <option value="{{ lang.id }}" data-id="{{ lang.id }}" data-name="{{ lang.name }}"
                                         data-info="{{ lang.info }}" data-ace="{{ lang.ace }}"
                                         data-judge-info="{{ runtime_versions(lang.runtime_versions()) }}"

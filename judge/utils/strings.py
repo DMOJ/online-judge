@@ -1,3 +1,4 @@
+import re
 from math import isfinite
 
 
@@ -18,3 +19,8 @@ def safe_float_or_none(value, force_finite=True):
         return None
 
     return num
+
+
+def natural_key(text):
+    """Sort numbers in a text as numbers: `Java 8` before `Java 10`."""
+    return [int(part) if part.isdecimal() else part for part in re.split(r'(\d+)', text.lower())]
