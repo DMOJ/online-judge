@@ -169,11 +169,16 @@ function count_down(label) {
     }
 
     var timer = setInterval(function () {
-        var time = Math.round(initial - (Date.now() - start) / 1000);
-        if (time <= 0) {
+        var time = Math.max(0, Math.round(initial - (Date.now() - start) / 1000));
+        if (time === 0) {
             clearInterval(timer);
             setTimeout(function() {
-                window.location.reload();
+                // Don't discard code or a comment that somebody is writing.
+                var has_text = $('textarea[name]').is(function () {
+                    return this.value;
+                });
+                if (!has_text)
+                    window.location.reload();
             }, 2000);
         }
         var d = Math.floor(time / 86400);
