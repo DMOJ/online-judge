@@ -264,12 +264,6 @@ form .martor-preview-stale {
     background: repeating-linear-gradient(-45deg, $color_primary0, $color_primary0 10px, $color_primary5 10px, $color_primary5 20px) !important;
 }
 
-.icon.expand-editor {
-    position: absolute;
-    bottom: .8em;
-    right: 0;
-}
-
 /* Live Preview */
 form .enable-living {
     .martor-preview {
