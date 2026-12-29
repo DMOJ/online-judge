@@ -153,6 +153,8 @@
             editor.on('change', function (evt) {
                 var value = editor.getValue();
                 textareaId.val(value);
+                mainMartor.find('.show-on-editor').show();
+                mainMartor.find('.show-on-preview').hide();
             });
 
             // resize the editor using `resizable.min.js`
@@ -214,8 +216,7 @@
 
             var editorTabButton = $('.item[data-tab=editor-tab-' + field_name + ']');
             editorTabButton.click(function () {
-                mainMartor.find('.show-on-editor').show();
-                mainMartor.find('.show-on-preview').hide();
+                mainMartor.find('.martor-toolbar').show();
             });
 
             // win/linux: Ctrl+B, mac: Command+B
