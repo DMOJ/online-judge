@@ -175,7 +175,7 @@ class UserAboutPage(UserPage):
             'timestamp': (rating.contest.end_time - EPOCH).total_seconds() * 1000,
             'date': date_format(timezone.localtime(rating.contest.end_time), _('M j, Y, G:i')),
             'class': rating_class(rating.rating),
-            'height': '%.3fem' % rating_progress(rating.rating),
+            'height': round(rating_progress(rating.rating) * 16, 2),
         } for rating in ratings]))
 
         submissions = (
