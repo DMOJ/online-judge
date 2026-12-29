@@ -104,7 +104,7 @@ class UserSearchSelect2View(BaseListView):
                     'display_rank': display_rank,
                     'rank_class': self.get_rank_class(display_rank, rating),
                 } for pk, username, email, display_rank, username_override, rating in context['object_list']],
-            'more': context['page_obj'].has_next(),
+            'pagination': {'more': context['page_obj'].has_next()},
         })
 
     def get_name(self, obj):
