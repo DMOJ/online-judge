@@ -81,37 +81,6 @@ $(function register_all_toggles() {
     });
 });
 
-function featureTest(property, value, noPrefixes) {
-    var prop = property + ':',
-        el = document.createElement('test'),
-        mStyle = el.style;
-
-    if (!noPrefixes) {
-        mStyle.cssText = prop + ['-webkit-', '-moz-', '-ms-', '-o-', ''].join(value + ';' + prop) + value + ';';
-    } else {
-        mStyle.cssText = prop + value;
-    }
-    return !!mStyle[property];
-}
-
-window.fix_div = function (div, height) {
-    var div_offset = div.offset().top - $('html').offset().top;
-    var is_moving;
-    var moving = function () {
-        div.css('position', 'absolute').css('top', div_offset);
-        is_moving = true;
-    };
-    var fix = function () {
-        div.css('position', 'fixed').css('top', height);
-        is_moving = false;
-    };
-    ($(window).scrollTop() - div_offset > -height) ? fix() : moving();
-    $(window).scroll(function () {
-        if (($(window).scrollTop() - div_offset > -height) == is_moving)
-            is_moving ? fix() : moving();
-    });
-};
-
 $(function () {
     var $nav_list = $('#nav-list');
     $('#navicon').click(function (event) {

@@ -66,16 +66,6 @@
                         .attr('method', 'POST').appendTo($('body')).submit());
                 });
 
-                var info_float = $('.info-float');
-                var container = $('#content-right');
-                if (!featureTest('position', 'sticky')) {
-                    fix_div(info_float, 55);
-                    $(window).resize(function () {
-                        info_float.width(container.width());
-                    });
-                    info_float.width(container.width());
-                }
-
                 var intFormatter = {
                     to: function (value) {
                         return value;

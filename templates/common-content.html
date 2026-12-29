@@ -10,18 +10,6 @@
         <script src="{{ static('libs/clipboard/tooltip.js') }}"></script>
         <script type="text/javascript">
             $(function () {
-                var info_float = $('.info-float');
-                if (info_float.length) {
-                    var container = $('#content-right');
-                    if (!featureTest('position', 'sticky')) {
-                        fix_div(info_float, 55);
-                        $(window).resize(function () {
-                            info_float.width(container.width());
-                        });
-                        info_float.width(container.width());
-                    }
-                }
-
                 window.add_code_copy_buttons = function ($container) {
                     $container.find('pre code').each(function () {
                         var copyButton;
