@@ -6,6 +6,7 @@ from django.utils.translation import gettext as _
 from packaging import version
 
 from judge.models import Judge, Language, RuntimeVersion
+from judge.utils.strings import natural_key
 
 __all__ = ['status_all', 'status_table']
 
@@ -103,7 +104,7 @@ def version_matrix(request):
         for language, versions in data.items():
             versions.is_latest = versions.versions == latest[language]
 
-    languages = sorted(languages, key=lambda lang: version.parse(lang.name))
+    languages = sorted(languages, key=lambda lang: natural_key(lang.name))
     return render(request, 'status/versions.html', {
         'title': _('Version'),
         'judges': sorted(matrix.keys()),

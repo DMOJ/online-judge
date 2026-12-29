@@ -23,4 +23,4 @@ def safe_float_or_none(value, force_finite=True):
 
 def natural_key(text):
     """Sort numbers in a text as numbers: `Java 8` before `Java 10`."""
-    return [int(part) if part.isdecimal() else part for part in re.split(r'(\d+)', text.lower())]
+    return [int(part) if part.isdecimal() else part for part in re.split(r'(\d+)', text.casefold())]
