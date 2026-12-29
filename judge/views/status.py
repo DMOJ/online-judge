@@ -3,7 +3,6 @@ from functools import partial
 
 from django.shortcuts import render
 from django.utils.translation import gettext as _
-from packaging import version
 
 from judge.models import Judge, Language, RuntimeVersion
 
@@ -95,7 +94,7 @@ def version_matrix(request):
 
     for data in matrix.values():
         for language, versions in data.items():
-            versions.versions = [version.parse(runtime.version) for runtime in versions]
+            versions.versions = [natural_key(runtime.version) for runtime in versions]
             if versions.versions > latest[language]:
                 latest[language] = versions.versions
 
