@@ -289,6 +289,18 @@ window.register_notify = function (type, options) {
     status_change();
 };
 
+// Shows a user in the results of a Select2 search.
+window.format_user_result = function (data) {
+    // "Searching..." and the like aren't users.
+    if (!data.gravatar_url) return data.text;
+
+    return $('<span>')
+        .append($('<img>', {
+            'class': 'user-search-image', src: data.gravatar_url,
+            width: 24, height: 24
+        }))
+        .append($('<span>', {'class': (data.rank_class || data.display_rank || 'user') + ' user-search-name'}).text(data.text));
+};
 
 $(function () {
     // Close dismissable boxes

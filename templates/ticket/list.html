@@ -103,14 +103,7 @@
 
             var user_select2 = {
                 theme: '{{ DMOJ_SELECT2_THEME }}',
-                templateResult: function (data, container) {
-                    return $('<span>')
-                        .append($('<img>', {
-                            'class': 'user-search-image', src: data.gravatar_url,
-                            width: 24, height: 24
-                        }))
-                        .append($('<span>', {'class': data.display_rank + ' user-search-name'}).text(data.text));
-                },
+                templateResult: format_user_result,
                 ajax: {
                     data: function (params) {
                         return {
