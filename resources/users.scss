@@ -93,6 +93,22 @@ img.user-gravatar {
     overflow-wrap: anywhere;
     pointer-events: none;
     transform: translate(-50%, 0);
+
+    // The circle has the color of the number beside it.
+    svg.rate-box {
+        circle {
+            stroke: currentColor;
+        }
+
+        path {
+            fill: currentColor;
+        }
+
+        &.rate-target circle:last-child {
+            stroke: none;
+            fill: currentColor;
+        }
+    }
 }
 
 #submission-activity {
