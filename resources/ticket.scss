@@ -57,7 +57,7 @@ form#ticket-form {
 
             & > div {
                 position: sticky;
-                top: $navbar_height + $page_gap;
+                top: calc($navbar_height + $page_gap);
             }
         }
     }
@@ -95,7 +95,7 @@ div.ticket-title {
 
 .ticket-info {
     position: sticky;
-    top: $navbar_height + $page_gap;
+    top: calc($navbar_height + $page_gap);
 }
 
 .ticket-messages {

@@ -384,14 +384,26 @@
 
 .ws-closed {
     position: sticky;
-    top: $navbar_height - 2px;
+    top: calc($navbar_height - $widget_border_radius);
     background: $color_solid_red;
     border-radius: $widget_border_radius $widget_border_radius 0 0;
     display: none;
+
+    // Room for the link to move down when the corners slide below the navbar.
+    &::after {
+        content: "";
+        display: block;
+        height: $widget_border_radius;
+    }
 }
 
 .ws-closed a {
     display: block;
+    position: sticky;
+    top: $navbar_height;
+    margin-bottom: -$widget_border_radius;
+    background: inherit;
+    border-radius: inherit;
     padding: 7px 0;
     text-align: center;
     color: white;

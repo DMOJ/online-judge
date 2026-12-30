@@ -57,7 +57,7 @@
 
         .info-float {
             position: sticky;
-            top: $navbar_height + 26px;
+            top: calc($navbar_height + 26px);
         }
     }
 }
