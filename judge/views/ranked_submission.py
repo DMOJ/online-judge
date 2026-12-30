@@ -38,24 +38,19 @@ class RankedSubmissions(ProblemSubmissions):
         join_sql_subquery(
             queryset,
             subquery="""
-                SELECT sub.id AS id
+                SELECT id
                 FROM (
-                    SELECT sub.user_id AS uid, MAX(sub.points) AS points
+                    SELECT sub.id,
+                           ROW_NUMBER() OVER (
+                               PARTITION BY sub.user_id ORDER BY {points} DESC, sub.time, sub.id
+                           ) AS position
                     FROM judge_submission AS sub {contest_join}
-                    WHERE sub.problem_id = %s AND NOT sub.is_archived AND {points} > 0 {constraint}
-                    GROUP BY sub.user_id
-                ) AS highscore STRAIGHT_JOIN (
-                    SELECT sub.user_id AS uid, sub.points, MIN(sub.time) as time
-                    FROM judge_submission AS sub {contest_join}
-                    WHERE sub.problem_id = %s AND NOT sub.is_archived AND {points} > 0 {constraint}
-                    GROUP BY sub.user_id, {points}
-                ) AS fastest ON (highscore.uid = fastest.uid AND highscore.points = fastest.points)
-                    STRAIGHT_JOIN judge_submission AS sub
-                        ON (sub.user_id = fastest.uid AND sub.time = fastest.time)
-                WHERE sub.problem_id = %s {constraint}
-                GROUP BY sub.user_id
+                    WHERE sub.problem_id = %s AND NOT sub.is_archived AND {points} > 0
+                        AND sub.time IS NOT NULL {constraint}
+                ) AS ranked
+                WHERE position = 1
             """.format(points=points, contest_join=contest_join, constraint=constraint),
-            params=params * 3, alias='best_subs', join_fields=[('id', 'id')], related_model=Submission,
+            params=params, alias='best_subs', join_fields=[('id', 'id')], related_model=Submission,
         )
 
         if self.in_contest:
