@@ -265,7 +265,7 @@ img.user-gravatar {
     }
 }
 
-.settings .sortedm2m-container {
+:is(.settings, .small-form) .sortedm2m-container {
     &, .selector-filter, .selector-filter input, ul.sortedm2m {
         box-sizing: border-box;
         width: auto;
