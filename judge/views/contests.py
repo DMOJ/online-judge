@@ -528,7 +528,7 @@ class ContestCalendar(TitleMixin, ContestListMixin, TemplateView):
 
         try:
             month = date(self.year, self.month, 1)
-        except ValueError:
+        except (OverflowError, ValueError):
             raise Http404()
         else:
             context['title'] = _('Contests in %(month)s') % {'month': date_filter(month, _('F Y'))}
