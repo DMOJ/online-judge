@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: dmoj\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2024-08-22 03:00+0000\n"
-"PO-Revision-Date: 2024-11-03 00:59\n"
+"POT-Creation-Date: 2026-12-30 03:39+0000\n"
+"PO-Revision-Date: 2026-12-30 04:25\n"
 "Last-Translator: \n"
 "Language-Team: Chinese Traditional\n"
 "Language: zh_TW\n"
@@ -17,79 +17,79 @@ msgstr ""
 "X-Crowdin-File: django.po\n"
 "X-Crowdin-File-ID: 10\n"
 
-#: dmoj/settings.py:395
+#: dmoj/settings.py:400
 msgid "Catalan"
 msgstr "加泰隆尼亞語"
 
-#: dmoj/settings.py:396
+#: dmoj/settings.py:401
 msgid "German"
 msgstr "德語"
 
-#: dmoj/settings.py:397
+#: dmoj/settings.py:402
 msgid "Greek"
 msgstr "希臘語"
 
-#: dmoj/settings.py:398
+#: dmoj/settings.py:403
 msgid "English"
 msgstr "英語"
 
-#: dmoj/settings.py:399
+#: dmoj/settings.py:404
 msgid "Spanish"
 msgstr "西班牙語"
 
-#: dmoj/settings.py:400
+#: dmoj/settings.py:405
 msgid "French"
 msgstr "法語"
 
-#: dmoj/settings.py:401
+#: dmoj/settings.py:406
 msgid "Croatian"
 msgstr "克羅埃西亞語"
 
-#: dmoj/settings.py:402
+#: dmoj/settings.py:407
 msgid "Hungarian"
 msgstr "匈牙利語"
 
-#: dmoj/settings.py:403
+#: dmoj/settings.py:408
 msgid "Japanese"
 msgstr "日語"
 
-#: dmoj/settings.py:404
+#: dmoj/settings.py:409
 msgid "Kazakh"
 msgstr "哈薩克語"
 
-#: dmoj/settings.py:405
+#: dmoj/settings.py:410
 msgid "Korean"
 msgstr "韓語"
 
-#: dmoj/settings.py:406
+#: dmoj/settings.py:411
 msgid "Brazilian Portuguese"
 msgstr "葡萄牙語（巴西）"
 
-#: dmoj/settings.py:407
+#: dmoj/settings.py:412
 msgid "Romanian"
 msgstr "羅馬尼亞語"
 
-#: dmoj/settings.py:408
+#: dmoj/settings.py:413
 msgid "Russian"
 msgstr "俄語"
 
-#: dmoj/settings.py:409
+#: dmoj/settings.py:414
 msgid "Serbian (Latin)"
 msgstr "塞爾維亞語（拉丁字母）"
 
-#: dmoj/settings.py:410
+#: dmoj/settings.py:415
 msgid "Turkish"
 msgstr "土耳其語"
 
-#: dmoj/settings.py:411
+#: dmoj/settings.py:416
 msgid "Vietnamese"
 msgstr "越語"
 
-#: dmoj/settings.py:412
+#: dmoj/settings.py:417
 msgid "Simplified Chinese"
 msgstr "簡體中文"
 
-#: dmoj/settings.py:413
+#: dmoj/settings.py:418
 msgid "Traditional Chinese"
 msgstr "繁體中文"
 
@@ -105,7 +105,7 @@ msgstr "已完成註冊"
 msgid "Registration Not Allowed"
 msgstr "註冊遭拒"
 
-#: dmoj/urls.py:95 templates/base.html:193
+#: dmoj/urls.py:95 templates/base.html:181
 msgid "Home"
 msgstr "首頁"
 
@@ -117,140 +117,140 @@ msgstr "內容"
 msgid "Hide comments"
 msgstr "隱藏留言"
 
-#: judge/admin/comments.py:43
+#: judge/admin/comments.py:44
 #, python-format
 msgid "%d comment successfully hidden."
 msgid_plural "%d comments successfully hidden."
 msgstr[0] "已隱藏 %d 則留言。"
 
-#: judge/admin/comments.py:47
+#: judge/admin/comments.py:48
 msgid "Unhide comments"
 msgstr "顯示留言"
 
-#: judge/admin/comments.py:50
+#: judge/admin/comments.py:51
 #, python-format
 msgid "%d comment successfully unhidden."
 msgid_plural "%d comments successfully unhidden."
 msgstr[0] "已顯示 %d 則留言。"
 
-#: judge/admin/comments.py:54 judge/models/comment.py:29
+#: judge/admin/comments.py:55 judge/models/comment.py:29
 #: judge/models/comment.py:182
 msgid "associated page"
 msgstr "相連頁面"
 
-#: judge/admin/contest.py:33
+#: judge/admin/contest.py:32
 msgid "Included contests"
 msgstr "所含競賽"
 
-#: judge/admin/contest.py:67 templates/contest/contest.html:195
-#: templates/contest/moss.html:41 templates/problem/list.html:188
-#: templates/problem/list.html:204 templates/user/user-problems.html:58
+#: judge/admin/contest.py:66 templates/contest/contest.html:198
+#: templates/contest/moss.html:32 templates/problem/list.html:185
+#: templates/problem/list.html:201 templates/user/user-problems.html:58
 #: templates/user/user-problems.html:102
 msgid "Problem"
 msgstr "題目"
 
-#: judge/admin/contest.py:68 judge/views/problem.py:355
-#: templates/contest/contest.html:191 templates/user/user-tabs.html:5
+#: judge/admin/contest.py:67 judge/views/problem.py:356
+#: templates/contest/contest.html:193 templates/user/user-tabs.html:5
 #: templates/user/users-table.html:23
 msgid "Problems"
-msgstr "題庫"
+msgstr "題目"
 
-#: judge/admin/contest.py:79 judge/admin/submission.py:247
+#: judge/admin/contest.py:78 judge/admin/submission.py:255
 #: templates/admin/judge/submission/change_form.html:14
 #: templates/admin/judge/submission/change_form.html:17
-#: templates/submission/source.html:34 templates/submission/status.html:90
+#: templates/submission/source.html:12 templates/submission/status.html:89
 msgid "Rejudge"
 msgstr "重新評判"
 
-#: judge/admin/contest.py:124
+#: judge/admin/contest.py:119
 msgid "Settings"
 msgstr "設定"
 
-#: judge/admin/contest.py:127
+#: judge/admin/contest.py:122
 msgid "Scheduling"
 msgstr "排程"
 
-#: judge/admin/contest.py:128
+#: judge/admin/contest.py:123
 msgid "Details"
 msgstr "說明"
 
-#: judge/admin/contest.py:129
+#: judge/admin/contest.py:124
 msgid "Format"
 msgstr "格式"
 
-#: judge/admin/contest.py:130 templates/contest/ranking-table.html:5
+#: judge/admin/contest.py:125 templates/contest/ranking-table.html:5
 msgid "Rating"
 msgstr "積分"
 
-#: judge/admin/contest.py:131
+#: judge/admin/contest.py:127
 msgid "Access"
 msgstr "存取權"
 
-#: judge/admin/contest.py:133 judge/admin/problem.py:136
+#: judge/admin/contest.py:129 judge/admin/problem.py:135
 msgid "Justice"
 msgstr "裁定"
 
-#: judge/admin/contest.py:227
+#: judge/admin/contest.py:225
 msgid "Mark contests as visible"
 msgstr "公開競賽"
 
-#: judge/admin/contest.py:232
+#: judge/admin/contest.py:230
 #, python-format
 msgid "%d contest successfully marked as visible."
 msgid_plural "%d contests successfully marked as visible."
 msgstr[0] "已公開 %d 場競賽。"
 
-#: judge/admin/contest.py:236
+#: judge/admin/contest.py:234
 msgid "Mark contests as hidden"
 msgstr "私藏競賽"
 
-#: judge/admin/contest.py:241
+#: judge/admin/contest.py:239
 #, python-format
 msgid "%d contest successfully marked as hidden."
 msgid_plural "%d contests successfully marked as hidden."
 msgstr[0] "已私藏 %d 場競賽。"
 
-#: judge/admin/contest.py:245
+#: judge/admin/contest.py:243
 msgid "Lock contest submissions"
 msgstr "暫停收受競賽稿件"
 
-#: judge/admin/contest.py:250
+#: judge/admin/contest.py:248
 #, python-format
 msgid "%d contest successfully locked."
 msgid_plural "%d contests successfully locked."
 msgstr[0] "已暫停 %d 場競賽的稿件收受。"
 
-#: judge/admin/contest.py:254
+#: judge/admin/contest.py:252
 msgid "Unlock contest submissions"
 msgstr "開始收受競賽稿件"
 
-#: judge/admin/contest.py:259
+#: judge/admin/contest.py:257
 #, python-format
 msgid "%d contest successfully unlocked."
 msgid_plural "%d contests successfully unlocked."
 msgstr[0] "已開始 %d 場競賽的稿件收受。"
 
-#: judge/admin/contest.py:286 judge/admin/submission.py:179
+#: judge/admin/contest.py:284 judge/admin/submission.py:187
 #, python-format
 msgid "%d submission was successfully scheduled for rejudging."
 msgid_plural "%d submissions were successfully scheduled for rejudging."
 msgstr[0] "已將 %d 份稿件列入重新評判排程。"
 
-#: judge/admin/contest.py:361
+#: judge/admin/contest.py:359
 msgid "Recalculate results"
 msgstr "賽況驗算"
 
-#: judge/admin/contest.py:367
+#: judge/admin/contest.py:365
 #, python-format
 msgid "%d participation recalculated."
 msgid_plural "%d participations recalculated."
 msgstr[0] "已為 %d 名選手驗算競賽結果。"
 
-#: judge/admin/contest.py:371 judge/admin/organization.py:110
+#: judge/admin/contest.py:369 judge/admin/organization.py:112
 msgid "username"
 msgstr "使用者名稱"
 
-#: judge/admin/contest.py:375 templates/base.html:259
+#: judge/admin/contest.py:373 templates/base.html:254
 msgid "virtual"
 msgstr "模擬競賽"
 
@@ -262,10 +262,10 @@ msgstr "超連結路徑"
 msgid "Summary"
 msgstr "摘要"
 
-#: judge/admin/interface.py:125 judge/admin/profile.py:107
-#: judge/admin/submission.py:220 judge/models/contest.py:500
-#: judge/models/contest.py:632 judge/models/profile.py:349
-#: judge/models/profile.py:380 judge/models/submission.py:67
+#: judge/admin/interface.py:125 judge/admin/profile.py:119
+#: judge/admin/submission.py:228 judge/models/contest.py:520
+#: judge/models/contest.py:652 judge/models/profile.py:351
+#: judge/models/profile.py:382 judge/models/submission.py:67
 #: judge/models/ticket.py:32
 msgid "user"
 msgstr "使用者"
@@ -274,250 +274,279 @@ msgstr "使用者"
 msgid "object"
 msgstr "物件"
 
-#: judge/admin/organization.py:83 judge/admin/problem.py:183
-#: judge/admin/profile.py:105
+#: judge/admin/organization.py:85 judge/admin/problem.py:185
+#: judge/admin/profile.py:117
 msgid "View on site"
 msgstr "在網站上檢視"
 
-#: judge/admin/problem.py:21
+#: judge/admin/problem.py:22
 msgid "Edit reason"
 msgstr "編輯理由"
 
-#: judge/admin/problem.py:30
+#: judge/admin/problem.py:31
 msgid "Describe the changes you made (optional)"
 msgstr "解釋你所做的改變（可選）"
 
-#: judge/admin/problem.py:131
+#: judge/admin/problem.py:130
 msgid "Social Media"
 msgstr "社群媒體"
 
-#: judge/admin/problem.py:132
+#: judge/admin/problem.py:131
 msgid "Taxonomy"
 msgstr "分類"
 
-#: judge/admin/problem.py:133 templates/contest/contest.html:196
-#: templates/problem/data.html:390 templates/problem/list.html:193
-#: templates/problem/list.html:215 templates/user/base-users-table.html:11
+#: judge/admin/problem.py:132 templates/contest/contest.html:199
+#: templates/problem/data.html:409 templates/problem/list.html:190
+#: templates/problem/list.html:212 templates/user/base-users-table.html:11
 #: templates/user/user-problems.html:60
 msgid "Points"
 msgstr "分數"
 
-#: judge/admin/problem.py:134
+#: judge/admin/problem.py:133
 msgid "Limits"
 msgstr "限制"
 
-#: judge/admin/problem.py:135 templates/problem/submission-diff.html:65
-#: templates/stats/tabs.html:4 templates/submission/list.html:319
+#: judge/admin/problem.py:134 templates/problem/submission-diff.html:40
+#: templates/stats/tabs.html:4 templates/submission/list.html:285
 msgid "Language"
 msgstr "語言"
 
-#: judge/admin/problem.py:137
+#: judge/admin/problem.py:136
 msgid "History"
 msgstr "歷史記錄"
 
-#: judge/admin/problem.py:177 judge/models/contest.py:70
-#: judge/models/interface.py:67 judge/models/problem.py:553
+#: judge/admin/problem.py:179 judge/models/contest.py:71
+#: judge/models/interface.py:67 judge/models/problem.py:555
 msgid "authors"
 msgstr "作者"
 
-#: judge/admin/problem.py:189
+#: judge/admin/problem.py:191
 msgid "Set publish date to now"
 msgstr "將發佈日期設為現在"
 
-#: judge/admin/problem.py:192
+#: judge/admin/problem.py:194
 #, python-format
 msgid "%d problem's publish date successfully updated."
 msgid_plural "%d problems' publish date successfully updated."
 msgstr[0] "已更新 %d 個題目的發佈日期。"
 
-#: judge/admin/problem.py:196
+#: judge/admin/problem.py:198
 msgid "Mark problems as public"
 msgstr "公開題目"
 
-#: judge/admin/problem.py:201
+#: judge/admin/problem.py:205
 #, python-format
 msgid "%d problem successfully marked as public."
 msgid_plural "%d problems successfully marked as public."
 msgstr[0] "已公開 %d 個題目。"
 
-#: judge/admin/problem.py:205
+#: judge/admin/problem.py:209
 msgid "Mark problems as private"
 msgstr "隱藏題目"
 
-#: judge/admin/problem.py:210
+#: judge/admin/problem.py:216
 #, python-format
 msgid "%d problem successfully marked as private."
 msgid_plural "%d problems successfully marked as private."
 msgstr[0] "已隱藏 %d 個題目。"
 
-#: judge/admin/problem.py:268 judge/models/contest.py:592
-#: judge/models/contest.py:617 judge/models/contest.py:657
-#: judge/models/problem.py:505 judge/models/problem.py:510
-#: judge/models/problem.py:533 judge/models/problem.py:593
+#: judge/admin/problem.py:261
+msgid "You were added as a curator, to keep access to this problem."
+msgstr ""
+
+#: judge/admin/problem.py:289 judge/models/contest.py:612
+#: judge/models/contest.py:637 judge/models/contest.py:677
+#: judge/models/problem.py:507 judge/models/problem.py:512
+#: judge/models/problem.py:535 judge/models/problem.py:595
 #: judge/models/problem_data.py:35 judge/models/submission.py:68
 msgid "problem"
 msgstr "題目"
 
-#: judge/admin/profile.py:36 judge/admin/profile.py:115
+#: judge/admin/profile.py:35 judge/admin/profile.py:127
 msgid "timezone"
 msgstr "時區"
 
-#: judge/admin/profile.py:111
+#: judge/admin/profile.py:123
 msgid "email"
 msgstr "電子郵件"
 
-#: judge/admin/profile.py:119
+#: judge/admin/profile.py:131
 msgid "date joined"
 msgstr "加入日期"
 
-#: judge/admin/profile.py:123
+#: judge/admin/profile.py:135
 msgid "Recalculate scores"
 msgstr "成績驗算"
 
-#: judge/admin/profile.py:129
+#: judge/admin/profile.py:141
 #, python-format
 msgid "%d user had scores recalculated."
 msgid_plural "%d users had scores recalculated."
 msgstr[0] "已為 %d 名選手驗算競賽成績。"
 
-#: judge/admin/runtime.py:55 templates/user/edit-profile.html:119
-#: templates/user/edit-profile.html:241 templates/user/edit-profile.html:358
-#: templates/user/edit-profile.html:388
+#: judge/admin/profile.py:145 judge/models/profile.py:338
+msgid "Deactivate users"
+msgstr "停用用戶"
+
+#: judge/admin/profile.py:148
+msgid "You do not have permission to deactivate users."
+msgstr "你沒有權限停用用戶"
+
+#: judge/admin/profile.py:156
+#, python-format
+msgid "%d user was banned."
+msgid_plural "%d users were banned."
+msgstr[0] "%d 已被停權。"
+
+#: judge/admin/profile.py:160
+msgid "Mute users"
+msgstr "靜音用戶"
+
+#: judge/admin/profile.py:163
+#, python-format
+msgid "%d user was muted."
+msgid_plural "%d users were muted."
+msgstr[0] "%d 用戶已被靜音。"
+
+#: judge/admin/runtime.py:54 templates/user/edit-profile.html:35
+#: templates/user/edit-profile.html:157 templates/user/edit-profile.html:273
+#: templates/user/edit-profile.html:303
 msgid "Regenerate"
 msgstr "重新生成"
 
-#: judge/admin/runtime.py:69
+#: judge/admin/runtime.py:68
 msgid "Description"
 msgstr "描述說明"
 
-#: judge/admin/runtime.py:70
+#: judge/admin/runtime.py:69
 msgid "Information"
 msgstr "資訊"
 
-#: judge/admin/runtime.py:71
+#: judge/admin/runtime.py:70
 msgid "Capabilities"
 msgstr "Capabilities"
 
-#: judge/admin/submission.py:26 judge/admin/submission.py:45
-#: judge/admin/submission.py:232
+#: judge/admin/submission.py:27 judge/admin/submission.py:46
+#: judge/admin/submission.py:240
 msgid "None"
 msgstr "無"
 
-#: judge/admin/submission.py:26
+#: judge/admin/submission.py:27
 msgid "Not done"
 msgstr "未完成"
 
-#: judge/admin/submission.py:26
+#: judge/admin/submission.py:27
 msgid "Exceptional"
 msgstr "錯誤"
 
-#: judge/admin/submission.py:45
+#: judge/admin/submission.py:46
 msgid "Unaccepted"
 msgstr "不接受"
 
-#: judge/admin/submission.py:87
+#: judge/admin/submission.py:79
 #, python-format
 msgid "%s (spectating)"
 msgstr "%s（旁觀中）"
 
-#: judge/admin/submission.py:89
+#: judge/admin/submission.py:81
 #, python-format
 msgid "%s (virtual %d)"
 msgstr "%s（模擬競賽 %d）"
 
-#: judge/admin/submission.py:96
+#: judge/admin/submission.py:88
 #, python-format
 msgctxt "contest problem"
 msgid "%(problem)s in %(contest)s"
 msgstr "%(contest)s 中的 %(problem)s"
 
-#: judge/admin/submission.py:161
+#: judge/admin/submission.py:169
 msgid "Rejudge the selected submissions"
-msgstr "重新評分提交"
+msgstr "重新評測選取的提交紀錄"
 
-#: judge/admin/submission.py:164 judge/admin/submission.py:186
+#: judge/admin/submission.py:172 judge/admin/submission.py:194
 msgid "You do not have the permission to rejudge submissions."
-msgstr "你沒有重新評分提交的權限。"
+msgstr "你沒有重新評測提交紀錄的權限。"
 
-#: judge/admin/submission.py:170
+#: judge/admin/submission.py:178
 msgid "You do not have the permission to rejudge THAT many submissions."
-msgstr "你沒有重新評分這麼多提交的權限。"
+msgstr "你沒有重新評分這麼多提交紀錄的權限。"
 
-#: judge/admin/submission.py:183
+#: judge/admin/submission.py:191
 msgid "Rescore the selected submissions"
-msgstr "重新計分提交"
+msgstr "重新計分選取的提交紀錄"
 
-#: judge/admin/submission.py:208 judge/views/problem_manage.py:129
+#: judge/admin/submission.py:216 judge/views/problem_manage.py:132
 #, python-format
 msgid "%d submission was successfully rescored."
 msgid_plural "%d submissions were successfully rescored."
-msgstr[0] "%d 筆提交已重新計分。"
+msgstr[0] "已成功重新計分%d筆提交紀錄。"
 
-#: judge/admin/submission.py:212 judge/models/problem.py:117
+#: judge/admin/submission.py:220 judge/models/problem.py:117
 msgid "problem code"
 msgstr "題目代碼"
 
-#: judge/admin/submission.py:216 judge/models/problem.py:120
+#: judge/admin/submission.py:224 judge/models/problem.py:120
 msgid "problem name"
 msgstr "題目名稱"
 
-#: judge/admin/submission.py:224
+#: judge/admin/submission.py:232
 msgid "time"
 msgstr "時間"
 
-#: judge/admin/submission.py:228
+#: judge/admin/submission.py:236
 msgid "memory"
 msgstr "記憶體"
 
-#: judge/admin/submission.py:234
+#: judge/admin/submission.py:242
 #, python-format
 msgid "%d KB"
 msgstr "%d KB"
 
-#: judge/admin/submission.py:236
+#: judge/admin/submission.py:244
 #, python-format
 msgid "%.2f MB"
 msgstr "%.2f MB"
 
-#: judge/admin/submission.py:238 judge/models/problem.py:511
-#: judge/models/problem.py:534 judge/models/runtime.py:111
+#: judge/admin/submission.py:246 judge/models/problem.py:513
+#: judge/models/problem.py:536 judge/models/runtime.py:111
 msgid "language"
 msgstr "語言"
 
-#: judge/admin/submission.py:245
+#: judge/admin/submission.py:253
 msgid "Locked"
 msgstr "已鎖定"
 
-#: judge/admin/taxon.py:11 judge/admin/taxon.py:34
+#: judge/admin/taxon.py:15
 msgid "Included problems"
 msgstr "包含的題目"
 
-#: judge/admin/taxon.py:14
-msgid "These problems are included in this group of problems."
-msgstr "這個題組中包含這些題目。"
-
-#: judge/admin/taxon.py:37
+#: judge/admin/taxon.py:18
 msgid "These problems are included in this type of problems."
 msgstr "這個類型中包含這些題目。"
 
 #: judge/apps.py:8
 msgid "Online Judge"
-msgstr "線上裁判"
+msgstr "Online Judge"
 
-#: judge/comments.py:41
-msgid "Comment body"
-msgstr "留言內文"
+#: judge/comments.py:35
+msgid "Please click on \"Preview\" before posting your comment."
+msgstr "送出留言前請先點擊\"Preview\"查看預覽效果"
 
-#: judge/comments.py:47 judge/views/comment.py:41 judge/views/ticket.py:46
+#: judge/comments.py:36 templates/comments/edit-ajax.html:14
+#: templates/ticket/ticket.html:181
+msgid "Post!"
+msgstr "發布！"
+
+#: judge/comments.py:48 judge/views/comment.py:42 judge/views/ticket.py:48
 #: judge/views/user.py:353
 msgid "Your part is silent, little toad."
-msgstr ""
+msgstr "你已被禁言"
 
-#: judge/comments.py:49 templates/comments/list.html:146
+#: judge/comments.py:50 templates/comments/list.html:138
 msgid "You must solve at least one problem before your voice can be heard."
 msgstr "你必須要解決至少一道題目才能留言。"
 
-#: judge/comments.py:96
+#: judge/comments.py:97
 msgid "Posted comment"
 msgstr "已留下之留言"
 
@@ -582,7 +611,7 @@ msgstr "ICPC"
 
 #: judge/contest_format/icpc.py:137
 msgid "Ties will be broken by the sum of the last score altering submission time on problems with a non-zero score, followed by the time of the last score altering submission."
-msgstr ""
+msgstr "如果出現成績相同的情況，首先比較所有得分題目中最後一次改變分數的提交時間之總和，時間較短者排名靠前；若仍相同，則比較最後一次改變分數的提交時間，時間較早者排名靠前。"
 
 #: judge/contest_format/ioi.py:11
 msgid "IOI"
@@ -590,144 +619,214 @@ msgstr "IOI"
 
 #: judge/contest_format/ioi.py:96
 msgid "The maximum score for each problem batch will be used."
-msgstr ""
+msgstr "採用各個子題取得最高分數的提交。"
 
 #: judge/contest_format/ioi.py:99 judge/contest_format/legacy_ioi.py:100
 msgid "Ties will be broken by the sum of the last score altering submission time on problems with a non-zero score."
-msgstr ""
+msgstr "同分時的排名將會由最後一次改變分數的提交決定。"
 
 #: judge/contest_format/legacy_ioi.py:18
 msgid "IOI (pre-2016)"
 msgstr "IOI（2016 年前賽制）"
 
-#: judge/forms.py:31
+#: judge/forms.py:30
 #, python-brace-format
 msgid "Two-factor authentication tokens must be {count} decimal digit."
 msgid_plural "Two-factor authentication tokens must be {count} decimal digits."
-msgstr[0] "兩步驟驗證碼必須為 {count} 位數字"
+msgstr[0] "兩步驟驗證碼必須為 {count} 位數字。"
 
-#: judge/forms.py:36
+#: judge/forms.py:35
 msgid "Invalid two-factor authentication token."
-msgstr "無效的兩步驟驗證碼"
+msgstr "無效的兩步驟驗證碼。"
 
-#: judge/forms.py:39
+#: judge/forms.py:38
 msgid "Scratch codes must be 16 Base32 characters."
-msgstr "備用碼必須由 16 個 Base32 字元組成"
+msgstr "備用碼必須由 16 個 Base32 字元組成。"
 
-#: judge/forms.py:41 judge/forms.py:288
+#: judge/forms.py:40 judge/forms.py:277
 msgid "Invalid scratch code."
-msgstr "無效的備用碼"
+msgstr "無效的備用碼。"
 
-#: judge/forms.py:48
+#: judge/forms.py:47
 msgid "Subscribe to contest updates"
 msgstr "接收有關競賽的更新通知"
 
-#: judge/forms.py:49
+#: judge/forms.py:48
 msgid "Enable experimental features"
 msgstr "啟用實驗性功能"
 
-#: judge/forms.py:74
+#: judge/forms.py:69
 msgid "You must solve at least one problem before you can update your profile."
 msgstr "您必須解開至少一道問題才可以更新您的個人檔案。"
 
-#: judge/forms.py:82 judge/views/organization.py:176 judge/views/register.py:50
+#: judge/forms.py:77 judge/views/organization.py:176 judge/views/register.py:50
 #, python-brace-format
 msgid "You may not be part of more than {count} public organization."
 msgid_plural "You may not be part of more than {count} public organizations."
 msgstr[0] "您不能同時加入多於{count}個公共組織。"
 
-#: judge/forms.py:110
+#: judge/forms.py:105
 msgid "This email address is already taken."
-msgstr "此電子郵件已被使用"
+msgstr "此電子郵件已被使用。"
 
-#: judge/forms.py:116
+#: judge/forms.py:111
 msgid "Invalid password"
 msgstr "密碼錯誤"
 
-#: judge/forms.py:121
+#: judge/forms.py:116
 msgid "Download comments?"
 msgstr "下載評論？"
 
-#: judge/forms.py:122
+#: judge/forms.py:117
 msgid "Download submissions?"
 msgstr "下載提交紀錄？"
 
-#: judge/forms.py:123
+#: judge/forms.py:119
 msgid "Filter by problem code glob:"
-msgstr "依題目代碼篩選"
+msgstr "依題目代碼篩選："
 
-#: judge/forms.py:127
+#: judge/forms.py:123
 msgid "Leave empty to include all submissions"
 msgstr "留空以包含所有提交"
 
-#: judge/forms.py:130 templates/problem/manage_submission.html:144
+#: judge/forms.py:126 templates/problem/manage_submission.html:132
 msgid "Filter by result:"
 msgstr "依結果過濾："
 
-#: judge/forms.py:136
+#: judge/forms.py:132
 msgid "Please select at least one thing to download."
 msgstr "請至少選擇一個項目下載。"
 
-#: judge/forms.py:162
+#: judge/forms.py:148
 msgid "Any judge"
 msgstr "任何評測伺服器"
 
-#: judge/forms.py:183 judge/views/register.py:22
-#: templates/problem/submission-diff.html:63
-#: templates/registration/registration_form.html:139
+#: judge/forms.py:168 judge/views/register.py:22
+#: templates/problem/submission-diff.html:38
+#: templates/registration/registration_form.html:35
 #: templates/user/base-users-table.html:6
 msgid "Username"
 msgstr "使用者名稱"
 
-#: judge/forms.py:184 templates/registration/registration_form.html:151
-#: templates/registration/registration_form.html:165
+#: judge/forms.py:169 templates/registration/registration_form.html:47
+#: templates/registration/registration_form.html:61
 msgid "Password"
 msgstr "密碼"
 
-#: judge/forms.py:216
+#: judge/forms.py:205
 msgid "Invalid code length."
 msgstr "程式碼長度無效。"
 
-#: judge/forms.py:247
+#: judge/forms.py:236
 msgid "Invalid WebAuthn response."
 msgstr "WebAuthn 回應無效。"
 
-#: judge/forms.py:250
+#: judge/forms.py:239
 msgid "No WebAuthn challenge issued."
-msgstr ""
+msgstr "未發出 WebAuthn 驗證挑戰。"
 
-#: judge/forms.py:256
+#: judge/forms.py:245
 msgid "Invalid WebAuthn credential ID."
-msgstr ""
+msgstr "無效的 WebAuthn 憑證 ID。"
 
-#: judge/forms.py:286
+#: judge/forms.py:275
 msgid "Invalid two-factor authentication token or scratch code."
 msgstr "兩步驟驗證碼或備用碼無效。"
 
-#: judge/forms.py:290
+#: judge/forms.py:279
 msgid "Must specify either totp_token or webauthn_response."
-msgstr ""
+msgstr "必須指定 totp_token 或 webauthn_response 其中之一。"
 
-#: judge/forms.py:294 judge/models/problem.py:118
+#: judge/forms.py:283 judge/models/problem.py:118
 msgid "Problem code must be ^[a-z0-9]+$"
 msgstr "題目代碼必須符合 ^[a-z0-9]+$。"
 
-#: judge/forms.py:299
+#: judge/forms.py:288
 msgid "Problem with code already exists."
 msgstr "此題目代號已經存在。"
 
-#: judge/forms.py:304 judge/models/contest.py:68
+#: judge/forms.py:293 judge/models/contest.py:69
 msgid "Contest id must be ^[a-z0-9]+$"
 msgstr "競賽 ID 必須符合 ^[a-z0-9]+$。"
 
-#: judge/forms.py:309
+#: judge/forms.py:298
 msgid "Contest with key already exists."
-msgstr ""
+msgstr "具有此識別鍵的競賽已存在。"
 
-#: judge/jinja2/datetime.py:29 templates/blog/content.html:27
+#: judge/jinja2/datetime.py:32 templates/blog/content.html:29
 #: templates/problem/vote-ajax.html:6 templates/submission/info-base.html:6
 msgid "N j, Y, g:i a"
 msgstr "Y年n月j日 G:i"
+
+#: judge/jinja2/datetime.py:34
+#, python-brace-format
+msgid "{time}"
+msgstr ""
+
+#: judge/jinja2/datetime.py:35
+#, python-brace-format
+msgid "on {time}"
+msgstr ""
+
+#: judge/jinja2/filesize.py:33
+#, python-format
+msgid "%s B"
+msgstr "%s 位元"
+
+#: judge/jinja2/filesize.py:33
+#, python-format
+msgid "%s KB"
+msgstr "%s 千位元"
+
+#: judge/jinja2/filesize.py:33
+#, python-format
+msgid "%s MB"
+msgstr "%s MB"
+
+#: judge/jinja2/filesize.py:33
+#, python-format
+msgid "%s GB"
+msgstr "%s GB"
+
+#: judge/jinja2/filesize.py:33
+#, python-format
+msgid "%s TB"
+msgstr "%s TB"
+
+#: judge/jinja2/filesize.py:33
+#, python-format
+msgid "%s PB"
+msgstr "%s PB"
+
+#: judge/jinja2/filesize.py:40
+#, python-format
+msgid "%sB"
+msgstr "%sB"
+
+#: judge/jinja2/filesize.py:40
+#, python-format
+msgid "%sK"
+msgstr "%sK"
+
+#: judge/jinja2/filesize.py:40
+#, python-format
+msgid "%sM"
+msgstr "%sM"
+
+#: judge/jinja2/filesize.py:40
+#, python-format
+msgid "%sG"
+msgstr "%sG"
+
+#: judge/jinja2/filesize.py:40
+#, python-format
+msgid "%sT"
+msgstr "%sT"
+
+#: judge/jinja2/filesize.py:40
+#, python-format
+msgid "%sP"
+msgstr "%sP"
 
 #: judge/jinja2/rating.py:24
 msgid "Unrated"
@@ -810,7 +909,7 @@ msgid "comments"
 msgstr "評論"
 
 #: judge/models/comment.py:75 judge/models/comment.py:127
-#: judge/models/problem.py:564
+#: judge/models/problem.py:566
 #, python-format
 msgid "Editorial for %s"
 msgstr "%s的題解"
@@ -840,566 +939,578 @@ msgstr "評論鎖定"
 msgid "comment locks"
 msgstr "評論鎖定"
 
-#: judge/models/contest.py:28
+#: judge/models/contest.py:29
 msgid "Invalid colour."
 msgstr "顏色不被允許。"
 
-#: judge/models/contest.py:30
+#: judge/models/contest.py:31
 msgid "tag name"
 msgstr "標籤名稱"
 
-#: judge/models/contest.py:31
+#: judge/models/contest.py:32
 msgid "Lowercase letters and hyphens only."
 msgstr "僅限小寫字母和連字號 ( - )。"
 
-#: judge/models/contest.py:32
+#: judge/models/contest.py:33
 msgid "tag colour"
 msgstr "標籤顏色"
 
-#: judge/models/contest.py:33
+#: judge/models/contest.py:34
 msgid "tag description"
 msgstr "標籤描述"
 
-#: judge/models/contest.py:52
+#: judge/models/contest.py:53
 msgid "contest tag"
 msgstr "競賽標籤"
 
-#: judge/models/contest.py:53 judge/models/contest.py:153
+#: judge/models/contest.py:54 judge/models/contest.py:161
 msgid "contest tags"
 msgstr "競賽標籤"
 
-#: judge/models/contest.py:62
+#: judge/models/contest.py:63
 msgid "Visible"
 msgstr "可見"
 
-#: judge/models/contest.py:63
+#: judge/models/contest.py:64
 msgid "Hidden for duration of contest"
 msgstr "在競賽期間隱藏"
 
-#: judge/models/contest.py:64
+#: judge/models/contest.py:65
 msgid "Hidden for duration of participation"
 msgstr "在參加期間隱藏"
 
-#: judge/models/contest.py:65
+#: judge/models/contest.py:66
 msgid "Hidden permanently"
 msgstr "永久隱藏"
 
-#: judge/models/contest.py:67
+#: judge/models/contest.py:68
 msgid "contest id"
 msgstr "競賽 ID"
 
-#: judge/models/contest.py:69
+#: judge/models/contest.py:70
 msgid "contest name"
 msgstr "競賽名稱"
 
-#: judge/models/contest.py:71
+#: judge/models/contest.py:72
 msgid "These users will be able to edit the contest."
 msgstr "這些使用者將能編輯這場競賽。"
 
-#: judge/models/contest.py:73 judge/models/problem.py:127
+#: judge/models/contest.py:74 judge/models/problem.py:127
 msgid "curators"
 msgstr "比賽管理員"
 
-#: judge/models/contest.py:74
+#: judge/models/contest.py:75
 msgid "These users will be able to edit the contest, but will not be listed as authors."
 msgstr "這些使用者將能編輯這場競賽，但不會被列為作者。"
 
-#: judge/models/contest.py:77 judge/models/problem.py:130
+#: judge/models/contest.py:78 judge/models/problem.py:130
 msgid "testers"
 msgstr "測試人員"
 
-#: judge/models/contest.py:78
+#: judge/models/contest.py:79
 msgid "These users will be able to view the contest, but not edit it."
 msgstr "這些使用者將能檢視這場競賽，但無法對其編輯。"
 
-#: judge/models/contest.py:80
+#: judge/models/contest.py:81
 msgid "testers see scoreboard"
 msgstr "測試人員可以看到記分板"
 
-#: judge/models/contest.py:81
-msgid "If testers can see the scoreboard."
-msgstr "測試人員是否可見記分板"
-
 #: judge/models/contest.py:82
+msgid "If testers can see the scoreboard."
+msgstr "測試人員是否可見記分板。"
+
+#: judge/models/contest.py:83
 msgid "testers see submissions"
 msgstr "測試人員可以看到競賽提交"
 
-#: judge/models/contest.py:83
+#: judge/models/contest.py:84
 msgid "If testers can see in-contest submissions."
 msgstr "測試人員是否可以看到競賽提交。"
 
-#: judge/models/contest.py:84
+#: judge/models/contest.py:85
 msgid "spectators"
 msgstr "觀賽者"
 
-#: judge/models/contest.py:85
+#: judge/models/contest.py:86
 msgid "These users will be able to spectate the contest, but not see the problems ahead of time."
 msgstr "這些用戶將能夠旁觀比賽，但無法提前看到題目。"
 
-#: judge/models/contest.py:88 judge/models/runtime.py:142
+#: judge/models/contest.py:89 judge/models/runtime.py:142
 msgid "description"
 msgstr "描述"
 
-#: judge/models/contest.py:89 judge/models/problem.py:506
+#: judge/models/contest.py:90 judge/models/problem.py:508
 #: judge/models/runtime.py:144
 msgid "problems"
 msgstr "題目"
 
-#: judge/models/contest.py:90 judge/models/contest.py:501
+#: judge/models/contest.py:91 judge/models/contest.py:521
 msgid "start time"
 msgstr "開始時間"
 
-#: judge/models/contest.py:91
+#: judge/models/contest.py:92
 msgid "end time"
 msgstr "結束時間"
 
-#: judge/models/contest.py:92 judge/models/problem.py:137
-#: judge/models/problem.py:535
+#: judge/models/contest.py:93 judge/models/problem.py:137
+#: judge/models/problem.py:537
 msgid "time limit"
 msgstr "時間限制"
 
-#: judge/models/contest.py:93 judge/models/problem.py:155
+#: judge/models/contest.py:94 judge/models/problem.py:155
 msgid "publicly visible"
 msgstr "公開"
 
-#: judge/models/contest.py:94
+#: judge/models/contest.py:95
 msgid "Should be set even for organization-private contests, where it determines whether the contest is visible to members of the specified organizations."
 msgstr "組織內競賽也需公開，否則組織成員無法查看本競賽。"
 
-#: judge/models/contest.py:97
+#: judge/models/contest.py:98
 msgid "contest rated"
 msgstr "此次競賽會被計分"
 
-#: judge/models/contest.py:97
+#: judge/models/contest.py:98
 msgid "Whether this contest can be rated."
-msgstr "此次競賽是否計入排行榜"
+msgstr "此次競賽是否計入排行榜。"
 
-#: judge/models/contest.py:99
+#: judge/models/contest.py:100
 msgid "view contest scoreboard"
 msgstr "查看競賽排行榜"
 
-#: judge/models/contest.py:101
+#: judge/models/contest.py:102
 msgid "These users will be able to view the scoreboard."
 msgstr "這些使用者將可以查看排行榜。"
 
-#: judge/models/contest.py:102
+#: judge/models/contest.py:103
 msgid "can see contest submissions"
-msgstr "查看競賽提交"
+msgstr "查看競賽提交紀錄"
 
-#: judge/models/contest.py:104
+#: judge/models/contest.py:105
 msgid "These users will be able to see in-contest submissions."
 msgstr "這些使用者將可以看到競賽提交。"
 
-#: judge/models/contest.py:106
+#: judge/models/contest.py:107
 msgid "scoreboard visibility"
 msgstr "記分板可見性"
 
-#: judge/models/contest.py:107
+#: judge/models/contest.py:108
 msgid "Scoreboard visibility through the duration of the contest."
-msgstr "比賽期間的記分板可見性"
+msgstr "比賽期間的記分板可見性。"
 
-#: judge/models/contest.py:109
+#: judge/models/contest.py:110
 msgid "no comments"
 msgstr "禁止評論"
 
-#: judge/models/contest.py:110
+#: judge/models/contest.py:111
 msgid "Use clarification system instead of comments."
-msgstr "僅限使用回報系統"
+msgstr "僅限使用回報系統。"
 
-#: judge/models/contest.py:112
+#: judge/models/contest.py:113
 msgid "rating floor"
 msgstr "分數下限"
 
-#: judge/models/contest.py:113
-msgid "Do not rate users who have a lower rating."
-msgstr "不要給低於此分數的使用者計分"
-
 #: judge/models/contest.py:114
+msgid "Do not rate users who have a lower rating."
+msgstr "不要給低於此分數的使用者計分。"
+
+#: judge/models/contest.py:115
 msgid "rating ceiling"
 msgstr "分數上限"
 
-#: judge/models/contest.py:115
+#: judge/models/contest.py:116
 msgid "Do not rate users who have a higher rating."
-msgstr "不要給高於此分數的使用者計分"
+msgstr "不要給高於此分數的使用者計分。"
 
-#: judge/models/contest.py:117
+#: judge/models/contest.py:118
+msgid "performance ceiling override"
+msgstr ""
+
+#: judge/models/contest.py:119
+msgid "Overrides the performance_ceiling parameter used in computing ratings. Do not modify unless you know what you're doing!"
+msgstr "覆寫計算評分時使用的 performance_ceiling 參數。除非你清楚自己在做什麼，否則請勿修改！"
+
+#: judge/models/contest.py:123
 msgid "rate all"
 msgstr "一律計分"
 
-#: judge/models/contest.py:117
-msgid "Rate all users who joined."
-msgstr "為所有參賽者計分。"
+#: judge/models/contest.py:124
+msgid "Rate users even if they make no submissions."
+msgstr ""
 
-#: judge/models/contest.py:118
+#: judge/models/contest.py:126
 msgid "exclude from ratings"
 msgstr "排除計分"
 
-#: judge/models/contest.py:120
+#: judge/models/contest.py:128
 msgid "private to specific users"
 msgstr "僅對特定使用者可見"
 
-#: judge/models/contest.py:121
+#: judge/models/contest.py:129
 msgid "private contestants"
 msgstr "私密參賽者"
 
-#: judge/models/contest.py:122
+#: judge/models/contest.py:130
 msgid "If non-empty, only these users may see the contest."
 msgstr "如果非空白，只有被選的使用者可見此競賽。"
 
-#: judge/models/contest.py:124
+#: judge/models/contest.py:132
 msgid "hide problem tags"
 msgstr "隱藏題目標籤"
 
-#: judge/models/contest.py:125
+#: judge/models/contest.py:133
 msgid "Whether problem tags should be hidden by default."
 msgstr "是否預設隱藏題目標籤。"
 
-#: judge/models/contest.py:127
+#: judge/models/contest.py:135
 msgid "hide problem authors"
 msgstr "隱藏題目作者"
 
-#: judge/models/contest.py:128
+#: judge/models/contest.py:136
 msgid "Whether problem authors should be hidden by default."
 msgstr "是否預設隱藏題目做者。"
 
-#: judge/models/contest.py:130
+#: judge/models/contest.py:138
 msgid "run pretests only"
 msgstr "僅運行前測"
 
-#: judge/models/contest.py:131
+#: judge/models/contest.py:139
 msgid "Whether judges should grade pretests only, versus all testcases. Commonly set during a contest, then unset prior to rejudging user submissions when the contest ends."
 msgstr "設置裁判服務器是否只運行前測而不是所有測試。通常在競賽進行時啟用，然後在競賽結束後重新評分前關閉。"
 
-#: judge/models/contest.py:135
+#: judge/models/contest.py:143
 msgid "show short form settings display"
 msgstr "顯示簡易設定"
 
-#: judge/models/contest.py:136
+#: judge/models/contest.py:144
 msgid "Whether to show a section containing contest settings on the contest page or not."
 msgstr "是否在比賽頁面顯示設定選項。"
 
-#: judge/models/contest.py:139 judge/models/problem.py:181
+#: judge/models/contest.py:147 judge/models/problem.py:181
 msgid "private to organizations"
 msgstr "僅對組織可見"
 
-#: judge/models/contest.py:140 judge/models/problem.py:179
+#: judge/models/contest.py:148 judge/models/problem.py:179
 #: judge/models/profile.py:99
 msgid "organizations"
 msgstr "組織"
 
-#: judge/models/contest.py:141
+#: judge/models/contest.py:149
 msgid "If non-empty, only these organizations may see the contest."
 msgstr "如果非空白，只有被選的組織成員可見此競賽。"
 
-#: judge/models/contest.py:142
+#: judge/models/contest.py:150
 msgid "limit organizations that can join"
 msgstr "限制可加入的組織"
 
-#: judge/models/contest.py:143
+#: judge/models/contest.py:151
 msgid "join organizations"
 msgstr "加入組織"
 
-#: judge/models/contest.py:144
+#: judge/models/contest.py:152
 msgid "If non-empty, only these organizations may join the contest."
 msgstr "如果非空白，只有被選的組織可加入此競賽。"
 
-#: judge/models/contest.py:146 judge/models/profile.py:143
+#: judge/models/contest.py:154 judge/models/profile.py:143
 msgid "classes"
 msgstr "班級"
 
-#: judge/models/contest.py:147
+#: judge/models/contest.py:155
 msgid "If organization private, only these classes may see the contest."
 msgstr "如果是私人組織，只有被選的班級可見此競賽。"
 
-#: judge/models/contest.py:148 judge/models/interface.py:74
+#: judge/models/contest.py:156 judge/models/interface.py:74
 #: judge/models/problem.py:165
 msgid "OpenGraph image"
 msgstr "OpenGraph 圖片"
 
-#: judge/models/contest.py:149 judge/models/profile.py:58
+#: judge/models/contest.py:157 judge/models/profile.py:58
 msgid "logo override image"
 msgstr "覆寫網站圖示"
 
-#: judge/models/contest.py:151
+#: judge/models/contest.py:159
 msgid "This image will replace the default site logo for users inside the contest."
-msgstr "此圖片將取代參賽者的預設網站圖示"
+msgstr "此圖片將取代參賽者的預設網站圖示。"
 
-#: judge/models/contest.py:154
+#: judge/models/contest.py:162
 msgid "the amount of live participants"
 msgstr "實時參賽人數"
 
-#: judge/models/contest.py:155
+#: judge/models/contest.py:163
 msgid "contest summary"
 msgstr "競賽簡介"
 
-#: judge/models/contest.py:156 judge/models/problem.py:167
+#: judge/models/contest.py:164 judge/models/problem.py:167
 msgid "Plain-text, shown in meta description tag, e.g. for social media."
 msgstr "顯示在 meta 描述標籤中的純文字，例如社群媒體的連結描述。"
 
-#: judge/models/contest.py:157 judge/models/profile.py:57
+#: judge/models/contest.py:165 judge/models/profile.py:57
 #: judge/models/profile.py:110
 msgid "access code"
 msgstr "加入代碼"
 
-#: judge/models/contest.py:158
+#: judge/models/contest.py:166
 msgid "An optional code to prompt contestants before they are allowed to join the contest. Leave it blank to disable."
-msgstr "(可選) 加入比賽所需的代碼，留空以停用。"
+msgstr "（可選）加入比賽所需的代碼，留空以停用。"
 
-#: judge/models/contest.py:160 judge/models/problem.py:161
+#: judge/models/contest.py:168 judge/models/problem.py:161
 msgid "personae non gratae"
 msgstr "黑名單"
 
-#: judge/models/contest.py:161
+#: judge/models/contest.py:169
 msgid "Bans the selected users from joining this contest."
 msgstr "禁止以上使用者參加此競賽。"
 
-#: judge/models/contest.py:162
+#: judge/models/contest.py:170
 msgid "contest format"
 msgstr "競賽格式"
 
-#: judge/models/contest.py:163
+#: judge/models/contest.py:171
 msgid "The contest format module to use."
 msgstr "競賽模式使用的模板。"
 
-#: judge/models/contest.py:164
+#: judge/models/contest.py:172
 msgid "contest format configuration"
 msgstr "競賽模式設置"
 
-#: judge/models/contest.py:165
+#: judge/models/contest.py:173
 msgid "A JSON object to serve as the configuration for the chosen contest format module. Leave empty to use None. Exact format depends on the contest format selected."
 msgstr "以 JSON 物件作為所選比賽模式的設定，留空以停用。具體格式將依據所選比賽格式而定。"
 
-#: judge/models/contest.py:168
+#: judge/models/contest.py:176
 msgid "contest problem label script"
 msgstr "競賽題目標籤腳本"
 
-#: judge/models/contest.py:169
+#: judge/models/contest.py:177
 msgid "A custom Lua function to generate problem labels. Requires a single function with an integer parameter, the zero-indexed contest problem index, and returns a string, the label."
 msgstr "自訂的 Lua 函數，用於生成題目標籤。該函數需要接受一個整數參數（從零開始的比賽題目索引），並回傳一個字串作為標籤。"
 
-#: judge/models/contest.py:172
+#: judge/models/contest.py:180
 msgid "contest lock"
 msgstr "競賽鎖定"
 
-#: judge/models/contest.py:173
+#: judge/models/contest.py:181
 msgid "Prevent submissions from this contest from being rejudged after this date."
-msgstr "禁止此日期以後的提交"
+msgstr "禁止此日期以後的提交。"
 
-#: judge/models/contest.py:175
+#: judge/models/contest.py:183
 msgid "precision points"
 msgstr "分數精度"
 
-#: judge/models/contest.py:177
+#: judge/models/contest.py:185
 msgid "Number of digits to round points to."
 msgstr "將分數四捨五入到的小數位數。"
 
-#: judge/models/contest.py:479
+#: judge/models/contest.py:498
 msgid "See private contests"
 msgstr "查看私人競賽"
 
-#: judge/models/contest.py:480
+#: judge/models/contest.py:499
 msgid "Edit own contests"
 msgstr "編輯我的競賽"
 
-#: judge/models/contest.py:481
+#: judge/models/contest.py:500
 msgid "Edit all contests"
 msgstr "編輯所有競賽"
 
-#: judge/models/contest.py:482
+#: judge/models/contest.py:501
 msgid "Clone contest"
 msgstr "複製競賽"
 
-#: judge/models/contest.py:483 templates/contest/moss.html:76
+#: judge/models/contest.py:502 templates/contest/moss.html:67
 msgid "MOSS contest"
 msgstr "MOSS競賽"
 
-#: judge/models/contest.py:484
+#: judge/models/contest.py:503
 msgid "Rate contests"
 msgstr "計分的競賽"
 
-#: judge/models/contest.py:485
+#: judge/models/contest.py:504
 msgid "Contest access codes"
 msgstr "競賽加入代碼"
 
-#: judge/models/contest.py:486
+#: judge/models/contest.py:505
 msgid "Create private contests"
 msgstr "創建私人競賽"
 
-#: judge/models/contest.py:487
+#: judge/models/contest.py:506
 msgid "Change contest visibility"
 msgstr "更改競賽可見性"
 
-#: judge/models/contest.py:488
+#: judge/models/contest.py:507
 msgid "Edit contest problem label script"
 msgstr "編輯競賽題目標籤腳本"
 
-#: judge/models/contest.py:489
+#: judge/models/contest.py:508
 msgid "Change lock status of contest"
 msgstr "更改競賽鎖定狀態"
 
-#: judge/models/contest.py:491 judge/models/contest.py:593
-#: judge/models/contest.py:633 judge/models/contest.py:656
+#: judge/models/contest.py:509
+msgid "Override performance ceiling of contest"
+msgstr ""
+
+#: judge/models/contest.py:511 judge/models/contest.py:613
+#: judge/models/contest.py:653 judge/models/contest.py:676
 #: judge/models/submission.py:88
 msgid "contest"
 msgstr "競賽"
 
-#: judge/models/contest.py:492
+#: judge/models/contest.py:512
 msgid "contests"
 msgstr "競賽"
 
-#: judge/models/contest.py:499
+#: judge/models/contest.py:519
 msgid "associated contest"
 msgstr "關聯的競賽"
 
-#: judge/models/contest.py:502
+#: judge/models/contest.py:522
 msgid "score"
 msgstr "得分"
 
-#: judge/models/contest.py:503
+#: judge/models/contest.py:523
 msgid "cumulative time"
 msgstr "累計時間"
 
-#: judge/models/contest.py:504
+#: judge/models/contest.py:524
 msgid "is disqualified"
 msgstr "已被取消資格"
 
-#: judge/models/contest.py:505
+#: judge/models/contest.py:525
 msgid "Whether this participation is disqualified."
 msgstr "此參與是否被取消資格。"
 
-#: judge/models/contest.py:506
+#: judge/models/contest.py:526
 msgid "tie-breaking field"
 msgstr "同分判定欄位"
 
-#: judge/models/contest.py:507
+#: judge/models/contest.py:527
 msgid "virtual participation id"
 msgstr "模擬競賽加入代碼"
 
-#: judge/models/contest.py:508
+#: judge/models/contest.py:528
 msgid "0 means non-virtual, otherwise the n-th virtual participation."
 msgstr "0 表示非模擬參與，否則為第 n 次模擬參與。"
 
-#: judge/models/contest.py:509
+#: judge/models/contest.py:529
 msgid "contest format specific data"
 msgstr ""
 
-#: judge/models/contest.py:577
+#: judge/models/contest.py:597
 #, python-format
 msgid "%(user)s spectating in %(contest)s"
 msgstr "%(user)s 正在觀賽 %(contest)s "
 
-#: judge/models/contest.py:579
+#: judge/models/contest.py:599
 #, python-format
 msgid "%(user)s in %(contest)s, v%(id)d"
 msgstr "%(user)s 第%(id)d 次模擬參與 %(contest)s "
 
-#: judge/models/contest.py:582
+#: judge/models/contest.py:602
 #, python-format
 msgid "%(user)s in %(contest)s"
 msgstr "%(contest)s 中的 %(user)s"
 
-#: judge/models/contest.py:585
+#: judge/models/contest.py:605
 msgid "contest participation"
 msgstr "競賽參與資訊"
 
-#: judge/models/contest.py:586
+#: judge/models/contest.py:606
 msgid "contest participations"
 msgstr "競賽參與資訊"
 
-#: judge/models/contest.py:594 judge/models/contest.py:621
+#: judge/models/contest.py:614 judge/models/contest.py:641
 #: judge/models/problem.py:148
 msgid "points"
 msgstr "分"
 
-#: judge/models/contest.py:595
+#: judge/models/contest.py:615
 msgid "partial"
 msgstr "部分"
 
-#: judge/models/contest.py:596 judge/models/contest.py:622
+#: judge/models/contest.py:616 judge/models/contest.py:642
 msgid "is pretested"
 msgstr "僅通過預測試"
 
-#: judge/models/contest.py:597 judge/models/interface.py:43
+#: judge/models/contest.py:617 judge/models/interface.py:43
 msgid "order"
 msgstr "順序"
 
-#: judge/models/contest.py:598
+#: judge/models/contest.py:618
 msgid "output prefix length override"
-msgstr "输出前綴替换"
+msgstr "替換輸出前綴"
 
-#: judge/models/contest.py:600
+#: judge/models/contest.py:620
 msgid "max submissions"
 msgstr "提交次數上限"
 
-#: judge/models/contest.py:601
+#: judge/models/contest.py:621
 msgid "Maximum number of submissions for this problem, or leave blank for no limit."
 msgstr "本題最多可以提交的次數，留空表示無限制。"
 
-#: judge/models/contest.py:604
+#: judge/models/contest.py:624
 msgid "Why include a problem you can't submit to?"
-msgstr "為甚麼包含一個你不能作答的題目?"
+msgstr "為甚麼包含一個你不能作答的題目？"
 
-#: judge/models/contest.py:609
+#: judge/models/contest.py:629
 msgid "contest problem"
 msgstr "競賽題目"
 
-#: judge/models/contest.py:610
+#: judge/models/contest.py:630
 msgid "contest problems"
 msgstr "競賽題目"
 
-#: judge/models/contest.py:615 judge/models/submission.py:231
+#: judge/models/contest.py:635 judge/models/submission.py:239
 msgid "submission"
-msgstr "提交"
+msgstr "提交紀錄"
 
-#: judge/models/contest.py:619 judge/models/contest.py:634
+#: judge/models/contest.py:639 judge/models/contest.py:654
 msgid "participation"
 msgstr "參與"
 
-#: judge/models/contest.py:623
+#: judge/models/contest.py:643
 msgid "Whether this submission was ran only on pretests."
-msgstr "該提交是否只通過了前測"
+msgstr "該提交是否只通過了前測。"
 
-#: judge/models/contest.py:627
+#: judge/models/contest.py:647
 msgid "contest submission"
 msgstr "競賽提交"
 
-#: judge/models/contest.py:628
+#: judge/models/contest.py:648
 msgid "contest submissions"
 msgstr "競賽提交"
 
-#: judge/models/contest.py:636
+#: judge/models/contest.py:656
 msgid "rank"
 msgstr "排名"
 
-#: judge/models/contest.py:637
+#: judge/models/contest.py:657
 msgid "rating"
 msgstr "評分"
 
-#: judge/models/contest.py:638
+#: judge/models/contest.py:658
 msgid "raw rating"
 msgstr "原始分數"
 
-#: judge/models/contest.py:639
+#: judge/models/contest.py:659
 msgid "contest performance"
 msgstr "競賽表現"
 
-#: judge/models/contest.py:640
+#: judge/models/contest.py:660
 msgid "last rated"
 msgstr "上次評分"
 
-#: judge/models/contest.py:644
+#: judge/models/contest.py:664
 msgid "contest rating"
 msgstr "競賽評分"
 
-#: judge/models/contest.py:645
+#: judge/models/contest.py:665
 msgid "contest ratings"
 msgstr "競賽評分"
 
-#: judge/models/contest.py:664
+#: judge/models/contest.py:684
 msgid "contest moss result"
 msgstr "競賽 MOSS 評分"
 
-#: judge/models/contest.py:665
+#: judge/models/contest.py:685
 msgid "contest moss results"
 msgstr "競賽 MOSS 評分"
 
@@ -1451,7 +1562,7 @@ msgstr "文章標題"
 msgid "slug"
 msgstr "網址標誌"
 
-#: judge/models/interface.py:69 judge/models/problem.py:551
+#: judge/models/interface.py:69 judge/models/problem.py:553
 msgid "public visibility"
 msgstr "公開"
 
@@ -1547,7 +1658,7 @@ msgstr "圖示"
 
 #: judge/models/problem.py:66
 msgid "URL to the icon."
-msgstr "圖示的 URL"
+msgstr "圖示的 URL。"
 
 #: judge/models/problem.py:67
 msgid "license text"
@@ -1615,9 +1726,9 @@ msgstr "在題目列表顯示的題目分類。"
 
 #: judge/models/problem.py:138
 msgid "The time limit for this problem, in seconds. Fractional seconds (e.g. 1.5) are supported."
-msgstr "這個題目的時間限制（以秒為單位）。支援小數秒計時方式（ 例如1.5 ）。"
+msgstr "這個題目的時間限制（以秒為單位）。支援小數秒計時方式（例如1.5）。"
 
-#: judge/models/problem.py:142 judge/models/problem.py:538
+#: judge/models/problem.py:142 judge/models/problem.py:540
 msgid "memory limit"
 msgstr "記憶體限制"
 
@@ -1643,7 +1754,7 @@ msgstr "允許的語言"
 
 #: judge/models/problem.py:154
 msgid "List of allowed submission languages."
-msgstr "可用的作答語言"
+msgstr "可用的作答語言。"
 
 #: judge/models/problem.py:156
 msgid "manually managed"
@@ -1651,7 +1762,7 @@ msgstr "手動管理"
 
 #: judge/models/problem.py:157
 msgid "Whether judges should be allowed to manage data or not."
-msgstr "是否允許管理測資。( 勾選以停用測資編輯介面 )"
+msgstr "是否允許管理測資。（勾選以停用測資編輯介面）"
 
 #: judge/models/problem.py:158
 msgid "date of publishing"
@@ -1679,7 +1790,7 @@ msgstr "使用者人數"
 
 #: judge/models/problem.py:169
 msgid "The number of users who solved the problem."
-msgstr "AC人數"
+msgstr "AC人數。"
 
 #: judge/models/problem.py:170
 msgid "solve rate"
@@ -1697,147 +1808,151 @@ msgstr "提交原始碼可見性"
 msgid "If private, only these organizations may see the problem."
 msgstr "隱藏時，只對選擇的組織可見。"
 
-#: judge/models/problem.py:495
+#: judge/models/problem.py:496
 msgid "See hidden problems"
 msgstr "查看隱藏的題目"
 
-#: judge/models/problem.py:496
+#: judge/models/problem.py:497
 msgid "Edit own problems"
 msgstr "編輯我的題目"
 
-#: judge/models/problem.py:497
+#: judge/models/problem.py:498
 msgid "Edit all problems"
 msgstr "編輯所有題目"
 
-#: judge/models/problem.py:498
+#: judge/models/problem.py:499
 msgid "Edit all public problems"
 msgstr "編輯所有公開題目"
 
-#: judge/models/problem.py:499
+#: judge/models/problem.py:500
 msgid "Edit problems with full markup"
 msgstr "使用完整 markup 編輯題目"
 
-#: judge/models/problem.py:500 templates/problem/problem.html:181
+#: judge/models/problem.py:501 templates/problem/problem.html:139
 msgid "Clone problem"
 msgstr "複製題目"
 
-#: judge/models/problem.py:501
+#: judge/models/problem.py:502
 msgid "Change is_public field"
 msgstr ""
 
-#: judge/models/problem.py:502
+#: judge/models/problem.py:503
 msgid "Change is_manually_managed field"
 msgstr ""
 
-#: judge/models/problem.py:503
+#: judge/models/problem.py:504
 msgid "See organization-private problems"
 msgstr "查看組織私人題目"
 
-#: judge/models/problem.py:512
+#: judge/models/problem.py:505
+msgid "Create private problems"
+msgstr "創建私人題目"
+
+#: judge/models/problem.py:514
 msgid "translated name"
 msgstr "翻譯題目標題"
 
-#: judge/models/problem.py:513
+#: judge/models/problem.py:515
 msgid "translated description"
 msgstr "翻譯題目正文"
 
-#: judge/models/problem.py:518
+#: judge/models/problem.py:520
 msgid "problem translation"
 msgstr "題目翻譯"
 
-#: judge/models/problem.py:519
+#: judge/models/problem.py:521
 msgid "problem translations"
 msgstr "題目翻譯"
 
-#: judge/models/problem.py:523
+#: judge/models/problem.py:525
 msgid "clarified problem"
 msgstr ""
 
-#: judge/models/problem.py:524
+#: judge/models/problem.py:526
 msgid "clarification body"
 msgstr ""
 
-#: judge/models/problem.py:525
+#: judge/models/problem.py:527
 msgid "clarification timestamp"
 msgstr ""
 
-#: judge/models/problem.py:528
+#: judge/models/problem.py:530
 msgid "problem clarification"
 msgstr ""
 
-#: judge/models/problem.py:529
+#: judge/models/problem.py:531
 msgid "problem clarifications"
 msgstr ""
 
-#: judge/models/problem.py:544
+#: judge/models/problem.py:546
 msgid "language-specific resource limit"
 msgstr "特定語言資源限制"
 
-#: judge/models/problem.py:545
+#: judge/models/problem.py:547
 msgid "language-specific resource limits"
 msgstr "特定語言資源限制"
 
-#: judge/models/problem.py:549
+#: judge/models/problem.py:551
 msgid "associated problem"
 msgstr "關聯的題目"
 
-#: judge/models/problem.py:552
+#: judge/models/problem.py:554
 msgid "publish date"
 msgstr "發布日期"
 
-#: judge/models/problem.py:554
+#: judge/models/problem.py:556
 msgid "editorial content"
 msgstr "題解內文"
 
-#: judge/models/problem.py:577
+#: judge/models/problem.py:579
 msgid "See hidden solutions"
 msgstr "查看隱藏的題解"
 
-#: judge/models/problem.py:579
+#: judge/models/problem.py:581
 msgid "solution"
 msgstr "題解"
 
-#: judge/models/problem.py:580
+#: judge/models/problem.py:582
 msgid "solutions"
 msgstr "題解"
 
-#: judge/models/problem.py:585
+#: judge/models/problem.py:587
 msgid "proposed points"
 msgstr "合適的分數"
 
-#: judge/models/problem.py:586
+#: judge/models/problem.py:588
 msgid "The amount of points the voter thinks this problem deserves."
 msgstr "投票者認為此題目應得的分數。"
 
-#: judge/models/problem.py:592
+#: judge/models/problem.py:594
 msgid "voter"
 msgstr "投票者"
 
-#: judge/models/problem.py:595
+#: judge/models/problem.py:597
 msgid "vote time"
 msgstr "投票時間"
 
-#: judge/models/problem.py:595
-msgid "The time this vote was cast."
-msgstr "投票發起的時間"
-
 #: judge/models/problem.py:597
+msgid "The time this vote was cast."
+msgstr "投票發起的時間。"
+
+#: judge/models/problem.py:599
 msgid "note"
 msgstr "備註"
 
-#: judge/models/problem.py:597
+#: judge/models/problem.py:599
 msgid "Justification for problem point value."
-msgstr "題目給分的理由"
+msgstr "題目給分的理由。"
 
-#: judge/models/problem.py:601
+#: judge/models/problem.py:603
 msgid "problem vote"
 msgstr "題目投票"
 
-#: judge/models/problem.py:602
+#: judge/models/problem.py:604
 msgid "problem votes"
 msgstr "題目投票"
 
-#: judge/models/problem.py:605
+#: judge/models/problem.py:607
 #, python-format
 msgid "Points vote by %(voter)s for %(problem)s"
 msgstr ""
@@ -1864,35 +1979,35 @@ msgstr ""
 
 #: judge/models/problem_data.py:28
 msgid "Sorted"
-msgstr ""
+msgstr "已排序"
 
 #: judge/models/problem_data.py:29
 msgid "Byte identical"
-msgstr ""
+msgstr "嚴格比對"
 
 #: judge/models/problem_data.py:30
 msgid "Line-by-line"
-msgstr ""
+msgstr "逐行比對"
 
 #: judge/models/problem_data.py:37
 msgid "data zip file"
-msgstr ""
+msgstr "zip 文件"
 
 #: judge/models/problem_data.py:39
 msgid "generator file"
-msgstr ""
+msgstr "生成器文件"
 
 #: judge/models/problem_data.py:41 judge/models/problem_data.py:92
 msgid "output prefix length"
-msgstr ""
+msgstr "輸出前綴長度"
 
 #: judge/models/problem_data.py:42 judge/models/problem_data.py:93
 msgid "output limit length"
-msgstr ""
+msgstr "輸出限制長度"
 
 #: judge/models/problem_data.py:43
 msgid "init.yml generation feedback"
-msgstr ""
+msgstr "init.yml 生成回報"
 
 #: judge/models/problem_data.py:44 judge/models/problem_data.py:94
 msgid "checker"
@@ -1908,47 +2023,47 @@ msgstr "禁用 BigInteger / BigDecimal"
 
 #: judge/models/problem_data.py:47 judge/models/problem_data.py:95
 msgid "checker arguments"
-msgstr ""
+msgstr "檢查器參數"
 
 #: judge/models/problem_data.py:48
 msgid "Checker arguments as a JSON object."
-msgstr ""
+msgstr "檢查器 JSON 參數"
 
 #: judge/models/problem_data.py:79
 msgid "problem data set"
-msgstr ""
+msgstr "題目資料集"
 
 #: judge/models/problem_data.py:81
 msgid "case position"
-msgstr ""
+msgstr "測試編號"
 
 #: judge/models/problem_data.py:82
 msgid "case type"
-msgstr ""
+msgstr "測試類型"
 
 #: judge/models/problem_data.py:83
 msgid "Normal case"
-msgstr ""
+msgstr "一般測試"
 
 #: judge/models/problem_data.py:84
 msgid "Batch start"
-msgstr ""
+msgstr "子題開始"
 
 #: judge/models/problem_data.py:85
 msgid "Batch end"
-msgstr ""
+msgstr "子題結束"
 
 #: judge/models/problem_data.py:87
 msgid "input file name"
-msgstr ""
+msgstr "輸入檔案名稱"
 
 #: judge/models/problem_data.py:88
 msgid "output file name"
-msgstr ""
+msgstr "輸出檔案名稱"
 
 #: judge/models/problem_data.py:89
 msgid "generator arguments"
-msgstr ""
+msgstr "生成器參數"
 
 #: judge/models/problem_data.py:90
 msgid "point value"
@@ -1956,15 +2071,15 @@ msgstr "分數"
 
 #: judge/models/problem_data.py:91
 msgid "case is pretest?"
-msgstr ""
+msgstr "是否為前測？"
 
 #: judge/models/problem_data.py:96
 msgid "checker arguments as a JSON object"
-msgstr ""
+msgstr "檢查器 JSON 參數"
 
 #: judge/models/problem_data.py:97
 msgid "batch dependencies"
-msgstr ""
+msgstr "子題依賴"
 
 #: judge/models/problem_data.py:98
 msgid "batch dependencies as a comma-separated list of integers"
@@ -1972,23 +2087,23 @@ msgstr ""
 
 #: judge/models/profile.py:42
 msgid "organization title"
-msgstr ""
+msgstr "組織名稱"
 
 #: judge/models/profile.py:43
 msgid "organization slug"
-msgstr ""
+msgstr "組織短名"
 
 #: judge/models/profile.py:44
 msgid "Organization name shown in URLs."
-msgstr ""
+msgstr "組織縮寫（顯示在網址）"
 
 #: judge/models/profile.py:46
 msgid "Displayed beside user name during contests."
-msgstr ""
+msgstr "競賽時顯示在使用者名稱旁"
 
 #: judge/models/profile.py:47
 msgid "organization description"
-msgstr ""
+msgstr "組織描述"
 
 #: judge/models/profile.py:48 judge/models/profile.py:112
 msgid "administrators"
@@ -1996,7 +2111,7 @@ msgstr "管理員"
 
 #: judge/models/profile.py:49
 msgid "Those who can edit this organization."
-msgstr ""
+msgstr "這些人可以編輯組織"
 
 #: judge/models/profile.py:50
 msgid "creation date"
@@ -2008,7 +2123,7 @@ msgstr ""
 
 #: judge/models/profile.py:52
 msgid "Allow joining organization."
-msgstr ""
+msgstr "允許加入組織"
 
 #: judge/models/profile.py:53
 msgid "maximum size"
@@ -2020,7 +2135,7 @@ msgstr "這個組織用戶最大數量，只適用於私人組織。"
 
 #: judge/models/profile.py:56 judge/models/profile.py:111
 msgid "Student access code."
-msgstr ""
+msgstr "學生加入代碼"
 
 #: judge/models/profile.py:60
 msgid "This image will replace the default site logo for users viewing the organization."
@@ -2047,7 +2162,7 @@ msgid "Edit all organizations"
 msgstr ""
 
 #: judge/models/profile.py:98 judge/models/profile.py:103
-#: judge/models/profile.py:161 judge/models/profile.py:381
+#: judge/models/profile.py:161 judge/models/profile.py:383
 msgid "organization"
 msgstr "組織"
 
@@ -2081,24 +2196,24 @@ msgstr ""
 
 #: judge/models/profile.py:114
 msgid "members"
-msgstr ""
+msgstr "成員"
 
 #: judge/models/profile.py:128
 #, python-format
 msgid "%(class)s in %(organization)s"
 msgstr ""
 
-#: judge/models/profile.py:142 judge/models/profile.py:389
+#: judge/models/profile.py:142 judge/models/profile.py:391
 msgid "class"
-msgstr ""
+msgstr "班級"
 
 #: judge/models/profile.py:148
 msgid "user associated"
-msgstr ""
+msgstr "關聯的使用者"
 
 #: judge/models/profile.py:149
 msgid "self-description"
-msgstr ""
+msgstr "自我介紹"
 
 #: judge/models/profile.py:150
 msgid "time zone"
@@ -2106,7 +2221,7 @@ msgstr "時區"
 
 #: judge/models/profile.py:152
 msgid "preferred language"
-msgstr ""
+msgstr "偏好的語言"
 
 #: judge/models/profile.py:157
 msgid "Ace theme"
@@ -2114,11 +2229,11 @@ msgstr ""
 
 #: judge/models/profile.py:158
 msgid "site theme"
-msgstr ""
+msgstr "網站主題"
 
 #: judge/models/profile.py:159
 msgid "last access time"
-msgstr ""
+msgstr "上次上線"
 
 #: judge/models/profile.py:160
 msgid "last IP"
@@ -2130,25 +2245,25 @@ msgstr "顯示排名"
 
 #: judge/models/profile.py:165
 msgid "Normal User"
-msgstr ""
+msgstr "普通使用者"
 
 #: judge/models/profile.py:166
 msgid "Problem Setter"
-msgstr ""
+msgstr "出題者"
 
-#: judge/models/profile.py:167 templates/base.html:221
-#: templates/comments/list.html:97 templates/contest/contest-list-tabs.html:25
+#: judge/models/profile.py:167 templates/base.html:213
+#: templates/comments/list.html:94 templates/contest/contest-list-tabs.html:24
 #: templates/contest/ranking-table.html:51
 #: templates/problem/problem-list-tabs.html:6
 #: templates/submission/info-base.html:15
 #: templates/submission/submission-list-tabs.html:15
 #: templates/ticket/message.html:18
 msgid "Admin"
-msgstr "管理員"
+msgstr "管理"
 
 #: judge/models/profile.py:168
 msgid "comment mute"
-msgstr ""
+msgstr "評論禁言"
 
 #: judge/models/profile.py:168
 msgid "Some users are at their best when silent."
@@ -2156,11 +2271,11 @@ msgstr ""
 
 #: judge/models/profile.py:170
 msgid "unlisted user"
-msgstr ""
+msgstr "未知使用者"
 
 #: judge/models/profile.py:170
 msgid "User will not be ranked."
-msgstr ""
+msgstr "該使用者不會被排名"
 
 #: judge/models/profile.py:173
 msgid "banned from voting on problem point values"
@@ -2172,7 +2287,7 @@ msgstr ""
 
 #: judge/models/profile.py:178
 msgid "user script"
-msgstr ""
+msgstr "使用者網頁腳本"
 
 #: judge/models/profile.py:179
 msgid "User-defined JavaScript for site customization."
@@ -2184,7 +2299,7 @@ msgstr "目前競賽"
 
 #: judge/models/profile.py:182
 msgid "math engine"
-msgstr ""
+msgstr "數學引擎"
 
 #: judge/models/profile.py:184
 msgid "The rendering engine used to render math."
@@ -2244,7 +2359,7 @@ msgstr ""
 
 #: judge/models/profile.py:204
 msgid "API token must be None or hexadecimal"
-msgstr ""
+msgstr "API必須是空白或者hex"
 
 #: judge/models/profile.py:205
 msgid "internal notes"
@@ -2266,80 +2381,80 @@ msgstr ""
 msgid "Name displayed in place of username."
 msgstr ""
 
-#: judge/models/profile.py:335
+#: judge/models/profile.py:336
 msgid "Shows in-progress development stuff"
 msgstr ""
 
-#: judge/models/profile.py:336
+#: judge/models/profile.py:337
 msgid "Edit TOTP settings"
 msgstr ""
 
-#: judge/models/profile.py:338
+#: judge/models/profile.py:340
 msgid "user profile"
 msgstr "使用者個人檔案"
 
-#: judge/models/profile.py:339
+#: judge/models/profile.py:341
 msgid "user profiles"
 msgstr "使用者個人檔案"
 
-#: judge/models/profile.py:351
+#: judge/models/profile.py:353
 msgid "device name"
 msgstr "裝置名稱"
 
-#: judge/models/profile.py:352
+#: judge/models/profile.py:354
 msgid "credential ID"
 msgstr ""
 
-#: judge/models/profile.py:353
+#: judge/models/profile.py:355
 msgid "public key"
 msgstr ""
 
-#: judge/models/profile.py:354
+#: judge/models/profile.py:356
 msgid "sign counter"
 msgstr ""
 
-#: judge/models/profile.py:372
+#: judge/models/profile.py:374
 #, python-format
 msgid "WebAuthn credential: %(name)s"
 msgstr ""
 
-#: judge/models/profile.py:375
+#: judge/models/profile.py:377
 msgid "WebAuthn credential"
 msgstr ""
 
-#: judge/models/profile.py:376
+#: judge/models/profile.py:378
 msgid "WebAuthn credentials"
 msgstr ""
 
-#: judge/models/profile.py:383
+#: judge/models/profile.py:385
 msgid "request time"
 msgstr ""
 
-#: judge/models/profile.py:384
+#: judge/models/profile.py:386
 msgid "state"
 msgstr "狀態"
 
-#: judge/models/profile.py:385 templates/organization/requests/tabs.html:4
+#: judge/models/profile.py:387 templates/organization/requests/tabs.html:4
 msgid "Pending"
 msgstr "待確認"
 
-#: judge/models/profile.py:386 templates/organization/requests/tabs.html:10
+#: judge/models/profile.py:388 templates/organization/requests/tabs.html:10
 msgid "Approved"
 msgstr "已批准"
 
-#: judge/models/profile.py:387 templates/organization/requests/tabs.html:13
+#: judge/models/profile.py:389 templates/organization/requests/tabs.html:13
 msgid "Rejected"
 msgstr "已拒絕"
 
-#: judge/models/profile.py:390
+#: judge/models/profile.py:392
 msgid "reason"
 msgstr "原因"
 
-#: judge/models/profile.py:399
+#: judge/models/profile.py:401
 msgid "organization join request"
 msgstr ""
 
-#: judge/models/profile.py:400
+#: judge/models/profile.py:402
 msgid "organization join requests"
 msgstr ""
 
@@ -2520,7 +2635,7 @@ msgid "judge"
 msgstr "裁判服務器"
 
 #: judge/models/submission.py:22 judge/models/submission.py:50
-#: judge/utils/problems.py:66
+#: judge/utils/problems.py:67
 msgid "Accepted"
 msgstr "接受"
 
@@ -2549,7 +2664,7 @@ msgid "Runtime Error"
 msgstr "執行錯誤"
 
 #: judge/models/submission.py:29 judge/models/submission.py:44
-#: judge/models/submission.py:58 judge/utils/problems.py:68
+#: judge/models/submission.py:58 judge/utils/problems.py:69
 msgid "Compile Error"
 msgstr "編譯錯誤"
 
@@ -2590,15 +2705,15 @@ msgstr ""
 msgid "submission time"
 msgstr "提交時間"
 
-#: judge/models/submission.py:70 judge/models/submission.py:282
+#: judge/models/submission.py:70 judge/models/submission.py:290
 msgid "execution time"
 msgstr "執行時間"
 
-#: judge/models/submission.py:71 judge/models/submission.py:283
+#: judge/models/submission.py:71 judge/models/submission.py:291
 msgid "memory usage"
 msgstr "記憶體使用量"
 
-#: judge/models/submission.py:72 judge/models/submission.py:284
+#: judge/models/submission.py:72 judge/models/submission.py:292
 msgid "points granted"
 msgstr "獲得分數"
 
@@ -2650,97 +2765,105 @@ msgstr ""
 msgid "submission lock"
 msgstr ""
 
-#: judge/models/submission.py:198
+#: judge/models/submission.py:91
+msgid "is archived"
+msgstr ""
+
+#: judge/models/submission.py:205
 #, python-format
 msgid "Submission %(id)d of %(problem)s by %(user)s"
 msgstr ""
 
-#: judge/models/submission.py:223
+#: judge/models/submission.py:230
 msgid "Abort any submission"
 msgstr ""
 
-#: judge/models/submission.py:224
+#: judge/models/submission.py:231
 msgid "Rejudge the submission"
 msgstr "重新評測這筆提交紀錄"
 
-#: judge/models/submission.py:225
+#: judge/models/submission.py:232
 msgid "Rejudge a lot of submissions"
 msgstr ""
 
-#: judge/models/submission.py:226
+#: judge/models/submission.py:233
 msgid "Submit without limit"
 msgstr ""
 
-#: judge/models/submission.py:227
+#: judge/models/submission.py:234
 msgid "View all submission"
 msgstr "檢視所有提交紀錄"
 
-#: judge/models/submission.py:228
+#: judge/models/submission.py:235
 msgid "Resubmit others' submission"
 msgstr "重新提交他人的提交紀錄"
 
-#: judge/models/submission.py:229
+#: judge/models/submission.py:236
 msgid "Change lock status of submission"
 msgstr ""
 
-#: judge/models/submission.py:232
+#: judge/models/submission.py:237
+msgid "Archive any submission"
+msgstr ""
+
+#: judge/models/submission.py:240
 msgid "submissions"
 msgstr "提交紀錄"
 
-#: judge/models/submission.py:262 judge/models/submission.py:278
+#: judge/models/submission.py:270 judge/models/submission.py:286
 msgid "associated submission"
 msgstr ""
 
-#: judge/models/submission.py:264
+#: judge/models/submission.py:272
 msgid "source code"
 msgstr "源碼"
 
-#: judge/models/submission.py:267
+#: judge/models/submission.py:275
 #, python-format
 msgid "Source of %(submission)s"
 msgstr ""
 
-#: judge/models/submission.py:270
+#: judge/models/submission.py:278
 msgid "submission source"
 msgstr ""
 
-#: judge/models/submission.py:271
+#: judge/models/submission.py:279
 msgid "submission sources"
 msgstr ""
 
-#: judge/models/submission.py:280
+#: judge/models/submission.py:288
 msgid "test case ID"
 msgstr ""
 
-#: judge/models/submission.py:281
+#: judge/models/submission.py:289
 msgid "status flag"
 msgstr ""
 
-#: judge/models/submission.py:285
+#: judge/models/submission.py:293
 msgid "points possible"
 msgstr ""
 
-#: judge/models/submission.py:286
+#: judge/models/submission.py:294
 msgid "batch number"
 msgstr ""
 
-#: judge/models/submission.py:287
+#: judge/models/submission.py:295
 msgid "judging feedback"
 msgstr ""
 
-#: judge/models/submission.py:288
+#: judge/models/submission.py:296
 msgid "extended judging feedback"
 msgstr ""
 
-#: judge/models/submission.py:289
+#: judge/models/submission.py:297
 msgid "program output"
 msgstr ""
 
-#: judge/models/submission.py:303
+#: judge/models/submission.py:311
 msgid "submission test case"
 msgstr ""
 
-#: judge/models/submission.py:304
+#: judge/models/submission.py:312
 msgid "submission test cases"
 msgstr ""
 
@@ -2804,31 +2927,31 @@ msgstr ""
 msgid "ticket messages"
 msgstr ""
 
-#: judge/ratings.py:194
+#: judge/ratings.py:199
 msgid "Newbie"
 msgstr ""
 
-#: judge/ratings.py:195
+#: judge/ratings.py:200
 msgid "Amateur"
 msgstr ""
 
-#: judge/ratings.py:196
+#: judge/ratings.py:201
 msgid "Expert"
 msgstr ""
 
-#: judge/ratings.py:197
+#: judge/ratings.py:202
 msgid "Candidate Master"
 msgstr ""
 
-#: judge/ratings.py:198
+#: judge/ratings.py:203
 msgid "Master"
 msgstr ""
 
-#: judge/ratings.py:199
+#: judge/ratings.py:204
 msgid "Grandmaster"
 msgstr ""
 
-#: judge/ratings.py:200
+#: judge/ratings.py:205
 msgid "Target"
 msgstr ""
 
@@ -2840,11 +2963,11 @@ msgstr ""
 msgid "Running MOSS"
 msgstr ""
 
-#: judge/tasks/submission.py:47
+#: judge/tasks/submission.py:52
 msgid "Modifying submissions"
 msgstr ""
 
-#: judge/tasks/submission.py:60
+#: judge/tasks/submission.py:65
 msgid "Recalculating user points"
 msgstr ""
 
@@ -2921,15 +3044,15 @@ msgstr ""
 msgid "How did you corrupt the generator path?"
 msgstr ""
 
-#: judge/utils/problems.py:67
+#: judge/utils/problems.py:68
 msgid "Wrong"
 msgstr "錯誤"
 
-#: judge/utils/problems.py:69
+#: judge/utils/problems.py:70
 msgid "Timeout"
 msgstr "超時"
 
-#: judge/utils/problems.py:70
+#: judge/utils/problems.py:71
 msgid "Error"
 msgstr "出錯"
 
@@ -2939,7 +3062,7 @@ msgstr "這個密碼太常見了。"
 
 #: judge/utils/pwned.py:112
 msgid "Your password can't be a commonly used password."
-msgstr "你的密碼不能太常見"
+msgstr "你的密碼不能太常見。"
 
 #: judge/utils/timedelta.py:49
 msgctxt "time format with day"
@@ -2974,153 +3097,153 @@ msgstr "%h:%m"
 msgid "Page %d of Posts"
 msgstr ""
 
-#: judge/views/comment.py:28
+#: judge/views/comment.py:29
 msgid "Messing around, are we?"
 msgstr ""
 
-#: judge/views/comment.py:37
+#: judge/views/comment.py:38
 msgid "You must solve at least one problem before you can vote."
 msgstr "您必須解開至少一道問題才可以投票。"
 
-#: judge/views/comment.py:51
+#: judge/views/comment.py:52
 msgid "Comment not found."
 msgstr ""
 
-#: judge/views/comment.py:54
+#: judge/views/comment.py:55
 msgid "You cannot vote on your own comments."
 msgstr ""
 
-#: judge/views/comment.py:72
+#: judge/views/comment.py:73
 msgid "You already voted."
 msgstr "你已經投過票了。"
 
-#: judge/views/comment.py:135 judge/views/organization.py:386
+#: judge/views/comment.py:141 judge/views/organization.py:389
 msgid "Edited from site"
 msgstr ""
 
-#: judge/views/comment.py:160
+#: judge/views/comment.py:166
 msgid "Editing comment"
 msgstr ""
 
-#: judge/views/contests.py:58 judge/views/contests.py:248
-#: judge/views/contests.py:251 judge/views/contests.py:458
+#: judge/views/contests.py:59 judge/views/contests.py:256
+#: judge/views/contests.py:259 judge/views/contests.py:475
 msgid "No such contest"
 msgstr ""
 
-#: judge/views/contests.py:59 judge/views/contests.py:249
+#: judge/views/contests.py:60 judge/views/contests.py:257
 #, python-format
 msgid "Could not find a contest with the key \"%s\"."
 msgstr ""
 
-#: judge/views/contests.py:72
+#: judge/views/contests.py:73
 msgid "Contests"
 msgstr "競賽"
 
-#: judge/views/contests.py:252
+#: judge/views/contests.py:260
 msgid "Could not find such contest."
 msgstr ""
 
-#: judge/views/contests.py:255
+#: judge/views/contests.py:263
 #, python-format
 msgid "Access to contest \"%s\" denied"
 msgstr ""
 
-#: judge/views/contests.py:302
+#: judge/views/contests.py:318
 msgid "Clone Contest"
 msgstr "複製競賽"
 
-#: judge/views/contests.py:336
+#: judge/views/contests.py:352
 #, python-format
 msgid "Cloned contest from %s"
 msgstr ""
 
-#: judge/views/contests.py:372
+#: judge/views/contests.py:388
 msgid "Contest not ongoing"
 msgstr ""
 
-#: judge/views/contests.py:373
+#: judge/views/contests.py:389
 #, python-format
 msgid "\"%s\" is not currently ongoing."
 msgstr ""
 
-#: judge/views/contests.py:378
+#: judge/views/contests.py:394
 msgid "Banned from joining"
 msgstr ""
 
-#: judge/views/contests.py:379
+#: judge/views/contests.py:395
 msgid "You have been declared persona non grata for this contest. You are permanently barred from joining this contest."
 msgstr "您在該競賽不受歡迎。您被永久禁止參加該競賽。"
 
-#: judge/views/contests.py:409
+#: judge/views/contests.py:425
 msgid "Cannot enter"
 msgstr ""
 
-#: judge/views/contests.py:410
+#: judge/views/contests.py:426
 msgid "You are not able to join this contest."
 msgstr ""
 
-#: judge/views/contests.py:448
+#: judge/views/contests.py:465
 #, python-format
 msgid "Enter access code for \"%s\""
 msgstr ""
 
-#: judge/views/contests.py:459
+#: judge/views/contests.py:476
 #, python-format
 msgid "You are not in contest \"%s\"."
 msgstr ""
 
-#: judge/views/contests.py:517
+#: judge/views/contests.py:534
 #, python-format
 msgid "Contests in %(month)s"
 msgstr ""
 
-#: judge/views/contests.py:517
+#: judge/views/contests.py:534
 msgid "F Y"
 msgstr "Y年n月"
 
-#: judge/views/contests.py:575
+#: judge/views/contests.py:592
 #, python-format
 msgid "%s Statistics"
 msgstr ""
 
-#: judge/views/contests.py:750
+#: judge/views/contests.py:765
 #, python-format
 msgid "%s Rankings"
 msgstr ""
 
-#: judge/views/contests.py:758
+#: judge/views/contests.py:773
 msgid "???"
 msgstr "？？？"
 
-#: judge/views/contests.py:774
+#: judge/views/contests.py:789
 #, python-format
 msgid "Your participation in %(contest)s"
 msgstr ""
 
-#: judge/views/contests.py:775
+#: judge/views/contests.py:790
 #, python-format
 msgid "%(user)s's participation in %(contest)s"
 msgstr ""
 
-#: judge/views/contests.py:784
+#: judge/views/contests.py:799
 msgid "Live"
 msgstr "實時"
 
-#: judge/views/contests.py:796 templates/contest/contest-tabs.html:13
+#: judge/views/contests.py:811 templates/contest/contest-tabs.html:13
 msgid "Participation"
 msgstr ""
 
-#: judge/views/contests.py:840
+#: judge/views/contests.py:855
 #, python-format
 msgid "%s MOSS Results"
 msgstr ""
 
-#: judge/views/contests.py:867
+#: judge/views/contests.py:882
 #, python-format
 msgid "Running MOSS for %s..."
 msgstr ""
 
-#: judge/views/contests.py:890
+#: judge/views/contests.py:905
 #, python-format
 msgid "Contest tag: %s"
 msgstr ""
@@ -3194,95 +3317,95 @@ msgstr ""
 msgid "You are not in \"%s\"."
 msgstr ""
 
-#: judge/views/organization.py:216 judge/views/organization.py:478
+#: judge/views/organization.py:219 judge/views/organization.py:481
 #, python-format
 msgid "Can't request to join %s"
 msgstr ""
 
-#: judge/views/organization.py:217 judge/views/organization.py:479
+#: judge/views/organization.py:220 judge/views/organization.py:482
 #, python-format
 msgid "You already have a pending request to join %s."
 msgstr "您已有一個待處理加入 %s 的請求。"
 
-#: judge/views/organization.py:230
+#: judge/views/organization.py:233
 #, python-format
 msgid "Request to join %s"
 msgstr ""
 
-#: judge/views/organization.py:249
+#: judge/views/organization.py:252
 msgid "Join request detail"
 msgstr ""
 
-#: judge/views/organization.py:290
+#: judge/views/organization.py:293
 #, python-format
 msgid "Managing join requests for %s"
 msgstr ""
 
-#: judge/views/organization.py:322
+#: judge/views/organization.py:325
 #, python-format
 msgid "Your organization can only receive %d more member."
 msgid_plural "Your organization can only receive %d more members."
 msgstr[0] "你的組織只能再接受%d個用戶。"
 
-#: judge/views/organization.py:324
+#: judge/views/organization.py:327
 #, python-format
 msgid "You cannot approve %d user."
 msgid_plural "You cannot approve %d users."
 msgstr[0] "無法接受%d個用戶。"
 
-#: judge/views/organization.py:339
+#: judge/views/organization.py:342
 #, python-format
 msgid "Approved %d user."
 msgid_plural "Approved %d users."
 msgstr[0] ""
 
-#: judge/views/organization.py:340
+#: judge/views/organization.py:343
 #, python-format
 msgid "Rejected %d user."
 msgid_plural "Rejected %d users."
 msgstr[0] ""
 
-#: judge/views/organization.py:370
+#: judge/views/organization.py:373
 #, python-format
 msgid "Editing %s"
 msgstr ""
 
-#: judge/views/organization.py:394 judge/views/organization.py:402
+#: judge/views/organization.py:397 judge/views/organization.py:405
 msgid "Can't edit organization"
 msgstr ""
 
-#: judge/views/organization.py:395
+#: judge/views/organization.py:398
 msgid "You are not allowed to edit this organization."
 msgstr ""
 
-#: judge/views/organization.py:403
+#: judge/views/organization.py:406
 msgid "You are not allowed to kick people from this organization."
 msgstr ""
 
-#: judge/views/organization.py:408 judge/views/organization.py:412
+#: judge/views/organization.py:411 judge/views/organization.py:415
 msgid "Can't kick user"
 msgstr ""
 
-#: judge/views/organization.py:409
+#: judge/views/organization.py:412
 msgid "The user you are trying to kick does not exist!"
 msgstr ""
 
-#: judge/views/organization.py:413
+#: judge/views/organization.py:416
 #, python-format
 msgid "The user you are trying to kick is not in organization: %s"
 msgstr ""
 
-#: judge/views/organization.py:450
+#: judge/views/organization.py:453
 #, python-brace-format
 msgid "Class {name} in {organization}"
 msgstr ""
 
-#: judge/views/organization.py:456
+#: judge/views/organization.py:459
 #, python-brace-format
 msgid "Class {name} - {organization}"
 msgstr ""
 
-#: judge/views/organization.py:484
+#: judge/views/organization.py:487
 #, python-brace-format
 msgid "Request to join {name} in {organization}"
 msgstr ""
@@ -3322,40 +3445,40 @@ msgstr ""
 msgid "success"
 msgstr "成功"
 
-#: judge/views/problem.py:650 judge/views/problem.py:658
+#: judge/views/problem.py:661 judge/views/problem.py:669
 #, python-format
 msgid "Submit to %s"
 msgstr ""
 
-#: judge/views/problem.py:703
+#: judge/views/problem.py:718
 msgid "You submitted too many submissions."
 msgstr ""
 
-#: judge/views/problem.py:707
+#: judge/views/problem.py:722
 msgid "Banned from submitting"
 msgstr ""
 
-#: judge/views/problem.py:708
+#: judge/views/problem.py:723
 msgid "You have been declared persona non grata for this problem. You are permanently barred from submitting to this problem."
 msgstr "您在該題目不受歡迎。您被永久禁止為該題目提交解決程序。"
 
-#: judge/views/problem.py:712
+#: judge/views/problem.py:727
 msgid "Too many submissions"
 msgstr ""
 
-#: judge/views/problem.py:713
+#: judge/views/problem.py:728
 msgid "You have exceeded the submission limit for this problem."
 msgstr ""
 
-#: judge/views/problem.py:763
+#: judge/views/problem.py:780
 msgid "Do you want me to ban you?"
 msgstr ""
 
-#: judge/views/problem.py:781
+#: judge/views/problem.py:784
 msgid "Clone Problem"
 msgstr "複製題目"
 
-#: judge/views/problem.py:808
+#: judge/views/problem.py:815
 #, python-format
 msgid "Cloned problem from %s"
 msgstr "從%s複製的題目"
@@ -3405,17 +3528,17 @@ msgstr ""
 msgid "Managing submissions for %s"
 msgstr ""
 
-#: judge/views/problem_manage.py:96
+#: judge/views/problem_manage.py:98
 #, python-format
 msgid "Rejudging selected submissions for %s..."
 msgstr ""
 
-#: judge/views/problem_manage.py:111
+#: judge/views/problem_manage.py:114
 #, python-format
 msgid "Rescoring all submissions for %s..."
 msgstr "正在重新評分%s的所有提交紀錄..."
 
-#: judge/views/problem_manage.py:120
+#: judge/views/problem_manage.py:123
 #, python-format
 msgid "Successfully scheduled %d submission for rejudging."
 msgid_plural "Successfully scheduled %d submissions for rejudging."
@@ -3440,7 +3563,7 @@ msgstr ""
 msgid "A username must contain letters, numbers, or underscores."
 msgstr ""
 
-#: judge/views/register.py:25 templates/registration/registration_form.html:173
+#: judge/views/register.py:25 templates/registration/registration_form.html:69
 msgid "Timezone"
 msgstr "時區"
 
@@ -3450,7 +3573,7 @@ msgstr "偏好的語言"
 
 #: judge/views/register.py:34
 msgid "Subscribe to newsletter?"
-msgstr "訂閱電子報?"
+msgstr "訂閱電子報？"
 
 #: judge/views/register.py:41
 #, python-format
@@ -3477,127 +3600,131 @@ msgstr "其它"
 msgid "Language statistics"
 msgstr "語言統計數據"
 
-#: judge/views/status.py:23 templates/submission/list.html:310
+#: judge/views/status.py:24 templates/submission/list.html:276
 msgid "Status"
 msgstr "狀態"
 
-#: judge/views/status.py:108
+#: judge/views/status.py:109
 msgid "Version"
 msgstr "版本"
 
-#: judge/views/submission.py:71
+#: judge/views/submission.py:73
 #, python-format
 msgid "Permission denied. Solve %(problem)s in order to view it."
 msgstr "存取遭拒，解決%(problem)s以查看。"
 
-#: judge/views/submission.py:76 judge/views/submission.py:78
+#: judge/views/submission.py:78 judge/views/submission.py:80
 msgid "Can't access submission"
 msgstr "無法存取提交紀錄"
 
-#: judge/views/submission.py:78
+#: judge/views/submission.py:80
 msgid "Permission denied."
 msgstr "存取遭拒。"
 
-#: judge/views/submission.py:82 judge/views/submission.py:89
+#: judge/views/submission.py:84 judge/views/submission.py:91
 #, python-format
 msgid "Submission of %(problem)s by %(user)s"
 msgstr "%(user)s 在 %(problem)s 的提交"
 
-#: judge/views/submission.py:233 judge/views/submission.py:234
-#: templates/problem/problem.html:132
+#: judge/views/submission.py:235 judge/views/submission.py:236
+#: templates/problem/problem.html:90
 msgid "All submissions"
 msgstr "全部的提交紀錄"
 
-#: judge/views/submission.py:400 judge/views/submission.py:405
+#: judge/views/submission.py:407 judge/views/submission.py:412
 msgid "All my submissions"
 msgstr "我的提交紀錄"
 
-#: judge/views/submission.py:401 judge/views/submission.py:406
+#: judge/views/submission.py:408 judge/views/submission.py:413
 #, python-format
 msgid "All submissions by %s"
 msgstr "%s 的提交"
 
-#: judge/views/submission.py:434 judge/views/submission.py:437
+#: judge/views/submission.py:441 judge/views/submission.py:444
 #, python-format
 msgid "All submissions for %s"
 msgstr "%s的所有提交紀錄"
 
-#: judge/views/submission.py:498 judge/views/submission.py:505
+#: judge/views/submission.py:505 judge/views/submission.py:512
 #, python-format
 msgid "My submissions for %(problem)s"
 msgstr "我在%(problem)s的提交紀錄"
 
-#: judge/views/submission.py:499 judge/views/submission.py:509
+#: judge/views/submission.py:506 judge/views/submission.py:516
 #, python-format
 msgid "%(user)s's submissions for %(problem)s"
 msgstr "%(user)s在%(problem)s的提交紀錄"
 
-#: judge/views/submission.py:609 judge/views/submission.py:624
+#: judge/views/submission.py:616 judge/views/submission.py:631
 #, python-format
 msgid "My submissions in %(contest)s"
 msgstr "我在%(contest)s的提交紀錄"
 
-#: judge/views/submission.py:610 judge/views/submission.py:628
+#: judge/views/submission.py:617 judge/views/submission.py:635
 #, python-format
 msgid "%(user)s's submissions in %(contest)s"
 msgstr "%(user)s在%(contest)s的提交紀錄"
 
-#: judge/views/submission.py:646 judge/views/submission.py:664
+#: judge/views/submission.py:653 judge/views/submission.py:671
 #, python-brace-format
 msgid "{user}'s submissions for {problem} in {contest}"
 msgstr "{contest} 中 {user} 在 {problem} 的提交歷史"
 
-#: judge/views/submission.py:651 judge/views/submission.py:672
+#: judge/views/submission.py:658 judge/views/submission.py:679
 #, python-brace-format
 msgid "{user}'s submissions for problem {number} in {contest}"
 msgstr "{user} 對 {contest} 第 {number} 題提交的程序"
 
-#: judge/views/ticket.py:33 judge/views/ticket.py:39
+#: judge/views/ticket.py:29
+msgid "Please click on \"Preview\" before creating your ticket."
+msgstr ""
+
+#: judge/views/ticket.py:30 templates/organization/new.html:10
+msgid "Create"
+msgstr "創建"
+
+#: judge/views/ticket.py:36 judge/views/ticket.py:42
 msgid "Ticket title"
 msgstr ""
 
-#: judge/views/ticket.py:40
-msgid "Issue description"
-msgstr ""
-
-#: judge/views/ticket.py:48
+#: judge/views/ticket.py:50
 msgid "You must solve at least one problem before you can create a ticket."
 msgstr "您必須解開至少一道問題才可以新增工單。"
 
-#: judge/views/ticket.py:91 judge/views/ticket.py:94
+#: judge/views/ticket.py:95 judge/views/ticket.py:98
 #, python-format
 msgid "New ticket for %s"
 msgstr ""
 
-#: judge/views/ticket.py:148
+#: judge/views/ticket.py:152
 #, python-format
 msgid "%(title)s - Ticket %(id)d"
 msgstr ""
 
-#: judge/views/ticket.py:255
+#: judge/views/ticket.py:259
 #, python-format
 msgid "Tickets - Page %(number)d of %(total)d"
 msgstr ""
 
-#: judge/views/ticket.py:307
+#: judge/views/ticket.py:311
 #, python-format
 msgid "New Ticket: %s"
 msgstr ""
 
-#: judge/views/ticket.py:308
+#: judge/views/ticket.py:312
 #, python-format
 msgid "#%(id)d, assigned to: %(users)s"
 msgstr ""
 
-#: judge/views/ticket.py:310
+#: judge/views/ticket.py:314
 msgid ", "
 msgstr "、"
 
-#: judge/views/ticket.py:310
+#: judge/views/ticket.py:314
 msgid "no one"
 msgstr "沒人"
 
-#: judge/views/ticket.py:330
+#: judge/views/ticket.py:334
 #, python-format
 msgid "New Ticket Message For: %s"
 msgstr ""
@@ -3616,7 +3743,7 @@ msgstr "停用兩步驟驗證"
 
 #: judge/views/two_factor.py:167
 msgid "Invalid WebAuthn response"
-msgstr "WebAuthn 回應無效。"
+msgstr "WebAuthn 回應無效"
 
 #: judge/views/two_factor.py:170
 msgid "Invalid name"
@@ -3632,12 +3759,12 @@ msgstr "使用兩步驟驗證"
 
 #: judge/views/user.py:83
 msgid "No such user"
-msgstr "此用戶不存在。"
+msgstr "此用戶不存在"
 
 #: judge/views/user.py:83
 #, python-format
 msgid "No user handle \"%s\"."
-msgstr "無此用戶\"%s\""
+msgstr "無此用戶“%s”。"
 
 #: judge/views/user.py:87
 msgid "My account"
@@ -3660,7 +3787,7 @@ msgstr ""
 msgid "Preparing your data..."
 msgstr "正在準備中……"
 
-#: judge/views/user.py:304 templates/user/edit-profile.html:349
+#: judge/views/user.py:304 templates/user/edit-profile.html:264
 msgid "Download your data"
 msgstr "下載資料"
 
@@ -3673,7 +3800,7 @@ msgid "Updated on site"
 msgstr "更新到網站"
 
 #: judge/views/user.py:392 templates/admin/auth/user/change_form.html:14
-#: templates/admin/auth/user/change_form.html:17 templates/base.html:223
+#: templates/admin/auth/user/change_form.html:17 templates/base.html:215
 #: templates/user/user-tabs.html:16
 msgid "Edit profile"
 msgstr "編輯個人資料"
@@ -3702,7 +3829,7 @@ msgstr "您已成功登出。"
 msgid "You have sent too many password reset requests. Please try again later."
 msgstr "您發送了太多密碼重設請求。請稍後再試。"
 
-#: judge/views/user.py:521 templates/user/edit-profile.html:343
+#: judge/views/user.py:521 templates/user/edit-profile.html:258
 msgid "Change your email"
 msgstr "更改你的電子信箱"
 
@@ -3720,12 +3847,12 @@ msgid "You have sent too many email change requests. Please try again later."
 msgstr "您發送了太多電子信箱更改請求。請稍後再試。"
 
 #: judge/views/user.py:598
-msgid "Invalid activation key. Please try again."
-msgstr ""
+msgid "This request has expired. Please try again."
+msgstr "該請求已過期，請重試。"
 
 #: judge/views/user.py:600
-msgid "This request has expired. Please try again."
-msgstr "該請求已過期，請重試"
+msgid "Invalid activation key. Please try again."
+msgstr ""
 
 #: judge/views/user.py:603
 msgid "Please try again while logged in to the account this email change was originally requested from."
@@ -3738,7 +3865,7 @@ msgstr "您最初請求的電子郵件已被其他使用者註冊。請使用新
 #: judge/views/user.py:616
 #, python-format
 msgid "Changed email address from %s to %s"
-msgstr "您的帳號電子郵件已從%s變更為 %s。"
+msgstr "您的帳號電子郵件已從%s變更為%s"
 
 #: judge/views/user.py:623
 msgid "Email change failed"
@@ -3753,12 +3880,138 @@ msgstr "電子郵件修改成功"
 msgid "The email attached to your account has been changed to %s."
 msgstr "您帳戶綁定的電子郵件已變更為 %s。"
 
+#: martor/templates/martor/editor.html:5
+msgid "Editor"
+msgstr ""
+
+#: martor/templates/martor/editor.html:6
+msgid "Preview"
+msgstr ""
+
+#: martor/templates/martor/editor.html:11
+msgid "Uploading... please wait..."
+msgstr ""
+
+#: martor/templates/martor/editor.html:17
+msgid "Nothing to preview"
+msgstr ""
+
+#: martor/templates/martor/guide.html:4
+msgid "Markdown Guide"
+msgstr ""
+
+#: martor/templates/martor/guide.html:5
+#, python-format
+msgid "This site is powered by Markdown. For full documentation, <a href=\"%(doc_url)s\" target=\"_blank\">click here</a>."
+msgstr ""
+
+#: martor/templates/martor/guide.html:9 martor/templates/martor/toolbar.html:26
+msgid "Code"
+msgstr ""
+
+#: martor/templates/martor/guide.html:10
+msgid "Or"
+msgstr ""
+
+#: martor/templates/martor/guide.html:13
+msgid "... to Get"
+msgstr ""
+
+#: martor/templates/martor/toolbar.html:4
+msgid "Bold"
+msgstr ""
+
+#: martor/templates/martor/toolbar.html:7
+msgid "Italic"
+msgstr ""
+
+#: martor/templates/martor/toolbar.html:10
+msgid "Horizontal Line"
+msgstr ""
+
+#: martor/templates/martor/toolbar.html:13
+#: martor/templates/martor/toolbar.html:16
+#: martor/templates/martor/toolbar.html:17
+#: martor/templates/martor/toolbar.html:18
+msgid "Heading"
+msgstr ""
+
+#: martor/templates/martor/toolbar.html:22
+msgid "Pre or Code"
+msgstr ""
+
+#: martor/templates/martor/toolbar.html:25
+msgid "Pre"
+msgstr ""
+
+#: martor/templates/martor/toolbar.html:30
+msgid "Math"
+msgstr ""
+
+#: martor/templates/martor/toolbar.html:33
+msgid "Inline Math"
+msgstr ""
+
+#: martor/templates/martor/toolbar.html:34
+msgid "Display Math"
+msgstr ""
+
+#: martor/templates/martor/toolbar.html:35
+msgid "LaTeX"
+msgstr ""
+
+#: martor/templates/martor/toolbar.html:39
+msgid "Quote"
+msgstr ""
+
+#: martor/templates/martor/toolbar.html:42
+msgid "Unordered List"
+msgstr ""
+
+#: martor/templates/martor/toolbar.html:45
+msgid "Ordered List"
+msgstr ""
+
+#: martor/templates/martor/toolbar.html:49
+msgid "URL/Link"
+msgstr ""
+
+#: martor/templates/martor/toolbar.html:52
+msgid "Insert Image Link"
+msgstr ""
+
+#: martor/templates/martor/toolbar.html:56
+#: martor/templates/martor/toolbar.html:58
+msgid "Upload an Image"
+msgstr ""
+
+#: martor/templates/martor/toolbar.html:61
+msgid "Direct Mention a User"
+msgstr ""
+
+#: martor/templates/martor/toolbar.html:65
+msgid "Full Screen"
+msgstr ""
+
+#: martor/templates/martor/toolbar.html:68
+msgid "Markdown Guide (Help)"
+msgstr ""
+
+#: martor/views.py:48
+#, python-format
+msgid "No users registered as `%(username)s` or user is unactived."
+msgstr ""
+
+#: martor/views.py:54
+msgid "Validation Failed for field `username`"
+msgstr ""
+
 #: templates/admin/judge/contest/change_form.html:9
 msgid "Are you sure you want to rejudge ALL the submissions?"
 msgstr "您確定您要重新評分所有提交？"
 
-#: templates/admin/judge/contest/change_form.html:17
-#: templates/admin/judge/contest/change_form.html:20
+#: templates/admin/judge/contest/change_form.html:21
+#: templates/admin/judge/contest/change_form.html:24
 msgid "Rate"
 msgstr "評分"
 
@@ -3778,13 +4031,13 @@ msgstr "終止"
 
 #: templates/admin/judge/judge/change_form.html:27
 #: templates/admin/judge/judge/change_form.html:30
-#: templates/user/edit-profile.html:377 templates/user/edit-profile.html:380
+#: templates/user/edit-profile.html:292 templates/user/edit-profile.html:295
 msgid "Disable"
-msgstr "禁用"
+msgstr "停用"
 
 #: templates/admin/judge/judge/change_form.html:33
 #: templates/admin/judge/judge/change_form.html:36
-#: templates/user/edit-profile.html:408
+#: templates/user/edit-profile.html:323
 msgid "Enable"
 msgstr "啟用"
 
@@ -3792,7 +4045,7 @@ msgstr "啟用"
 #: templates/admin/judge/problem/change_form.html:18
 #: templates/user/user-base.html:37
 msgid "View submissions"
-msgstr "檢視提交內容 "
+msgstr "檢視提交內容"
 
 #: templates/admin/judge/problem/change_form.html:20
 #: templates/admin/judge/problem/change_form.html:23
@@ -3804,236 +4057,242 @@ msgstr "查看題目投票"
 msgid "Edit user"
 msgstr "編輯使用者"
 
-#: templates/base.html:216
+#: templates/base.html:208
 #, python-format
 msgid "Hello, %(username)s."
-msgstr "你好%(username)s"
+msgstr "你好%(username)s。"
 
-#: templates/base.html:225
+#: templates/base.html:217
 msgid "Stop impersonating"
 msgstr "停止模擬"
 
-#: templates/base.html:230
+#: templates/base.html:222
 msgid "Log out"
 msgstr "登出"
 
-#: templates/base.html:239
+#: templates/base.html:231
 #: templates/registration/password_reset_complete.html:4
 msgid "Log in"
 msgstr "登入"
 
-#: templates/base.html:240 templates/registration/registration_form.html:177
+#: templates/base.html:233 templates/registration/registration_form.html:73
 msgid "or"
 msgstr "或"
 
-#: templates/base.html:241
+#: templates/base.html:234
 msgid "Sign up"
 msgstr "註冊"
 
-#: templates/base.html:253
+#: templates/base.html:248
 msgid "spectating"
 msgstr "觀賽模式"
 
-#: templates/base.html:266
+#: templates/base.html:262
 msgid "This site works best with JavaScript enabled."
 msgstr "請啟用 JavaScript 以獲得最佳瀏覽體驗。"
 
-#: templates/base.html:293
+#: templates/base.html:287
 msgid "proudly powered by **DMOJ**"
 msgstr ""
 
-#: templates/blog/content.html:13 templates/comments/list.html:89
-#: templates/comments/list.html:105 templates/contest/contest-tabs.html:23
+#: templates/blog/content.html:13 templates/comments/list.html:86
+#: templates/comments/list.html:98 templates/contest/contest-tabs.html:23
 #: templates/contest/tag-title.html:9 templates/flatpages/admin_link.html:3
-#: templates/license.html:10 templates/problem/data.html:434
-#: templates/problem/data.html:440 templates/problem/editorial.html:14
-#: templates/user/edit-profile.html:382
+#: templates/license.html:10 templates/problem/data.html:453
+#: templates/problem/data.html:459 templates/problem/editorial.html:14
+#: templates/user/edit-profile.html:297
 msgid "Edit"
 msgstr "編輯"
 
-#: templates/blog/content.html:27
+#: templates/blog/content.html:29
 #, python-format
 msgid "posted on %(time)s"
 msgstr "於%(time)s發布"
 
-#: templates/blog/list.html:45
+#: templates/blog/list.html:48
 msgid "Blog"
 msgstr "部落格"
 
-#: templates/blog/list.html:47
+#: templates/blog/list.html:50
 msgid "Events"
 msgstr "活動"
 
-#: templates/blog/list.html:52
+#: templates/blog/list.html:55
 msgid "News"
 msgstr "新聞"
 
-#: templates/blog/list.html:66
+#: templates/blog/list.html:69
 #, python-brace-format
 msgid "posted on {time}"
 msgstr "於{time}發布"
 
-#: templates/blog/list.html:66
+#: templates/blog/list.html:69
 #, python-brace-format
 msgid "posted {time}"
 msgstr "發佈時間{time}"
 
-#: templates/blog/list.html:81
+#: templates/blog/list.html:84
 msgid "Continue reading..."
 msgstr "繼續閱讀…"
 
-#: templates/blog/list.html:95 templates/problem/problem.html:331
+#: templates/blog/list.html:98 templates/problem/problem.html:294
 msgid "Clarifications"
 msgstr ""
 
-#: templates/blog/list.html:111 templates/problem/problem.html:342
+#: templates/blog/list.html:114 templates/problem/problem.html:306
 msgid "No clarifications have been made at this time."
 msgstr "目前題目沒有需要澄清的地方。"
 
-#: templates/blog/list.html:119 templates/contest/list.html:189
+#: templates/blog/list.html:122 templates/contest/list.html:191
 msgid "Ongoing contests"
 msgstr "舉辦中的競賽"
 
-#: templates/blog/list.html:127
+#: templates/blog/list.html:130
 #, python-format
 msgid "Ends in %(countdown)s."
 msgstr "將在 %(countdown)s 內結束。"
 
-#: templates/blog/list.html:137 templates/contest/list.html:226
+#: templates/blog/list.html:140 templates/contest/list.html:229
 msgid "Upcoming contests"
 msgstr "即將到來的競賽"
 
-#: templates/blog/list.html:145 templates/contest/contest.html:41
+#: templates/blog/list.html:148 templates/contest/contest.html:43
 #, python-format
 msgid "Starting in %(countdown)s."
-msgstr "%(countdown)s後開始"
+msgstr "%(countdown)s後開始。"
 
-#: templates/blog/list.html:154
+#: templates/blog/list.html:157
 msgid "Comment stream"
 msgstr "評論動態"
 
-#: templates/blog/list.html:174
+#: templates/blog/list.html:175
 msgid "New problems"
-msgstr "我的題目"
+msgstr "最新題目"
 
-#: templates/blog/list.html:191
+#: templates/blog/list.html:192
 msgid "My open tickets"
 msgstr ""
 
-#: templates/blog/list.html:210
+#: templates/blog/list.html:211
 msgid "New tickets"
 msgstr ""
 
-#: templates/comments/edit-ajax.html:16 templates/comments/list.html:163
-#: templates/ticket/ticket.html:181
-msgid "Post!"
-msgstr "發布！"
-
-#: templates/comments/list.html:2 templates/user/prepare-data.html:98
+#: templates/comments/list.html:1 templates/user/prepare-data.html:60
 msgid "Comments"
 msgstr "留言"
 
-#: templates/comments/list.html:5
+#: templates/comments/list.html:4
 msgid "There are no comments at the moment."
 msgstr "目前沒有評論。"
 
-#: templates/comments/list.html:12
+#: templates/comments/list.html:9
 msgid "Comments are disabled on this page."
 msgstr "此頁面的評論已被關閉。"
 
-#: templates/comments/list.html:31 templates/comments/list.html:40
+#: templates/comments/list.html:28 templates/comments/list.html:36
 msgid "Please log in to vote"
 msgstr "登入以投票"
 
-#: templates/comments/list.html:60
+#: templates/comments/list.html:56
 #, python-brace-format
 msgid "commented on {time}"
 msgstr "評論於{time}"
 
-#: templates/comments/list.html:60
+#: templates/comments/list.html:56
 #, python-brace-format
 msgid "commented {time}"
 msgstr "{time}評論"
 
-#: templates/comments/list.html:71
+#: templates/comments/list.html:66
 #, python-format
 msgid "edit %(edits)s"
 msgstr "編輯%(edits)s"
 
-#: templates/comments/list.html:73 templates/comments/media-js.html:77
+#: templates/comments/list.html:68 templates/comments/media-js.html:91
 msgid "edited"
 msgstr "已編輯"
 
-#: templates/comments/list.html:82
+#: templates/comments/list.html:77
 msgid "Link"
 msgstr "連結"
 
-#: templates/comments/list.html:87 templates/comments/list.html:101
+#: templates/comments/list.html:82
 msgid "Reply"
 msgstr "回覆"
 
-#: templates/comments/list.html:93 templates/comments/votes.html:1
+#: templates/comments/list.html:90 templates/comments/votes.html:1
 msgid "Votes"
 msgstr "投票"
 
-#: templates/comments/list.html:94
+#: templates/comments/list.html:91
 msgid "Hide"
 msgstr "隱藏"
 
-#: templates/comments/list.html:119
+#: templates/comments/list.html:112
 msgid "This comment is hidden due to too much negative feedback."
 msgstr "這則評論因為太多負評而被隱藏。"
 
-#: templates/comments/list.html:120
+#: templates/comments/list.html:113
 msgid "Show it anyway."
-msgstr "點擊以查看"
+msgstr "點擊以查看。"
 
-#: templates/comments/list.html:141
+#: templates/comments/list.html:134
 msgid "New comment"
 msgstr "新評論"
 
-#: templates/comments/list.html:155
+#: templates/comments/list.html:147
 msgid "Invalid comment body."
-msgstr "無效的評論內文"
+msgstr "無效的評論內文。"
 
-#: templates/comments/media-js.html:12
+#: templates/comments/media-js.html:33
 msgid "Replying to comment"
 msgstr "正在回復評論"
 
-#: templates/comments/media-js.html:72
+#: templates/comments/media-js.html:86
 #, python-brace-format
 msgid "edit {edits}"
 msgstr "編輯{edits}"
 
-#: templates/comments/media-js.html:75
+#: templates/comments/media-js.html:89
 msgid "original"
 msgstr ""
 
-#: templates/comments/media-js.html:101
+#: templates/comments/media-js.html:115
 #, python-brace-format
 msgid "Could not vote: {error}"
 msgstr ""
 
-#: templates/comments/media-js.html:137
+#: templates/comments/media-js.html:151
 msgid "Are you sure you want to hide this comment?"
-msgstr "您確定要隱藏此評論嗎?"
+msgstr "您確定要隱藏此評論嗎？"
 
-#: templates/comments/media-js.html:145
+#: templates/comments/media-js.html:159
 msgid "Could not hide comment."
 msgstr "無法隱藏評論。"
 
-#: templates/comments/media-js.html:180
+#: templates/comments/media-js.html:183
 msgid "updated"
 msgstr "已更新"
 
-#: templates/comments/media-js.html:182
+#: templates/comments/media-js.html:185
 msgid "Failed to update comment body."
 msgstr "更新評論失敗。"
 
-#: templates/comments/media-js.html:185
+#: templates/comments/media-js.html:188
 #, python-brace-format
 msgid "Could not edit comment: {error}"
 msgstr "無法編輯評論：{error}"
+
+#: templates/comments/media-js.html:220
+msgid "Looks like you're trying to post some source code!\n\n"
+"The comment section is not for posting source code.\n"
+"If you want to submit your solution, please use the \"Submit solution\" button.\n\n"
+"Are you sure you want to post this?"
+msgstr "看起來你正在嘗試貼上程式碼！\n"
+"\n"
+"留言區並不是用來張貼程式碼的。\n"
+"\n"
+"如果你想提交你的解答，請按下「取消」，然後使用「提交答案」按鈕。"
 
 #: templates/comments/votes.html:5
 msgid "Voter"
@@ -4047,63 +4306,63 @@ msgstr "得分"
 msgid "No votes"
 msgstr ""
 
-#: templates/common-content.html:32 templates/user/edit-profile.html:214
+#: templates/common-content.html:20 templates/user/edit-profile.html:130
 msgid "Click to copy"
 msgstr "點擊以複製"
 
-#: templates/common-content.html:33 templates/user/edit-profile.html:215
+#: templates/common-content.html:21 templates/user/edit-profile.html:131
 msgid "Copy"
 msgstr "複製"
 
-#: templates/common-content.html:44 templates/user/edit-profile.html:226
+#: templates/common-content.html:32 templates/user/edit-profile.html:142
 msgid "Copied!"
 msgstr "複製成功！"
 
-#: templates/contest/access_code.html:26
+#: templates/contest/access_code.html:8
 msgid "Invalid access code."
 msgstr "存取密碼錯誤。"
 
-#: templates/contest/access_code.html:29
+#: templates/contest/access_code.html:11
 msgid "Please enter your access code:"
 msgstr "請輸入您的存取密碼："
 
-#: templates/contest/access_code.html:32
+#: templates/contest/access_code.html:14
 msgid "Join Contest"
 msgstr "參加競賽"
 
-#: templates/contest/calendar.html:12
+#: templates/contest/calendar.html:13 templates/contest/calendar.html:21
 msgid "Sunday"
 msgstr "星期日"
 
-#: templates/contest/calendar.html:13
+#: templates/contest/calendar.html:14 templates/contest/calendar.html:21
 msgid "Monday"
 msgstr "星期一"
 
-#: templates/contest/calendar.html:14
+#: templates/contest/calendar.html:15 templates/contest/calendar.html:21
 msgid "Tuesday"
 msgstr "星期二"
 
-#: templates/contest/calendar.html:15
+#: templates/contest/calendar.html:16 templates/contest/calendar.html:21
 msgid "Wednesday"
 msgstr "星期三"
 
-#: templates/contest/calendar.html:16
+#: templates/contest/calendar.html:17 templates/contest/calendar.html:21
 msgid "Thursday"
 msgstr "星期四"
 
-#: templates/contest/calendar.html:17
+#: templates/contest/calendar.html:18 templates/contest/calendar.html:21
 msgid "Friday"
 msgstr "星期五"
 
-#: templates/contest/calendar.html:18
+#: templates/contest/calendar.html:19 templates/contest/calendar.html:21
 msgid "Saturday"
 msgstr "星期六"
 
-#: templates/contest/clone.html:37
+#: templates/contest/clone.html:12
 msgid "Enter a new key for the cloned contest:"
 msgstr "輸入複製競賽的新代碼："
 
-#: templates/contest/clone.html:40 templates/problem/clone.html:40
+#: templates/contest/clone.html:15 templates/problem/clone.html:15
 msgid "Clone!"
 msgstr "複製！"
 
@@ -4119,16 +4378,16 @@ msgstr "今天"
 msgid "Next"
 msgstr "下個月"
 
-#: templates/contest/contest-list-tabs.html:16
+#: templates/contest/contest-list-tabs.html:15
 msgid "Export"
 msgstr "匯出"
 
-#: templates/contest/contest-list-tabs.html:22
+#: templates/contest/contest-list-tabs.html:21
 #: templates/problem/problem-list-tabs.html:5
 msgid "List"
 msgstr "清單"
 
-#: templates/contest/contest-list-tabs.html:23
+#: templates/contest/contest-list-tabs.html:22
 msgid "Calendar"
 msgstr "行事曆"
 
@@ -4136,7 +4395,7 @@ msgstr "行事曆"
 msgid "Info"
 msgstr "資訊"
 
-#: templates/contest/contest-tabs.html:6 templates/submission/list.html:336
+#: templates/contest/contest-tabs.html:6 templates/submission/list.html:301
 msgid "Statistics"
 msgstr "統計資料"
 
@@ -4161,7 +4420,7 @@ msgstr "複製"
 msgid "Leave contest"
 msgstr "離開競賽"
 
-#: templates/contest/contest-tabs.html:45 templates/contest/list.html:294
+#: templates/contest/contest-tabs.html:45 templates/contest/list.html:308
 msgid "Virtual join"
 msgstr "參加模擬競賽"
 
@@ -4178,7 +4437,7 @@ msgstr "參加競賽"
 msgid "Spectate contest"
 msgstr "旁觀競賽"
 
-#: templates/contest/contest-tabs.html:80 templates/contest/list.html:137
+#: templates/contest/contest-tabs.html:80 templates/contest/list.html:138
 msgid "You cannot join this contest."
 msgstr "你無法加入這場競賽。"
 
@@ -4186,177 +4445,177 @@ msgstr "你無法加入這場競賽。"
 msgid "Log in to participate"
 msgstr "登入以參加"
 
-#: templates/contest/contest.html:33
+#: templates/contest/contest.html:35
 #, python-format
 msgid "Spectating, contest ends in %(countdown)s."
 msgstr "正在觀賽，競賽在%(countdown)s後結束。"
 
-#: templates/contest/contest.html:35
+#: templates/contest/contest.html:37
 #, python-format
 msgid "Participating virtually, %(countdown)s remaining."
 msgstr "模擬參加中，剩餘時間：%(countdown)s。"
 
-#: templates/contest/contest.html:37
+#: templates/contest/contest.html:39
 msgid "Participating virtually."
 msgstr "模擬參加中。"
 
-#: templates/contest/contest.html:43
+#: templates/contest/contest.html:45
 msgid "Contest is over."
 msgstr "競賽已結束。"
 
-#: templates/contest/contest.html:47
+#: templates/contest/contest.html:49
 #, python-format
 msgid "Your time is up! Contest ends in %(countdown)s."
-msgstr "時間到! 競賽將在%(countdown)s後結束。"
+msgstr "時間到！競賽將在%(countdown)s後結束。"
 
-#: templates/contest/contest.html:49
+#: templates/contest/contest.html:51
 #, python-format
 msgid "You have %(countdown)s remaining."
 msgstr "你還剩下 %(countdown)s。"
 
-#: templates/contest/contest.html:52
+#: templates/contest/contest.html:54
 #, python-format
 msgid "Contest ends in %(countdown)s."
 msgstr "競賽將在 %(countdown)s 內結束。"
 
-#: templates/contest/contest.html:58 templates/contest/contest.html:60
+#: templates/contest/contest.html:60 templates/contest/contest.html:62
 msgid "F j, Y, G:i T"
 msgstr ""
 
-#: templates/contest/contest.html:62
+#: templates/contest/contest.html:64
 #, python-format
 msgid "%(time_limit)s window between %(start_time)s and %(end_time)s"
 msgstr "%(start_time)s到%(end_time)s中的%(time_limit)s小時窗口"
 
-#: templates/contest/contest.html:65
+#: templates/contest/contest.html:67
 #, python-format
 msgid "%(length)s long starting on %(start_time)s"
-msgstr ""
+msgstr "開賽時間 %(start_time)s，時長共計 %(length)s"
 
-#: templates/contest/contest.html:75
+#: templates/contest/contest.html:77
 #, python-format
 msgid "The author of this contest is %(link_authors)s."
 msgid_plural "The authors of this contest are %(link_authors)s."
 msgstr[0] "本場競賽的作者為 %(link_authors)s。"
 
-#: templates/contest/contest.html:86
+#: templates/contest/contest.html:88
 #, python-format
 msgid "Special thanks to %(link_testers)s for testing and feedback on the problems."
 msgid_plural "Special thanks to %(link_testers)s for testing and feedback on the problems."
 msgstr[0] ""
 
-#: templates/contest/contest.html:98
+#: templates/contest/contest.html:100
 #, python-format
 msgid "This contest will be **rated** for **all** participants who have a rating between **%(rating_floor)d** and **%(rating_ceiling)d**, inclusive."
 msgstr ""
 
-#: templates/contest/contest.html:100
+#: templates/contest/contest.html:102
 #, python-format
 msgid "This contest will be **rated** for **all** participants who have a rating of at least **%(rating_floor)d**."
 msgstr ""
 
-#: templates/contest/contest.html:102
+#: templates/contest/contest.html:104
 #, python-format
 msgid "This contest will be **rated** for **all** participants who have a rating of at most **%(rating_ceiling)d**."
 msgstr ""
 
-#: templates/contest/contest.html:104
+#: templates/contest/contest.html:106
 msgid "This contest will be **rated** for **all** participants."
-msgstr ""
-
-#: templates/contest/contest.html:108
-#, python-format
-msgid "This contest will be **rated** for participants who submit at least once and have a rating between **%(rating_floor)d** and **%(rating_ceiling)d**, inclusive."
 msgstr ""
 
 #: templates/contest/contest.html:110
 #, python-format
-msgid "This contest will be **rated** for participants who submit at least once and have a rating of at least **%(rating_floor)d**."
+msgid "This contest will be **rated** for participants who submit at least once and have a rating between **%(rating_floor)d** and **%(rating_ceiling)d**, inclusive."
 msgstr ""
 
 #: templates/contest/contest.html:112
 #, python-format
-msgid "This contest will be **rated** for participants who submit at least once and have a rating of at most **%(rating_ceiling)d**."
+msgid "This contest will be **rated** for participants who submit at least once and have a rating of at least **%(rating_floor)d**."
 msgstr ""
 
 #: templates/contest/contest.html:114
+#, python-format
+msgid "This contest will be **rated** for participants who submit at least once and have a rating of at most **%(rating_ceiling)d**."
+msgstr ""
+
+#: templates/contest/contest.html:116
 msgid "This contest will be **rated** for participants who submit at least once."
 msgstr ""
 
-#: templates/contest/contest.html:118
+#: templates/contest/contest.html:120
 msgid "This contest will **not** be rated."
 msgstr ""
 
-#: templates/contest/contest.html:123
+#: templates/contest/contest.html:125
 #, python-format
 msgid "There is **%(count)s** problem in this contest."
 msgid_plural "There are **%(count)s** problems in this contest."
 msgstr[0] ""
 
-#: templates/contest/contest.html:132
+#: templates/contest/contest.html:134
 msgid "**Partial scoring is enabled** for some or all of these problems."
 msgstr ""
 
-#: templates/contest/contest.html:134
+#: templates/contest/contest.html:136
 msgid "This contest **will not use partial scoring**."
 msgstr ""
 
-#: templates/contest/contest.html:139
+#: templates/contest/contest.html:141
 msgid "The pretest system **will be used** for some or all of these problems."
 msgstr ""
 
-#: templates/contest/contest.html:141
+#: templates/contest/contest.html:143
 msgid "The pretest system **will not be used** for this contest."
 msgstr ""
 
-#: templates/contest/contest.html:146
+#: templates/contest/contest.html:148
 msgid "Some or all of these problems **have a submission limit**."
 msgstr ""
 
-#: templates/contest/contest.html:148
+#: templates/contest/contest.html:150
 msgid "There is **no submission limit** for any of these problems."
 msgstr ""
 
-#: templates/contest/contest.html:154
+#: templates/contest/contest.html:156
 #, python-format
 msgid "The contest format is **%(format)s**."
 msgstr ""
 
-#: templates/contest/contest.html:163
+#: templates/contest/contest.html:165
 msgid "The scoreboard will be **visible** for the duration of the contest."
 msgstr ""
 
-#: templates/contest/contest.html:165
+#: templates/contest/contest.html:167
 msgid "The scoreboard will be **hidden** until your window is over."
 msgstr ""
 
-#: templates/contest/contest.html:167
+#: templates/contest/contest.html:169
 msgid "The scoreboard will be **hidden** for the entire duration of the contest."
 msgstr ""
 
-#: templates/contest/contest.html:169
+#: templates/contest/contest.html:171
 msgid "The scoreboard will be **hidden**, even after the contest is over."
 msgstr ""
 
-#: templates/contest/contest.html:174
+#: templates/contest/contest.html:176
 msgid "An **access code is required** to join the contest."
 msgstr ""
 
-#: templates/contest/contest.html:197
+#: templates/contest/contest.html:200
 msgid "AC Rate"
 msgstr "AC率"
 
-#: templates/contest/contest.html:198 templates/contest/list.html:152
-#: templates/contest/list.html:194 templates/contest/list.html:271
-#: templates/problem/list.html:194 templates/problem/list.html:226
+#: templates/contest/contest.html:201 templates/contest/list.html:154
+#: templates/contest/list.html:197 templates/contest/list.html:285
+#: templates/problem/list.html:191 templates/problem/list.html:223
 msgid "Users"
 msgstr "使用者"
 
-#: templates/contest/contest.html:200
+#: templates/contest/contest.html:203
 msgid "Editorials"
 msgstr "題解"
 
-#: templates/contest/contest.html:226 templates/problem/list.html:220
+#: templates/contest/contest.html:229 templates/problem/list.html:217
 msgid "Editorial"
 msgstr "題解"
 
@@ -4387,49 +4646,57 @@ msgstr "%(time_limit)s視窗"
 msgid "%(duration)s long"
 msgstr "時長%(duration)s"
 
-#: templates/contest/list.html:125 templates/contest/list.html:137
+#: templates/contest/list.html:126 templates/contest/list.html:138
 msgid "Join"
 msgstr "加入"
 
-#: templates/contest/list.html:131
+#: templates/contest/list.html:132
 msgid "Spectate"
 msgstr "旁觀"
 
-#: templates/contest/list.html:147
+#: templates/contest/list.html:148
 msgid "Active contests"
 msgstr "正在進行的競賽"
 
-#: templates/contest/list.html:151 templates/contest/list.html:193
-#: templates/contest/list.html:231 templates/contest/list.html:268
+#: templates/contest/list.html:153 templates/contest/list.html:196
+#: templates/contest/list.html:235 templates/contest/list.html:282
 msgid "Contest"
 msgstr "競賽"
 
-#: templates/contest/list.html:168
+#: templates/contest/list.html:170
 #, python-format
 msgid "Window ends in %(countdown)s"
 msgstr "視窗將在 %(countdown)s 內結束"
 
-#: templates/contest/list.html:170 templates/contest/list.html:209
+#: templates/contest/list.html:172 templates/contest/list.html:212
 #, python-format
 msgid "Ends in %(countdown)s"
 msgstr "%(countdown)s後結束"
 
-#: templates/contest/list.html:243
+#: templates/contest/list.html:247
 #, python-format
 msgid "Starting in %(countdown)s"
 msgstr "%(countdown)s後開始"
 
-#: templates/contest/list.html:254
+#: templates/contest/list.html:259
 msgid "There are no scheduled contests at this time."
 msgstr "目前沒有排定的競賽。"
 
-#: templates/contest/list.html:260
+#: templates/contest/list.html:262
 msgid "Past contests"
 msgstr "過去的競賽"
 
+#: templates/contest/list.html:271
+msgid "Search contests..."
+msgstr "搜尋競賽…"
+
+#: templates/contest/list.html:320
+msgid "There are no past contests."
+msgstr ""
+
 #: templates/contest/media-js.html:4
 msgid "Are you sure you want to leave?"
-msgstr "您確定要離開嗎?"
+msgstr "您確定要離開嗎？"
 
 #: templates/contest/media-js.html:5
 msgid "You cannot come back to a virtual participation. You will have to start a new one."
@@ -4442,31 +4709,31 @@ msgstr "計時器將在您參加競賽時啟動，且競賽開始後就不會停
 #: templates/contest/media-js.html:16
 #, python-format
 msgid "Joining this contest will leave %(contest)s."
-msgstr "加入這個競賽將會離開 %(contest)s"
+msgstr "加入這個競賽將會離開 %(contest)s。"
 
-#: templates/contest/moss.html:28
+#: templates/contest/moss.html:15
 msgid "Are you sure you want to MOSS the contest?"
-msgstr "您確定要MOSS這場競賽?"
+msgstr "您確定要MOSS這場競賽？"
 
-#: templates/contest/moss.html:31
+#: templates/contest/moss.html:18
 msgid "Are you sure you want to delete the MOSS results?"
 msgstr "您確定要移除 MOSS 結果嗎？"
 
-#: templates/contest/moss.html:56
+#: templates/contest/moss.html:47
 #, python-format
 msgid "%(count)s submission"
 msgid_plural "%(count)s submissions"
 msgstr[0] "%(count)s 個提交"
 
-#: templates/contest/moss.html:62
+#: templates/contest/moss.html:53
 msgid "No submissions"
 msgstr "沒有提交紀錄"
 
-#: templates/contest/moss.html:76
+#: templates/contest/moss.html:67
 msgid "Re-MOSS contest"
 msgstr ""
 
-#: templates/contest/moss.html:84
+#: templates/contest/moss.html:73
 msgid "Delete MOSS results"
 msgstr ""
 
@@ -4520,37 +4787,41 @@ msgstr "恢復資格"
 msgid "Disqualify"
 msgstr "取消資格"
 
-#: templates/contest/ranking.html:46
+#: templates/contest/ranking.html:28
 msgid "Are you sure you want to disqualify this participation?"
-msgstr "你確定要取消參加嗎?"
+msgstr "你確定要取消參加嗎？"
 
-#: templates/contest/ranking.html:51
+#: templates/contest/ranking.html:33
 msgid "Are you sure you want to un-disqualify this participation?"
-msgstr "你確定要取消參加嗎?"
+msgstr "你確定要取消參加嗎？"
 
-#: templates/contest/ranking.html:124
+#: templates/contest/ranking.html:97
 msgid "View user participation"
 msgstr "查看使用者參加歷史"
 
-#: templates/contest/ranking.html:128
+#: templates/contest/ranking.html:100
 msgid "Show organizations"
 msgstr "顯示組織"
 
-#: templates/contest/stats.html:38
+#: templates/contest/stats.html:35
 msgid "Problem Status Distribution"
 msgstr "題目狀態分布"
 
-#: templates/contest/stats.html:43
+#: templates/contest/stats.html:44
 msgid "Problem AC Rate"
 msgstr "題目AC率"
 
-#: templates/contest/stats.html:48 templates/stats/language.html:16
+#: templates/contest/stats.html:53 templates/stats/language.html:19
 msgid "Submissions by Language"
 msgstr "該語言的提交"
 
-#: templates/contest/stats.html:54 templates/stats/language.html:26
+#: templates/contest/stats.html:62 templates/stats/language.html:38
 msgid "Language AC Rate"
 msgstr "語言AC率"
+
+#: templates/contest/stats.html:71
+msgid "There are no submissions in this contest."
+msgstr ""
 
 #: templates/license.html:12
 msgid "Visit source"
@@ -4617,65 +4888,65 @@ msgstr "您的訂閱已成功更新。"
 msgid "Your update request was successfully received and an activation email has been sent to you. In that email you will find a link which you need to follow in order to update your subscription."
 msgstr "已成功收到您的更新請求。我們已發送一封啟用電子郵件。您將會在該電子郵件中找到一個連結，您需要按照這個連結來更新您的訂閱。"
 
-#: templates/organization/edit.html:11
-#: templates/organization/requests/pending.html:34
+#: templates/organization/edit.html:12
+#: templates/organization/requests/pending.html:43
 #: templates/ticket/edit-notes.html:4
 msgid "Update"
 msgstr "更新"
 
-#: templates/organization/home.html:28
+#: templates/organization/home.html:15
 msgid "Are you sure you want to leave this organization?"
 msgstr "您確定要離開這個組織嗎？"
 
-#: templates/organization/home.html:30
+#: templates/organization/home.html:17
 msgid "You will have to rejoin to show up on the organization leaderboard."
 msgstr "您必須重新加入才會顯示在組織排行榜上。"
 
-#: templates/organization/home.html:32
+#: templates/organization/home.html:19
 msgid "You will have to request membership in order to join again."
 msgstr "您必須申請成員身分才能再次加入。"
 
-#: templates/organization/home.html:45
+#: templates/organization/home.html:32
 msgid "Leave organization"
 msgstr "離開組織"
 
-#: templates/organization/home.html:50
+#: templates/organization/home.html:37
 msgid "Join organization"
 msgstr "加入組織"
 
-#: templates/organization/home.html:54
+#: templates/organization/home.html:41
 msgid "Request membership"
 msgstr "請求成員身份"
 
-#: templates/organization/home.html:60
+#: templates/organization/home.html:47
 msgid "Edit organization"
 msgstr "編輯組織"
 
-#: templates/organization/home.html:65
+#: templates/organization/home.html:52
 msgid "View requests"
 msgstr "查看請求"
 
-#: templates/organization/home.html:71
+#: templates/organization/home.html:58
 msgid "Admin organization"
 msgstr "管理組織"
 
-#: templates/organization/home.html:76
+#: templates/organization/home.html:63
 msgid "View members"
 msgstr "查看成員"
 
-#: templates/organization/home.html:88
+#: templates/organization/home.html:75
 msgid "Class"
 msgstr "班級"
 
-#: templates/organization/home.html:97
+#: templates/organization/home.html:84
 msgid "Joined"
 msgstr "已加入"
 
-#: templates/organization/home.html:99
+#: templates/organization/home.html:86
 msgid "Request to join"
 msgstr "申請加入"
 
-#: templates/organization/list.html:22 templates/status/language-list.html:35
+#: templates/organization/list.html:22 templates/status/language-list.html:15
 msgid "Name"
 msgstr "名稱"
 
@@ -4683,54 +4954,50 @@ msgstr "名稱"
 msgid "Members"
 msgstr "成員"
 
-#: templates/organization/new.html:10 templates/ticket/new.html:20
-msgid "Create"
-msgstr "創建"
-
-#: templates/organization/requests/detail.html:13
+#: templates/organization/requests/detail.html:5
 msgid "User:"
-msgstr "使用者:"
+msgstr "使用者："
 
-#: templates/organization/requests/detail.html:17
+#: templates/organization/requests/detail.html:9
 msgid "Organization:"
 msgstr "組織："
 
-#: templates/organization/requests/detail.html:25
+#: templates/organization/requests/detail.html:17
 msgid "Time:"
 msgstr "時間："
 
-#: templates/organization/requests/detail.html:29
+#: templates/organization/requests/detail.html:21
 msgid "Reason:"
 msgstr "理由："
 
-#: templates/organization/requests/log.html:9
-#: templates/organization/requests/pending.html:12
-#: templates/ticket/list.html:202
+#: templates/organization/requests/log.html:13
+#: templates/organization/requests/pending.html:16
+#: templates/ticket/list.html:189
 msgid "User"
 msgstr "使用者"
 
-#: templates/organization/requests/log.html:10
-#: templates/organization/requests/pending.html:13
+#: templates/organization/requests/log.html:14
+#: templates/organization/requests/pending.html:17
 msgid "Time"
 msgstr "時間"
 
-#: templates/organization/requests/log.html:11
-#: templates/organization/requests/pending.html:14
+#: templates/organization/requests/log.html:15
+#: templates/organization/requests/pending.html:18
 msgid "State"
 msgstr "狀態"
 
-#: templates/organization/requests/log.html:12
-#: templates/organization/requests/pending.html:15
+#: templates/organization/requests/log.html:16
+#: templates/organization/requests/pending.html:19
 msgid "Reason"
 msgstr "原因"
 
-#: templates/organization/requests/log.html:28
-#: templates/organization/requests/pending.html:37
+#: templates/organization/requests/log.html:36
+#: templates/organization/requests/pending.html:47
 msgid "There are no requests to approve."
 msgstr "沒有待批准的要求。"
 
-#: templates/organization/requests/pending.html:17
-#: templates/problem/data.html:398
+#: templates/organization/requests/pending.html:21
+#: templates/problem/data.html:417
 msgid "Delete?"
 msgstr "刪除？"
 
@@ -4742,9 +5009,9 @@ msgstr "選擇您的班級："
 msgid "Your reason for joining:"
 msgstr "你加入的理由："
 
-#: templates/organization/requests/request.html:29
+#: templates/organization/requests/request.html:30
 msgid "Request!"
-msgstr "請求!"
+msgstr "請求！"
 
 #: templates/organization/requests/tabs.html:7
 msgid "Log"
@@ -4754,15 +5021,11 @@ msgstr "日誌"
 msgid "Kick"
 msgstr "踢出"
 
-#: templates/organization/users.html:29
+#: templates/organization/users.html:25
 msgid "Are you sure you want to kick this user?"
-msgstr "您確定要踢除這位使用者嗎?"
+msgstr "您確定要踢除這位使用者嗎？"
 
-#: templates/pagedown.html:10
-msgid "Update preview"
-msgstr "更新預覽"
-
-#: templates/problem/clone.html:37
+#: templates/problem/clone.html:12
 msgid "Enter a new code for the cloned problem:"
 msgstr "輸入複製題目的新代碼："
 
@@ -4770,282 +5033,286 @@ msgstr "輸入複製題目的新代碼："
 msgid "precision (decimal digits)"
 msgstr "精度（十進制數）"
 
-#: templates/problem/data.html:345
+#: templates/problem/data.html:361
 msgid "View YAML"
 msgstr "查看 YAML"
 
-#: templates/problem/data.html:361
+#: templates/problem/data.html:379
 msgid "Show columns:"
-msgstr "顯示直欄 "
+msgstr "顯示直欄："
 
-#: templates/problem/data.html:364 templates/problem/data.html:392
+#: templates/problem/data.html:382 templates/problem/data.html:411
 msgid "Output prefix"
 msgstr "輸出顯示"
 
-#: templates/problem/data.html:368 templates/problem/data.html:393
+#: templates/problem/data.html:386 templates/problem/data.html:412
 msgid "Output limit"
 msgstr "輸出限制"
 
-#: templates/problem/data.html:372 templates/problem/data.html:394
+#: templates/problem/data.html:390 templates/problem/data.html:413
 msgid "Checker"
 msgstr "檢查器"
 
-#: templates/problem/data.html:376 templates/problem/data.html:395
+#: templates/problem/data.html:394 templates/problem/data.html:414
 msgid "Generator args"
 msgstr "生成器參數"
 
-#: templates/problem/data.html:380
+#: templates/problem/data.html:398
 msgid "Batch dependencies"
 msgstr ""
 
-#: templates/problem/data.html:387
+#: templates/problem/data.html:406
 msgid "Type"
 msgstr "類型"
 
-#: templates/problem/data.html:388
+#: templates/problem/data.html:407
 msgid "Input file"
-msgstr "輸入檔案 "
+msgstr "輸入檔案"
 
-#: templates/problem/data.html:389
+#: templates/problem/data.html:408
 msgid "Output file"
-msgstr "輸出檔案:"
+msgstr "輸出檔案"
 
-#: templates/problem/data.html:391
+#: templates/problem/data.html:410
 msgid "Pretest?"
-msgstr "前測?"
+msgstr "前測？"
 
-#: templates/problem/data.html:396
+#: templates/problem/data.html:415
 msgid "Batch Dependencies"
 msgstr ""
 
-#: templates/problem/data.html:450 templates/problem/submit.html:190
+#: templates/problem/data.html:470 templates/problem/submit.html:187
 msgid "Submit!"
 msgstr "提交！"
 
-#: templates/problem/data.html:451
+#: templates/problem/data.html:471
 msgid "Add new case"
 msgstr ""
 
-#: templates/problem/data.html:453 templates/problem/data.html:454
+#: templates/problem/data.html:473 templates/problem/data.html:474
 msgid "Save"
 msgstr "儲存"
 
-#: templates/problem/editorial.html:23
+#: templates/problem/editorial.html:25
 msgid "Remember to use this editorial **only** when stuck, and **not to copy-paste code from it**. Please be respectful to the problem author and editorialist."
 msgstr "記住 **只** 在沒有思路時使用題解，**不要複製貼上代碼**。請尊重題目和題解的作者。"
 
-#: templates/problem/editorial.html:24
+#: templates/problem/editorial.html:26
 msgid "Submitting an official solution before solving the problem yourself is a bannable offence."
-msgstr "在真正親自解開題目前提交官方題解的代碼是可以封禁的罪行。"
+msgstr "如果在自己解決問題之前提交官方解答，可能會被視為惡意刷分，嚴重者封禁。"
 
-#: templates/problem/editorial.html:30 templates/problem/problem.html:230
+#: templates/problem/editorial.html:32 templates/problem/problem.html:188
 msgid "Author:"
 msgid_plural "Authors:"
 msgstr[0] "作者："
 
-#: templates/problem/list.html:49
+#: templates/problem/list.html:43
 msgid "Filter by type..."
 msgstr "按類型篩選……"
 
-#: templates/problem/list.html:167
+#: templates/problem/list.html:163
 msgid "Hot problems"
 msgstr "熱門問題"
 
-#: templates/problem/list.html:189 templates/problem/list.html:207
+#: templates/problem/list.html:186 templates/problem/list.html:204
 #: templates/problem/search-form.html:35 templates/user/user-problems.html:59
 msgid "Category"
 msgstr "分類"
 
-#: templates/problem/list.html:191 templates/problem/list.html:211
+#: templates/problem/list.html:188 templates/problem/list.html:208
 msgid "Types"
 msgstr "類型"
 
-#: templates/problem/list.html:218
+#: templates/problem/list.html:215
 #, python-format
 msgid "AC %%"
 msgstr "AC %%"
 
-#: templates/problem/manage_submission.html:56
+#: templates/problem/manage_submission.html:46
 msgid "Leave empty to not filter by language"
 msgstr "若不需依語言篩選，請留空"
 
-#: templates/problem/manage_submission.html:62
+#: templates/problem/manage_submission.html:52
 msgid "Leave empty to not filter by result"
 msgstr "若不需依結果篩選，請留空"
 
-#: templates/problem/manage_submission.html:81
+#: templates/problem/manage_submission.html:71
 msgid "Need valid values for both start and end IDs."
 msgstr "請輸入有效的起始與結束 ID。"
 
-#: templates/problem/manage_submission.html:84
+#: templates/problem/manage_submission.html:74
 msgid "End ID must be after start ID."
 msgstr "結束ID必須在開始 ID之後。"
 
-#: templates/problem/manage_submission.html:92
+#: templates/problem/manage_submission.html:82
 #, python-brace-format
 msgid "You are about to rejudge {count} submissions. Are you sure you want to do this?"
 msgstr "您將重新評分{count}筆提交紀錄，您確定要進行此操作嗎？"
 
-#: templates/problem/manage_submission.html:98
+#: templates/problem/manage_submission.html:88
 msgid "You are about to rejudge a few submissions. Are you sure you want to do this?"
-msgstr "您將重新評分一些提交紀錄，您確定要進行此操作嗎？"
+msgstr "您將重新評測一些提交紀錄，您確定要進行此操作嗎？"
 
-#: templates/problem/manage_submission.html:117
+#: templates/problem/manage_submission.html:109
 msgid "Rejudge Submissions"
 msgstr "重新評測提交紀錄"
 
-#: templates/problem/manage_submission.html:122
+#: templates/problem/manage_submission.html:114
 msgid "Filter by ID:"
-msgstr "按 ID 篩選"
+msgstr "按 ID 篩選："
 
-#: templates/problem/manage_submission.html:125
+#: templates/problem/manage_submission.html:116
 msgid "Starting ID:"
-msgstr "起始 ID:"
+msgstr "起始 ID："
 
-#: templates/problem/manage_submission.html:129
+#: templates/problem/manage_submission.html:117
 msgid "Ending ID:"
-msgstr "結束 ID:"
+msgstr "結束 ID："
 
-#: templates/problem/manage_submission.html:133
+#: templates/problem/manage_submission.html:121
 msgid "This range includes both endpoints."
 msgstr "範圍包含兩個終點。"
 
-#: templates/problem/manage_submission.html:136
+#: templates/problem/manage_submission.html:124
 msgid "Filter by language:"
-msgstr "依語言篩選"
+msgstr "依語言篩選："
 
-#: templates/problem/manage_submission.html:152
+#: templates/problem/manage_submission.html:141
+msgid "Archive locked submissions:"
+msgstr ""
+
+#: templates/problem/manage_submission.html:146
 msgid "Rejudge selected submissions"
 msgstr "重新評測選取的提交"
 
-#: templates/problem/manage_submission.html:159
+#: templates/problem/manage_submission.html:153
 msgid "Rescore Everything"
 msgstr "全部重新評分"
 
-#: templates/problem/manage_submission.html:160
+#: templates/problem/manage_submission.html:155
 #, python-format
 msgid "This will rescore %(count)s submission."
 msgid_plural "This will rescore %(count)s submissions."
-msgstr[0] "這將重新評分%(count)s個提交。"
+msgstr[0] "這將重新評分%(count)s筆提交紀錄。"
 
-#: templates/problem/manage_submission.html:168
+#: templates/problem/manage_submission.html:163
 #, python-format
 msgid "Are you sure you want to rescore %(count)s submission?"
 msgid_plural "Are you sure you want to rescore %(count)s submissions?"
 msgstr[0] "您確定您要重新評分%(count)s個提交？"
 
-#: templates/problem/manage_submission.html:173
+#: templates/problem/manage_submission.html:168
 msgid "Rescore all submissions"
-msgstr "重新評分所有提交"
+msgstr "重新評分所有提交紀錄"
 
-#: templates/problem/problem.html:96
+#: templates/problem/problem.html:52
 msgid "View as PDF"
 msgstr ""
 
-#: templates/problem/problem.html:106 templates/problem/problem.html:116
-#: templates/problem/problem.html:121
+#: templates/problem/problem.html:62 templates/problem/problem.html:72
+#: templates/problem/problem.html:77
 msgid "Submit solution"
-msgstr "提交答案"
+msgstr "提交程式碼"
 
-#: templates/problem/problem.html:109
+#: templates/problem/problem.html:65
 #, python-format
 msgid "%(counter)s submission left"
 msgid_plural "%(counter)s submissions left"
 msgstr[0] "還可以提交%(counter)s次"
 
-#: templates/problem/problem.html:117
+#: templates/problem/problem.html:73
 msgid "0 submissions left"
 msgstr "剩下0次提交機會"
 
-#: templates/problem/problem.html:129
+#: templates/problem/problem.html:87
 msgid "My submissions"
 msgstr "我的提交紀錄"
 
-#: templates/problem/problem.html:133
+#: templates/problem/problem.html:91
 msgid "Best submissions"
 msgstr "最佳提交"
 
-#: templates/problem/problem.html:140
+#: templates/problem/problem.html:98
 msgid "Vote on problem points"
 msgstr ""
 
-#: templates/problem/problem.html:142
+#: templates/problem/problem.html:100
 #, python-format
 msgid "Edit points vote (%(points)d)"
 msgstr ""
 
-#: templates/problem/problem.html:146 templates/problem/vote-stats-ajax.html:3
+#: templates/problem/problem.html:104 templates/problem/vote-stats-ajax.html:3
 msgid "Voting statistics"
 msgstr ""
 
-#: templates/problem/problem.html:151
+#: templates/problem/problem.html:109
 msgid "Read editorial"
 msgstr "閱讀題解"
 
-#: templates/problem/problem.html:156
+#: templates/problem/problem.html:114
 msgid "Manage tickets"
 msgstr ""
 
-#: templates/problem/problem.html:160
+#: templates/problem/problem.html:118
 msgid "Edit problem"
 msgstr "編輯題目"
 
-#: templates/problem/problem.html:162
+#: templates/problem/problem.html:120
 msgid "Edit test data"
 msgstr "編輯測試資料"
 
-#: templates/problem/problem.html:167
+#: templates/problem/problem.html:125
 msgid "My tickets"
 msgstr ""
 
-#: templates/problem/problem.html:175
+#: templates/problem/problem.html:133
 msgid "Manage submissions"
-msgstr "管理提交"
+msgstr "管理提交紀錄"
 
-#: templates/problem/problem.html:188 templates/problem/vote-ajax.html:20
+#: templates/problem/problem.html:146 templates/problem/vote-ajax.html:19
 msgid "Points:"
 msgstr "分數："
 
-#: templates/problem/problem.html:191 templates/problem/problem.html:193
+#: templates/problem/problem.html:149 templates/problem/problem.html:151
 msgid "(partial)"
 msgstr "（部分）"
 
-#: templates/problem/problem.html:198 templates/problem/raw.html:61
+#: templates/problem/problem.html:156 templates/problem/raw.html:61
 msgid "Time limit:"
 msgstr "時間限制："
 
-#: templates/problem/problem.html:210 templates/problem/raw.html:70
+#: templates/problem/problem.html:168 templates/problem/raw.html:70
 msgid "Memory limit:"
 msgstr "記憶體限制："
 
-#: templates/problem/problem.html:246
+#: templates/problem/problem.html:204
 msgid "Problem type"
 msgid_plural "Problem types"
 msgstr[0] "題目類型"
 
-#: templates/problem/problem.html:259
+#: templates/problem/problem.html:217
 msgid "Allowed languages"
 msgstr "允許的語言"
 
-#: templates/problem/problem.html:267
+#: templates/problem/problem.html:225
 #, python-format
 msgid "No %(lang)s judge online"
-msgstr "沒有支援 %(lang)s 的裁判機。"
+msgstr "沒有支援 %(lang)s 的裁判機"
 
-#: templates/problem/problem.html:278
+#: templates/problem/problem.html:236
 msgid "Judge:"
 msgid_plural "Judges:"
-msgstr[0] "評測伺服器:"
+msgstr[0] "評測伺服器："
 
-#: templates/problem/problem.html:295
+#: templates/problem/problem.html:253
 msgid "none available"
 msgstr "不可用"
 
-#: templates/problem/problem.html:320
+#: templates/problem/problem.html:284
 msgid "Request clarification"
 msgstr "要求說明"
 
-#: templates/problem/problem.html:322
+#: templates/problem/problem.html:286
 msgid "Report an issue"
 msgstr "回報問題"
 
@@ -5086,8 +5353,8 @@ msgstr "題目類型"
 msgid "Point range"
 msgstr "分數範圍"
 
-#: templates/problem/search-form.html:68 templates/submission/list.html:328
-#: templates/ticket/list.html:189
+#: templates/problem/search-form.html:68 templates/submission/list.html:294
+#: templates/ticket/list.html:176
 msgid "Go"
 msgstr "搜索"
 
@@ -5095,43 +5362,43 @@ msgstr "搜索"
 msgid "Random"
 msgstr "隨機"
 
-#: templates/problem/submission-diff.html:62
-#: templates/status/language-list.html:34 templates/ticket/list.html:200
+#: templates/problem/submission-diff.html:37
+#: templates/status/language-list.html:14 templates/ticket/list.html:187
 msgid "ID"
 msgstr "ID"
 
-#: templates/problem/submission-diff.html:64
+#: templates/problem/submission-diff.html:39
 msgid "Result"
 msgstr "結果"
 
-#: templates/problem/submission-diff.html:66
+#: templates/problem/submission-diff.html:41
 msgid "Date"
 msgstr "日期"
 
-#: templates/problem/submit.html:118
+#: templates/problem/submit.html:114
 msgid "Your source code must contain at most 65536 characters."
 msgstr "您的程式最多包含 65536 個字元。"
 
-#: templates/problem/submit.html:138
+#: templates/problem/submit.html:135
 msgid "Warning!"
 msgstr "警告！"
 
-#: templates/problem/submit.html:139
+#: templates/problem/submit.html:136
 #, python-format
 msgid "Your default language, %(language)s, is unavailable for this problem and has been deselected."
 msgstr "您的默認編程語言，%(language)s，在此題目不可用，且已取消選擇。"
 
-#: templates/problem/submit.html:147
+#: templates/problem/submit.html:144
 #, python-format
 msgid "You have %(left)s submission left"
 msgid_plural "You have %(left)s submissions left"
 msgstr[0] "你還有%(left)s次提交機會"
 
-#: templates/problem/submit.html:152
+#: templates/problem/submit.html:149
 msgid "You have 0 submissions left"
 msgstr "你還有0次提交機會"
 
-#: templates/problem/submit.html:186
+#: templates/problem/submit.html:183
 msgid "No judge is available for this problem."
 msgstr "此題目目前沒有可用的評測伺服器。"
 
@@ -5148,19 +5415,19 @@ msgstr ""
 msgid "Cast vote"
 msgstr ""
 
-#: templates/problem/vote-ajax.html:25
+#: templates/problem/vote-ajax.html:24
 msgid "Justification:"
 msgstr ""
 
-#: templates/problem/vote-ajax.html:27
+#: templates/problem/vote-ajax.html:26
 msgid "A short justification for your vote to this problem's point value (optional)."
 msgstr ""
 
-#: templates/problem/vote-ajax.html:33
+#: templates/problem/vote-ajax.html:32
 msgid "Vote!"
 msgstr ""
 
-#: templates/problem/vote-ajax.html:35
+#: templates/problem/vote-ajax.html:34
 msgid "Delete vote"
 msgstr ""
 
@@ -5216,7 +5483,7 @@ msgstr "或者，您可以回覆此訊息以啟動您的帳戶。您的回覆必
 #: templates/registration/activation_email.html:22
 #, python-format
 msgid "See you soon! If you have problems activating your account, feel free to send us an email at %(email)s."
-msgstr "待會見！如果在啟動帳號時遇到問題，請email %(email)s 。"
+msgstr "待會見！如果在啟動帳號時遇到問題，請email %(email)s。"
 
 #: templates/registration/activation_email.html:25
 #: templates/registration/password_reset_email.html:17
@@ -5232,9 +5499,9 @@ msgstr[0] "請在 %(count)s 天內啟用你的 %(site_name)s 帳號。"
 #: templates/registration/activation_email_subject.txt:1
 #, python-format
 msgid "Activate your %(site_name)s account"
-msgstr "啟用你的 %(site_name)s 帳號。"
+msgstr "啟用你的 %(site_name)s 帳號"
 
-#: templates/registration/email_change.html:20
+#: templates/registration/email_change.html:9
 msgid "Request email change"
 msgstr "要求更改電子郵件"
 
@@ -5254,7 +5521,7 @@ msgstr[0] "請按一下連結以確認此電子郵件變更。該連結將在 %(
 #: templates/registration/email_change_activate_email.txt:14
 #, python-format
 msgid "If you have encountered any problems, feel free to shoot us an email at %(email)s."
-msgstr "如果在啟動帳號時遇到問題，請email %(email)s 。"
+msgstr "如果在啟動帳號時遇到問題，請email %(email)s。"
 
 #: templates/registration/email_change_activate_email.txt:5
 #, python-format
@@ -5265,13 +5532,13 @@ msgstr[0] "請前往此頁面以確認此電子郵件變更。該連結將在 %(
 #: templates/registration/email_change_activate_subject.txt:1
 #, python-format
 msgid "Email change request on %(site_name)s"
-msgstr "%(site_name)s 電子郵件更改請求 "
+msgstr "%(site_name)s 電子郵件更改請求"
 
 #: templates/registration/email_change_notify_email.html:9
 #: templates/registration/email_change_notify_email.txt:2
 #, python-format
 msgid "Someone (hopefully you!) has requested to change the email address associated with your user account at %(site_name)s to %(new_email)s."
-msgstr "有人（希望是你）要求將與您的 %(site_name)s 使用者帳戶關聯的電子郵件地址更改為 %(new_email)s"
+msgstr "有人（希望是你）要求將與您的 %(site_name)s 使用者帳戶關聯的電子郵件地址更改為 %(new_email)s。"
 
 #: templates/registration/email_change_notify_email.html:11
 #: templates/registration/email_change_notify_email.txt:4
@@ -5292,28 +5559,28 @@ msgstr "如果不是您，請更改您的密碼並立即回覆此郵件。"
 #: templates/registration/email_change_notify_subject.txt:1
 #, python-format
 msgid "Alert: Email change request on %(site_name)s"
-msgstr "Alert: %(site_name)s 電子郵件更改請求 "
+msgstr "警報：%(site_name)s 電子郵件更改請求"
 
-#: templates/registration/login.html:35
+#: templates/registration/login.html:36
 msgid "Invalid username or password."
-msgstr "無效的使用者名稱或密碼."
+msgstr "無效的使用者名稱或密碼。"
 
-#: templates/registration/login.html:53
-#: templates/registration/two_factor_auth.html:92
+#: templates/registration/login.html:54
+#: templates/registration/two_factor_auth.html:76
 msgid "Login!"
 msgstr "登錄！"
 
-#: templates/registration/login.html:56
+#: templates/registration/login.html:58
 msgid "Forgot your password?"
 msgstr "忘記密碼？"
 
-#: templates/registration/login.html:59
+#: templates/registration/login.html:61
 msgid "Or log in with..."
 msgstr "或使用…"
 
 #: templates/registration/logout.html:3
 msgid "See you later!"
-msgstr "等會兒見!"
+msgstr "等會兒見！"
 
 #: templates/registration/password_change_done.html:3
 msgid "Your password was successfully changed."
@@ -5321,7 +5588,7 @@ msgstr "您的密碼已成功變更。"
 
 #: templates/registration/password_change_form.html:7
 msgid "We found your password in [a database of compromised passwords][0]."
-msgstr "我們在 [一個密碼洩漏資料庫][0] 中找到您的密碼。"
+msgstr "我們在[一個密碼洩漏資料庫][0]中找到您的密碼。"
 
 #: templates/registration/password_change_form.html:8
 msgid "To protect your account, we are requiring you to change your password to a more secure password."
@@ -5331,7 +5598,7 @@ msgstr "為了保護您的帳戶，請更改更安全的密碼。"
 msgid "Change Password"
 msgstr "更改密碼"
 
-#: templates/registration/password_reset.html:7
+#: templates/registration/password_reset.html:8
 msgid "Send Reset Email"
 msgstr "發送重置電子郵件"
 
@@ -5343,7 +5610,7 @@ msgstr "您已成功設置密碼。您現在可以登入了。"
 msgid "Reset Password"
 msgstr "重設密碼"
 
-#: templates/registration/password_reset_confirm.html:12
+#: templates/registration/password_reset_confirm.html:13
 msgid "Invalid password reset link."
 msgstr "無效的密碼重置連結。"
 
@@ -5368,7 +5635,7 @@ msgstr "若要重設帳號「%(username)s」的密碼，請點選此連結。"
 #: templates/registration/password_reset_email.html:14
 #, python-format
 msgid "See you soon! If you have problems resetting your password, feel free to shoot us an email at %(email)s."
-msgstr "待會見！如果在重設帳號時遇到問題，請email %(email)s 。"
+msgstr "待會見！如果在重設帳號時遇到問題，請email %(email)s。"
 
 #: templates/registration/password_reset_email.txt:1
 #, python-format
@@ -5377,11 +5644,11 @@ msgstr "您會收到此信件是因為您在%(site_name)s要求重置密碼。"
 
 #: templates/registration/password_reset_email.txt:3
 msgid "Please go to the following page and choose a new password:"
-msgstr "請到以下頁面選擇新的密碼"
+msgstr "請到以下頁面選擇新的密碼："
 
 #: templates/registration/password_reset_email.txt:7
 msgid "Your username, in case you've forgotten:"
-msgstr "您的使用者名稱，萬一您忘記"
+msgstr "您的使用者名稱，萬一您忘記："
 
 #: templates/registration/password_reset_email.txt:9
 msgid "Thanks for using our site!"
@@ -5397,8 +5664,8 @@ msgstr "%(site_name)s團隊"
 msgid "Password reset on %(site_name)s"
 msgstr "在 %(site_name)s 上重置密碼"
 
-#: templates/registration/profile_creation.html:38
-#: templates/registration/username_select.html:7
+#: templates/registration/profile_creation.html:39
+#: templates/registration/username_select.html:8
 msgid "Continue >"
 msgstr "繼續  >"
 
@@ -5410,149 +5677,149 @@ msgstr "現在不開放註冊，請聯絡管理員。"
 msgid "You have successfully been registered. An email has been sent to the email address you provided to confirm your registration."
 msgstr "您已成功註冊。已發送一封電子郵件到您的電子郵件地址以確認您的註冊。"
 
-#: templates/registration/registration_form.html:145
+#: templates/registration/registration_form.html:41
 msgid "Email"
 msgstr "電子郵件"
 
-#: templates/registration/registration_form.html:166
+#: templates/registration/registration_form.html:62
 msgid "(again, for confirmation)"
 msgstr "（再次輸入密碼）"
 
-#: templates/registration/registration_form.html:173
+#: templates/registration/registration_form.html:69
 msgid "(select your closest major city)"
 msgstr "選擇離您最近的主要城市"
 
-#: templates/registration/registration_form.html:178
+#: templates/registration/registration_form.html:74
 msgid "pick from map"
 msgstr "從地圖中選取"
 
-#: templates/registration/registration_form.html:183
+#: templates/registration/registration_form.html:79
 msgid "Default language"
 msgstr "預設語言"
 
-#: templates/registration/registration_form.html:186
+#: templates/registration/registration_form.html:82
 msgid "Affiliated organizations"
 msgstr "所屬組織"
 
-#: templates/registration/registration_form.html:195
-#: templates/user/edit-profile.html:321
+#: templates/registration/registration_form.html:90
+#: templates/user/edit-profile.html:239
 msgid "Notify me about upcoming contests"
 msgstr "有比賽時通知我"
 
-#: templates/registration/registration_form.html:209
+#: templates/registration/registration_form.html:104
 msgid "By registering, you agree to our [Terms & Conditions][0]."
 msgstr "註冊即表示您同意我們的[服務條款][0]。"
 
-#: templates/registration/registration_form.html:212
+#: templates/registration/registration_form.html:107
 msgid "Register!"
-msgstr "註冊!"
+msgstr "註冊！"
 
-#: templates/registration/totp_disable.html:31
+#: templates/registration/totp_disable.html:7
 msgid "To protect your account, you must first authenticate before you can disable Two Factor Authentication."
 msgstr "為了保護您的帳戶，您必須先進行身份驗證才能停用雙重要素驗證。"
 
-#: templates/registration/totp_disable.html:38
-#: templates/registration/two_factor_auth.html:79
+#: templates/registration/totp_disable.html:13
+#: templates/registration/two_factor_auth.html:63
 msgid "Enter the 6-digit code generated by your app or one of your 16-character scratch codes:"
 msgstr "輸入您的應用程式所生成的6位數代碼或者一個16位一次性代碼："
 
-#: templates/registration/totp_disable.html:41
+#: templates/registration/totp_disable.html:16
 msgid "Disable Two Factor Authentication"
 msgstr "停用兩步驟驗證"
 
-#: templates/registration/totp_enable.html:72
+#: templates/registration/totp_enable.html:40
 msgid "Scan this code with your authenticator app:"
-msgstr "在您的2FA應用程式中掃描此 QR Code"
+msgstr "在您的2FA應用程式中掃描此 QR Code："
 
-#: templates/registration/totp_enable.html:73
+#: templates/registration/totp_enable.html:41
 msgid "QR code"
 msgstr "二維碼"
 
-#: templates/registration/totp_enable.html:74
+#: templates/registration/totp_enable.html:42
 msgid "Or enter this code manually:"
-msgstr "或手動輸入此代碼:"
+msgstr "或手動輸入此代碼："
 
-#: templates/registration/totp_enable.html:85
+#: templates/registration/totp_enable.html:51
 msgid "Enter the 6-digit code generated by your app:"
-msgstr "輸入您2FA應用程式生成的6位數代碼:"
+msgstr "輸入您2FA應用程式生成的6位數代碼："
 
-#: templates/registration/totp_enable.html:90
+#: templates/registration/totp_enable.html:56
 msgid "Edit Two Factor Authentication"
 msgstr "編輯兩步驟驗證"
 
-#: templates/registration/totp_enable.html:92
+#: templates/registration/totp_enable.html:58
 msgid "Enable Two Factor Authentication"
 msgstr "啟用兩步驟驗證"
 
-#: templates/registration/totp_enable.html:98
-#: templates/user/edit-profile.html:396
+#: templates/registration/totp_enable.html:65
+#: templates/user/edit-profile.html:311
 msgid "Below is a list of one-time use scratch codes."
 msgstr "以下是備用碼列表。"
 
-#: templates/registration/totp_enable.html:99
-#: templates/user/edit-profile.html:397
+#: templates/registration/totp_enable.html:66
+#: templates/user/edit-profile.html:312
 msgid "These codes can only be used once and are for emergency use."
 msgstr "這些代碼只能在緊急情況時使用一次。"
 
-#: templates/registration/totp_enable.html:100
-#: templates/user/edit-profile.html:398
+#: templates/registration/totp_enable.html:67
+#: templates/user/edit-profile.html:313
 msgid "You can use these codes to login to your account or disable two-factor authentication."
 msgstr "您可以使用這些代碼登入您的帳戶或停用兩步驟驗證。"
 
-#: templates/registration/totp_enable.html:101
+#: templates/registration/totp_enable.html:68
 msgid "If you ever need more scratch codes, you can regenerate them on the edit profile tab."
 msgstr "如果你需要更多的備用碼，你可以在編輯個人資料頁面重新生成。"
 
-#: templates/registration/totp_enable.html:102
-#: templates/user/edit-profile.html:400
+#: templates/registration/totp_enable.html:69
+#: templates/user/edit-profile.html:315
 msgid "Please write these down and keep them in a secure location."
 msgstr "請將備用碼記下來並保存在安全的地方。"
 
-#: templates/registration/totp_enable.html:103
+#: templates/registration/totp_enable.html:70
 msgid "These codes will never be shown again after you enable two-factor authentication."
 msgstr "啟用兩步驟驗證後，將無法再次查看這些代碼。"
 
-#: templates/registration/totp_enable.html:108
+#: templates/registration/totp_enable.html:76
 msgid "Important:"
 msgstr "重要事項："
 
-#: templates/registration/totp_enable.html:109
+#: templates/registration/totp_enable.html:77
 #, python-format
 msgid "If you lose your authentication device and are unable to use your scratch codes, %(site_name)s admins will NOT be able to recover your account. Please keep your scratch codes safe!"
-msgstr "如果您遺失的您的備用碼且無法使用兩步驟驗證，%(site_name)s 管理員將無法復原您的帳戶。請務必妥善保管備用碼!"
+msgstr "如果您遺失的您的備用碼且無法使用兩步驟驗證，%(site_name)s 管理員將無法復原您的帳戶。請務必妥善保管備用碼！"
 
-#: templates/registration/two_factor_auth.html:33
-#: templates/user/edit-profile.html:159
+#: templates/registration/two_factor_auth.html:17
+#: templates/user/edit-profile.html:75
 msgid "WebAuthn is not supported by your browser."
 msgstr "你的瀏覽器不支援 WebAuthn。"
 
-#: templates/registration/two_factor_auth.html:54
-#: templates/user/edit-profile.html:183
+#: templates/registration/two_factor_auth.html:38
+#: templates/user/edit-profile.html:99
 msgid "Failed to contact server."
 msgstr "連接伺服器失敗。"
 
-#: templates/registration/two_factor_auth.html:81
+#: templates/registration/two_factor_auth.html:65
 msgid "Enter one of your 16-character scratch codes:"
-msgstr "輸入你的16位備用碼之一:"
+msgstr "輸入你的16位備用碼之一："
 
-#: templates/registration/two_factor_auth.html:89
+#: templates/registration/two_factor_auth.html:73
 msgid "Use security key"
 msgstr "使用安全金鑰"
 
-#: templates/registration/two_factor_auth.html:94
+#: templates/registration/two_factor_auth.html:78
 msgid "Use scratch code"
 msgstr "使用備用碼"
 
-#: templates/registration/two_factor_auth.html:98
+#: templates/registration/two_factor_auth.html:83
 #, python-format
 msgid "If you lost your authentication device and are unable to use your scratch codes, please contact us at %(email)s."
 msgstr "如果您遺失了您的身份驗證裝置且無法使用您的一次性代碼，請聯繫我們 %(email)s。"
 
-#: templates/stats/language.html:11
+#: templates/stats/language.html:8
 msgid "Submission Statistics"
 msgstr "提交統計"
 
-#: templates/stats/language.html:21
+#: templates/stats/language.html:28
 msgid "AC Submissions by Language"
 msgstr "語言的AC提交"
 
@@ -5585,9 +5852,9 @@ msgstr "N/A"
 
 #: templates/status/judge-status-table.html:66
 msgid "There are no judges available at this time."
-msgstr "無可用的裁判機"
+msgstr "無可用的裁判機。"
 
-#: templates/status/language-list.html:36
+#: templates/status/language-list.html:16
 msgid "Runtime Info"
 msgstr "Runtime 資訊"
 
@@ -5621,64 +5888,64 @@ msgstr "評分時裁判機發生了內部錯誤。"
 msgid "Error information"
 msgstr "錯誤訊息"
 
-#: templates/submission/list.html:35 templates/submission/status.html:81
+#: templates/submission/list.html:35 templates/submission/status.html:80
 msgid "Are you sure you want to rejudge?"
-msgstr "您確定要重新評測嗎?"
+msgstr "您確定要重新評測嗎？"
 
-#: templates/submission/list.html:75
+#: templates/submission/list.html:66
 msgid "Filter by status..."
 msgstr "按狀態篩選..."
 
-#: templates/submission/list.html:82
+#: templates/submission/list.html:73
 msgid "Filter by language..."
 msgstr "按語言篩選…"
 
-#: templates/submission/list.html:306
+#: templates/submission/list.html:272
 msgid "Filter submissions"
 msgstr "篩選提交紀錄"
 
-#: templates/submission/list.html:342
+#: templates/submission/list.html:307
 msgid "Total:"
 msgstr "總計："
 
-#: templates/submission/list.html:352
+#: templates/submission/list.html:316
 msgid "You were disconnected. Refresh to show latest updates."
 msgstr "你已離線，重整以查看即時動態。"
 
-#: templates/submission/row.html:44
+#: templates/submission/row.html:47
 #, python-format
 msgid "Case #%(case)s"
 msgstr ""
 
-#: templates/submission/row.html:54
+#: templates/submission/row.html:57
 msgid "view"
 msgstr "查看"
 
-#: templates/submission/row.html:59
+#: templates/submission/row.html:62
 msgid "rejudge"
 msgstr "重新評測"
 
-#: templates/submission/row.html:64
+#: templates/submission/row.html:67
 msgid "This submission has been locked, and cannot be rejudged."
 msgstr "這筆提交紀錄已被鎖定，無法重新評測。"
 
-#: templates/submission/row.html:65
+#: templates/submission/row.html:68
 msgid "locked"
 msgstr "已锁定"
 
-#: templates/submission/row.html:71
+#: templates/submission/row.html:74
 msgid "admin"
 msgstr "管理"
 
-#: templates/submission/source.html:25
+#: templates/submission/source.html:3
 msgid "View status"
 msgstr "查看狀態"
 
-#: templates/submission/source.html:26
+#: templates/submission/source.html:4
 msgid "View raw source"
 msgstr "查看原始碼"
 
-#: templates/submission/source.html:28 templates/submission/status.html:75
+#: templates/submission/source.html:6 templates/submission/status.html:74
 msgid "Resubmit"
 msgstr "重新提交"
 
@@ -5706,73 +5973,73 @@ msgstr "前測執行結果"
 msgid "Execution Results"
 msgstr "執行結果"
 
-#: templates/submission/status-testcases.html:51
+#: templates/submission/status-testcases.html:54
 #, python-format
 msgid "Batch #%(id)d"
 msgstr ""
 
-#: templates/submission/status-testcases.html:64
+#: templates/submission/status-testcases.html:67
 #, python-format
 msgid "Case #%(id)d:"
 msgstr ""
 
-#: templates/submission/status-testcases.html:66
+#: templates/submission/status-testcases.html:69
 #, python-format
 msgid "Pretest #%(id)d:"
-msgstr "前測 #%(id)d"
+msgstr "前測 #%(id)d："
 
-#: templates/submission/status-testcases.html:68
+#: templates/submission/status-testcases.html:71
 #, python-format
 msgid "Test case #%(id)d:"
 msgstr ""
 
-#: templates/submission/status-testcases.html:101
+#: templates/submission/status-testcases.html:104
 msgid "Your output (clipped)"
 msgstr "您的輸出（部分）"
 
-#: templates/submission/status-testcases.html:113
+#: templates/submission/status-testcases.html:116
 msgid "Judge feedback"
 msgstr "判題反饋"
 
-#: templates/submission/status-testcases.html:129
+#: templates/submission/status-testcases.html:132
 msgid "Resources:"
-msgstr "相關資源"
+msgstr "相關資源："
 
-#: templates/submission/status-testcases.html:138
+#: templates/submission/status-testcases.html:141
 msgid "Maximum single-case runtime:"
 msgstr "最大單次運行時間："
 
-#: templates/submission/status-testcases.html:143
+#: templates/submission/status-testcases.html:146
 msgid "Final pretest score:"
 msgstr "最終前測得分："
 
-#: templates/submission/status-testcases.html:145
+#: templates/submission/status-testcases.html:148
 msgid "Final score:"
 msgstr "最終得分："
 
-#: templates/submission/status-testcases.html:152
-#: templates/submission/status-testcases.html:156
+#: templates/submission/status-testcases.html:155
+#: templates/submission/status-testcases.html:159
 #, python-format
 msgid "%(points)s/%(total)s points"
 msgstr "%(points)s/%(total)s 分"
 
-#: templates/submission/status-testcases.html:161
+#: templates/submission/status-testcases.html:164
 msgid "Passing pretests does not guarantee a full score on system tests."
 msgstr "透過前測不代表程式可以通過完整測試。"
 
-#: templates/submission/status-testcases.html:164
+#: templates/submission/status-testcases.html:167
 msgid "Submission aborted!"
 msgstr "提交中斷！"
 
-#: templates/submission/status.html:73
+#: templates/submission/status.html:72
 msgid "View source"
 msgstr "檢視原始碼"
 
-#: templates/submission/status.html:110
+#: templates/submission/status.html:105
 msgid "Press Ctrl-Enter or Command-Enter to abort."
 msgstr "按下 Ctrl-Enter 或 Command-Enter 以中止。"
 
-#: templates/submission/status.html:112
+#: templates/submission/status.html:107
 msgid "Abort"
 msgstr "停止"
 
@@ -5805,32 +6072,32 @@ msgstr ""
 msgid "Closed: "
 msgstr ""
 
-#: templates/ticket/list.html:157
+#: templates/ticket/list.html:144
 msgid "Use desktop notification"
 msgstr ""
 
-#: templates/ticket/list.html:163
+#: templates/ticket/list.html:150
 msgid "Hide closed tickets"
 msgstr ""
 
-#: templates/ticket/list.html:168
+#: templates/ticket/list.html:155
 msgid "Show my tickets only"
 msgstr ""
 
-#: templates/ticket/list.html:172
+#: templates/ticket/list.html:159
 msgid "Filing user"
 msgstr ""
 
-#: templates/ticket/list.html:181 templates/ticket/ticket.html:196
+#: templates/ticket/list.html:168 templates/ticket/ticket.html:196
 msgid "Assignee"
 msgid_plural "Assignees"
 msgstr[0] ""
 
-#: templates/ticket/list.html:201
+#: templates/ticket/list.html:188
 msgid "Title"
 msgstr "標題"
 
-#: templates/ticket/list.html:203
+#: templates/ticket/list.html:190
 msgid "Assignees"
 msgstr ""
 
@@ -5885,148 +6152,148 @@ msgstr "這裡甚麼都沒有。"
 msgid "Rank"
 msgstr "排名"
 
-#: templates/user/base-users.html:15 templates/user/base-users.html:59
+#: templates/user/base-users.html:16 templates/user/base-users.html:55
 msgid "Search by handle..."
 msgstr "使用者搜索…"
 
-#: templates/user/edit-profile.html:102
+#: templates/user/edit-profile.html:18
 msgid "The administrators for this site require all the staff to have Two-factor Authentication enabled, so it may not be disabled at this time."
 msgstr "此網站的管理員要求所有管理員啟用兩步驟驗證，所以可能無法停用。"
 
-#: templates/user/edit-profile.html:107
+#: templates/user/edit-profile.html:23
 msgid "Are you sure you want to generate or regenerate your API token?"
 msgstr "您確定要生成或重新生成您的API金鑰？"
 
-#: templates/user/edit-profile.html:108
+#: templates/user/edit-profile.html:24
 msgid "This will invalidate any previous API tokens."
 msgstr "之前的API金鑰都將失效。"
 
-#: templates/user/edit-profile.html:109
+#: templates/user/edit-profile.html:25
 msgid "It also allows access to your account without Two-factor Authentication."
 msgstr "這還會允許在不透過兩步驟驗證的情況下登入你的帳號。"
 
-#: templates/user/edit-profile.html:110
+#: templates/user/edit-profile.html:26
 msgid "You will not be able to view your API token after you leave this page!"
 msgstr "離開此頁面後，您將無法查看您的API金鑰！"
 
-#: templates/user/edit-profile.html:111 templates/user/edit-profile.html:205
+#: templates/user/edit-profile.html:27 templates/user/edit-profile.html:121
 msgid "Generating..."
 msgstr "正在生成…"
 
-#: templates/user/edit-profile.html:125 templates/user/edit-profile.html:360
+#: templates/user/edit-profile.html:41 templates/user/edit-profile.html:275
 msgid "Remove"
 msgstr "刪除"
 
-#: templates/user/edit-profile.html:135
+#: templates/user/edit-profile.html:51
 msgid "Are you sure you want to remove your API token?"
 msgstr "您確定要刪除您的API金鑰？"
 
-#: templates/user/edit-profile.html:142 templates/user/edit-profile.html:364
-#: templates/user/edit-profile.html:392
+#: templates/user/edit-profile.html:58 templates/user/edit-profile.html:279
+#: templates/user/edit-profile.html:307
 msgid "Generate"
 msgstr "生成"
 
-#: templates/user/edit-profile.html:188
+#: templates/user/edit-profile.html:104
 msgid "Are you sure you want to delete this security key?"
 msgstr "您確定要移除這把安全金鑰嗎？"
 
-#: templates/user/edit-profile.html:202
+#: templates/user/edit-profile.html:118
 msgid "Are you sure you want to generate or regenerate a new set of scratch codes?"
 msgstr "您确定要生成或重新生成一組新的備用碼？"
 
-#: templates/user/edit-profile.html:203
+#: templates/user/edit-profile.html:119
 msgid "This will invalidate any previous scratch codes you have."
 msgstr "之前的備用碼將會失效。"
 
-#: templates/user/edit-profile.html:204 templates/user/edit-profile.html:401
+#: templates/user/edit-profile.html:120 templates/user/edit-profile.html:316
 msgid "You will not be able to view your scratch codes after you leave this page!"
 msgstr "離開此頁面後，您將無法重新查看你的備用碼！"
 
-#: templates/user/edit-profile.html:273
+#: templates/user/edit-profile.html:194
 msgid "Self-description:"
 msgstr "自我介紹："
 
-#: templates/user/edit-profile.html:280
+#: templates/user/edit-profile.html:201
 msgid "Select your closest major city"
 msgstr "選擇離您最近的主要城市"
 
-#: templates/user/edit-profile.html:281
+#: templates/user/edit-profile.html:202
 msgid "Time zone:"
 msgstr "時區："
 
-#: templates/user/edit-profile.html:285
+#: templates/user/edit-profile.html:206
 msgid "Language:"
 msgstr "語言："
 
-#: templates/user/edit-profile.html:289
+#: templates/user/edit-profile.html:210
 msgid "Site theme:"
-msgstr "網站主題:"
+msgstr "網站主題："
 
-#: templates/user/edit-profile.html:293
+#: templates/user/edit-profile.html:214
 msgid "Editor theme:"
 msgstr "編輯器主題："
 
-#: templates/user/edit-profile.html:298
+#: templates/user/edit-profile.html:219
 msgid "Math engine:"
 msgstr ""
 
-#: templates/user/edit-profile.html:307
+#: templates/user/edit-profile.html:227
 msgid "Affiliated organizations:"
-msgstr "所屬組織:"
+msgstr "所屬組織："
 
-#: templates/user/edit-profile.html:333
+#: templates/user/edit-profile.html:248
 msgid "Change your avatar"
 msgstr "更改頭像"
 
-#: templates/user/edit-profile.html:338
+#: templates/user/edit-profile.html:253
 msgid "Change your password"
 msgstr "更改密碼"
 
-#: templates/user/edit-profile.html:355
+#: templates/user/edit-profile.html:270
 msgid "API token:"
 msgstr "API令牌："
 
-#: templates/user/edit-profile.html:361 templates/user/edit-profile.html:389
+#: templates/user/edit-profile.html:276 templates/user/edit-profile.html:304
 msgid "Hidden"
 msgstr "隱藏"
 
-#: templates/user/edit-profile.html:374
+#: templates/user/edit-profile.html:289
 msgid "Two-factor authentication is enabled:"
-msgstr "已啟用兩步驟驗證:"
+msgstr "已啟用兩步驟驗證："
 
-#: templates/user/edit-profile.html:385
+#: templates/user/edit-profile.html:300
 msgid "Scratch codes:"
-msgstr "備用碼:"
+msgstr "備用碼："
 
-#: templates/user/edit-profile.html:399
+#: templates/user/edit-profile.html:314
 msgid "If you ever need more scratch codes, you can regenerate them here."
 msgstr "如果你需要更多備用碼，可以在這裡重新生成。"
 
-#: templates/user/edit-profile.html:407
+#: templates/user/edit-profile.html:321
 msgid "Two-factor Authentication is disabled:"
-msgstr "已停用兩步驟驗證:"
+msgstr "已停用兩步驟驗證："
 
-#: templates/user/edit-profile.html:415
+#: templates/user/edit-profile.html:328
 msgid "Security keys:"
-msgstr "安全性密鑰"
+msgstr "安全性密鑰："
 
-#: templates/user/edit-profile.html:425
+#: templates/user/edit-profile.html:335
 msgid "Delete"
 msgstr "刪除"
 
-#: templates/user/edit-profile.html:432
+#: templates/user/edit-profile.html:341
 msgid "Enter a name for this key"
 msgstr "為此金鑰命名"
 
-#: templates/user/edit-profile.html:433
+#: templates/user/edit-profile.html:342
 msgid "Add"
 msgstr "新增"
 
-#: templates/user/edit-profile.html:441
+#: templates/user/edit-profile.html:348
 msgid "User-script:"
-msgstr "使用者網頁腳本"
+msgstr "使用者網頁腳本："
 
-#: templates/user/edit-profile.html:445
+#: templates/user/edit-profile.html:351
 msgid "Update profile"
 msgstr "更新個人檔案"
 
@@ -6035,53 +6302,53 @@ msgstr "更新個人檔案"
 msgid "weighted %(percent)s (%(pp)spp)"
 msgstr ""
 
-#: templates/user/prepare-data.html:64
+#: templates/user/prepare-data.html:24
 msgid "Are you sure you want to prepare a download?"
 msgstr ""
 
-#: templates/user/prepare-data.html:79
+#: templates/user/prepare-data.html:39
 msgid "We are currently preparing your data."
 msgstr ""
 
-#: templates/user/prepare-data.html:81
+#: templates/user/prepare-data.html:42
 msgid "Track progress"
 msgstr ""
 
-#: templates/user/prepare-data.html:85
+#: templates/user/prepare-data.html:47
 #, python-format
 msgid "You may only prepare a new data download once every %(duration)s."
 msgstr ""
 
-#: templates/user/prepare-data.html:87
+#: templates/user/prepare-data.html:49
 msgid "Once your data is ready, you will find a download link on this page."
 msgstr ""
 
-#: templates/user/prepare-data.html:104
+#: templates/user/prepare-data.html:66
 msgid "Submissions"
 msgstr "提交"
 
-#: templates/user/prepare-data.html:121
-msgid "Prepare new download"
-msgstr ""
-
-#: templates/user/prepare-data.html:123
-msgid "Prepare download"
-msgstr ""
-
-#: templates/user/prepare-data.html:127
+#: templates/user/prepare-data.html:78
 msgid "Download prepared data"
 msgstr ""
 
-#: templates/user/prepare-data.html:133
+#: templates/user/prepare-data.html:82
+msgid "Prepare new download"
+msgstr ""
+
+#: templates/user/prepare-data.html:84
+msgid "Prepare download"
+msgstr ""
+
+#: templates/user/prepare-data.html:91
 msgid "Your data is ready!"
 msgstr ""
 
-#: templates/user/prepare-data.html:135
+#: templates/user/prepare-data.html:93
 #, python-format
 msgid "You will need to wait %(countdown)s to prepare a new data download."
 msgstr ""
 
-#: templates/user/prepare-data.html:137
+#: templates/user/prepare-data.html:96
 msgid "Download data"
 msgstr "下載資料"
 
@@ -6105,43 +6372,43 @@ msgstr ""
 msgid "This user has not shared any information."
 msgstr ""
 
-#: templates/user/user-about.html:58
+#: templates/user/user-about.html:56
 msgid "Sun"
 msgstr "星期日"
 
-#: templates/user/user-about.html:63
+#: templates/user/user-about.html:56
 msgid "Mon"
 msgstr "星期一"
 
-#: templates/user/user-about.html:68
+#: templates/user/user-about.html:56
 msgid "Tues"
 msgstr "星期二"
 
-#: templates/user/user-about.html:73
+#: templates/user/user-about.html:56
 msgid "Wed"
 msgstr "星期三"
 
-#: templates/user/user-about.html:78
+#: templates/user/user-about.html:56
 msgid "Thurs"
 msgstr "星期四"
 
-#: templates/user/user-about.html:83
+#: templates/user/user-about.html:56
 msgid "Fri"
 msgstr "星期五"
 
-#: templates/user/user-about.html:88
+#: templates/user/user-about.html:56
 msgid "Sat"
 msgstr "星期六"
 
-#: templates/user/user-about.html:97
+#: templates/user/user-about.html:68
 msgid "Less"
 msgstr "收起"
 
-#: templates/user/user-about.html:103
+#: templates/user/user-about.html:74
 msgid "More"
 msgstr "更多"
 
-#: templates/user/user-about.html:111
+#: templates/user/user-about.html:82
 msgid "Rating history"
 msgstr ""
 

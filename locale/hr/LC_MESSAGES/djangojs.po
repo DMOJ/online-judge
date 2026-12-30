@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: dmoj\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2023-01-23 05:23+0000\n"
-"PO-Revision-Date: 2023-01-24 00:51\n"
+"POT-Creation-Date: 2026-12-30 03:35+0000\n"
+"PO-Revision-Date: 2026-12-30 04:25\n"
 "Last-Translator: \n"
 "Language-Team: Croatian\n"
 "Language: hr_HR\n"
@@ -17,7 +17,7 @@ msgstr ""
 "X-Crowdin-File: djangojs.po\n"
 "X-Crowdin-File-ID: 12\n"
 
-#: resources/common.js:194
+#: resources/common.js:153
 msgctxt "time format with day"
 msgid "%d day %h:%m:%s"
 msgid_plural "%d days %h:%m:%s"
@@ -25,63 +25,63 @@ msgstr[0] "%d dan %h:%m:%s"
 msgstr[1] "%d dana %h:%m:%s"
 msgstr[2] "%d dana %h:%m:%s"
 
-#: resources/common.js:197
+#: resources/common.js:156
 msgctxt "time format without day"
 msgid "%h:%m:%s"
 msgstr "%h:%m:%s"
 
 #: resources/problem-vote.js:11
 msgid "Vote on problem points"
-msgstr ""
+msgstr "Glasaj na bodovima problema"
 
 #: resources/problem-vote.js:16
 #, javascript-format
 msgid "Unable to delete vote: %s"
-msgstr ""
+msgstr "Ne mogu izbrisati glas: %s"
 
 #: resources/problem-vote.js:28
 #, javascript-format
 msgid "Edit points vote (%s)"
-msgstr ""
+msgstr "Uredi glas bodova (%s)"
 
 #: resources/problem-vote.js:34
 #, javascript-format
 msgid "Unable to cast vote: %s"
-msgstr ""
+msgstr "Ne mogu glasati: %s"
 
 #: resources/problem-vote.js:63
 msgid "Number of votes for this point value"
-msgstr ""
+msgstr "Broj glasova za ovu vrijednost bodova"
 
 #: resources/user_profile.js:47
 msgid "past year"
-msgstr ""
+msgstr "prošla godina"
 
 #: resources/user_profile.js:64
 msgid "%(cnt)d total submission"
 msgid_plural "%(cnt)d total submissions"
-msgstr[0] ""
+msgstr[0] "%(cnt)d ukupno predanih rješenja"
 msgstr[1] ""
 msgstr[2] ""
 
 #: resources/user_profile.js:69
 msgid "%(cnt)d submission in the last year"
 msgid_plural "%(cnt)d submissions in the last year"
-msgstr[0] ""
+msgstr[0] "%(cnt)d predana rješenja u zadnjih godinu dana"
 msgstr[1] ""
 msgstr[2] ""
 
 #: resources/user_profile.js:74
 msgid "%(cnt)d submission in %(year)d"
 msgid_plural "%(cnt)d submissions in %(year)d"
-msgstr[0] ""
+msgstr[0] "%(cnt)d predana rješenja u %(year)d"
 msgstr[1] ""
 msgstr[2] ""
 
 #: resources/user_profile.js:88
 msgid "%(cnt)d submission on %(date)s"
 msgid_plural "%(cnt)d submissions on %(date)s"
-msgstr[0] ""
+msgstr[0] "%(cnt)d predana rješenja na datum %(date)s"
 msgstr[1] ""
 msgstr[2] ""
 
