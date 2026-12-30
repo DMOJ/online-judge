@@ -142,14 +142,6 @@
     display: none;
 }
 
-#statistics-table tr:not(:first-child) td {
-    border-top: 1px solid white !important;
-}
-
-#statistics-table tr:not(:last-child) td:not(:last-child) {
-    border-right: 1px solid white;
-}
-
 .submission-filter {
     --side-width: 100%;
 }
@@ -205,17 +197,6 @@
     margin: 0;
     font: inherit;
     white-space: pre;
-}
-
-.statistics-table {
-    .status {
-        font-weight: bold;
-        text-align: left;
-    }
-
-    .count {
-        color: black;
-    }
 }
 
 .case-statuses {

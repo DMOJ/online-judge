@@ -31,13 +31,6 @@ img {
     width: 100%;
 }
 
-table.sortable thead {
-    background-color: $color_primary10;
-    color: #666;
-    font-weight: bold;
-    cursor: default;
-}
-
 canvas {
     color: $color_muted;
 }
@@ -88,10 +81,6 @@ details {
         padding-bottom: 5px;
         border-bottom: 1px solid $color_primary25;
     }
-}
-
-.dashed {
-    border-bottom: 1px dashed $color_primary25;
 }
 
 th {
@@ -317,8 +306,6 @@ math {
     #page-container {
         border-left: none;
         border-right: none;
-        border-bottom-left-radius: 0;
-        border-bottom-right-radius: 0;
     }
 }
 
