@@ -270,8 +270,6 @@ ul:has(> .contest-join-pseudotab) {
 }
 
 .contest-participation-operation {
-    float: right;
-
     .fa {
         color: $color_muted;
     }
@@ -293,21 +291,17 @@ ul:has(> .contest-join-pseudotab) {
 }
 
 #ranking-table {
-    @media (max-width: $phone) {
-        .user-name {
-            min-width: 6em;
-
-            a {
-                display: inline-block;
-                max-width: 8em;
-                overflow-wrap: anywhere;
-            }
-        }
+    // The name is on the left of the line, the actions are on the right.
+    .user-name {
+        white-space: nowrap;
+        text-align-last: justify;
     }
 
     // The parent of the tooltip with the start time.
     .user-name > span {
+        display: inline-block;
         position: relative;
+        text-align-last: auto;
     }
 
     td {
