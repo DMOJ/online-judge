@@ -22,7 +22,6 @@ from django.utils import timezone
 from django.utils.functional import cached_property
 from django.utils.html import format_html
 from django.utils.safestring import mark_safe
-from django.utils.timezone import make_aware
 from django.utils.translation import gettext as _, gettext_lazy
 from django.views.generic import ListView, TemplateView, View
 from django.views.generic.detail import DetailView, SingleObjectMixin
@@ -500,7 +499,6 @@ class ContestCalendar(TitleMixin, ContestListMixin, TemplateView):
         return self.render_to_response(context)
 
     def get_contest_data(self, start, end):
-        end += timedelta(days=1)
         contests = self.get_queryset().filter(Q(start_time__gte=start, start_time__lt=end) |
                                               Q(end_time__gte=start, end_time__lt=end))
         starts, ends, oneday = (defaultdict(list) for i in range(3))
@@ -516,8 +514,12 @@ class ContestCalendar(TitleMixin, ContestListMixin, TemplateView):
 
     def get_table(self):
         calendar = Calendar(self.firstweekday).monthdatescalendar(self.year, self.month)
-        starts, ends, oneday = self.get_contest_data(make_aware(datetime.datetime.combine(calendar[0][0], time.min)),
-                                                     make_aware(datetime.datetime.combine(calendar[-1][-1], time.min)))
+        # Midnight can happen twice or not at all when the clocks change. In UTC it happens once, and is less than a day
+        # away in all time zones.
+        starts, ends, oneday = self.get_contest_data(
+            datetime.datetime.combine(calendar[0][0] - timedelta(days=1), time.min, datetime.timezone.utc),
+            datetime.datetime.combine(calendar[-1][-1] + timedelta(days=2), time.min, datetime.timezone.utc),
+        )
         return [[ContestDay(
             date=date, is_pad=date.month != self.month,
             is_today=date == self.today, starts=starts[date], ends=ends[date], oneday=oneday[date],
