@@ -189,6 +189,15 @@ form .martor-preview {
             padding: 4px 0;
             box-shadow: $floating_shadow;
 
+            @media (max-width: 480px) {
+                min-width: 0;
+                width: 130px;
+
+                > .item {
+                    white-space: normal;
+                }
+            }
+
             > .item {
                 min-height: 0;
                 padding: 8px 12px;
