@@ -16,10 +16,19 @@ from judge.utils.timedelta import nice_repr
 @register_contest_format('ecoo')
 class ECOOContestFormat(DefaultContestFormat):
     name = gettext_lazy('ECOO')
-    config_defaults = {'cumtime': False, 'first_ac_bonus': 10, 'time_bonus': 5}
-    config_validators = {'cumtime': lambda x: True, 'first_ac_bonus': lambda x: x >= 0, 'time_bonus': lambda x: x >= 0}
+    config_defaults = {'cumtime': None, 'first_ac_bonus': 10, 'time_bonus': 5}
+    config_types = {'cumtime': (bool, str, type(None)), 'first_ac_bonus': int, 'time_bonus': int}
+    config_validators = {
+        'cumtime': lambda x: x in (None, False, True, 'all', 'sum', 'max'),
+        'first_ac_bonus': lambda x: x >= 0,
+        'time_bonus': lambda x: x >= 0,
+    }
     """
-        cumtime: Specify True if cumulative time is to be used in breaking ties. Defaults to False.
+        cumtime: How the times of the last submissions to each problem are used in breaking ties. Defaults to None.
+                 None: Ties are not broken. False means the same.
+                 'all': The sum over all problems. True means the same.
+                 'sum': The sum over all problems with a non-zero score on any submission.
+                 'max': The maximum over all problems with a non-zero score on any submission.
         first_ac_bonus: The number of points to award if a solution gets AC on its first non-IE/CE run. Defaults to 10.
         time_bonus: Number of minutes to award an extra point for submitting before the contest end.
                     Specify 0 to disable. Defaults to 5.
@@ -36,7 +45,7 @@ class ECOOContestFormat(DefaultContestFormat):
         for key, value in config.items():
             if key not in cls.config_defaults:
                 raise ValidationError('unknown config key "%s"' % key)
-            if not isinstance(value, type(cls.config_defaults[key])):
+            if not isinstance(value, cls.config_types[key]):
                 raise ValidationError('invalid type for config key "%s"' % key)
             if not cls.config_validators[key](value):
                 raise ValidationError('invalid value "%s" for config key "%s"' % (value, key))
@@ -53,8 +62,9 @@ class ECOOContestFormat(DefaultContestFormat):
 
         submissions = participation.submissions.exclude(submission__result__in=('IE', 'CE'))
 
-        submission_counts = {
-            data['problem_id']: data['count'] for data in submissions.values('problem_id').annotate(count=Count('id'))
+        submission_stats = {
+            data['problem_id']: (data['count'], data['max_points'])
+            for data in submissions.values('problem_id').annotate(count=Count('id'), max_points=Max('points'))
         }
         queryset = (
             submissions
@@ -72,7 +82,7 @@ class ECOOContestFormat(DefaultContestFormat):
         )
 
         for problem_id, problem_points, points, date in queryset:
-            sub_cnt = submission_counts.get(problem_id, 0)
+            sub_cnt, max_points = submission_stats.get(problem_id, (0, 0))
 
             dt = (date - participation.start).total_seconds()
 
@@ -85,12 +95,13 @@ class ECOOContestFormat(DefaultContestFormat):
                 if self.config['time_bonus']:
                     bonus += (participation.end_time - date).total_seconds() // 60 // self.config['time_bonus']
 
-            format_data[str(problem_id)] = {'time': dt, 'points': points, 'bonus': bonus}
+            if self.config['cumtime'] in (True, 'all') or (self.config['cumtime'] == 'sum' and max_points > 0):
+                cumtime += dt
+            elif self.config['cumtime'] == 'max' and max_points > 0:
+                cumtime = max(cumtime, dt)
 
-        for data in format_data.values():
-            if self.config['cumtime']:
-                cumtime += data['time']
-            score += data['points'] + data['bonus']
+            format_data[str(problem_id)] = {'time': dt, 'points': points, 'bonus': bonus}
+            score += points + bonus
 
         participation.cumtime = cumtime
         participation.score = round(score, self.contest.points_precision)
@@ -143,7 +154,13 @@ class ECOOContestFormat(DefaultContestFormat):
                 time_bonus,
             ) % time_bonus
 
-        if self.config['cumtime']:
+        if self.config['cumtime'] == 'sum':
+            yield _('Ties will be broken by the sum of the last submission time on problems with a non-zero score on '
+                    '**any** submission.')
+        elif self.config['cumtime'] == 'max':
+            yield _('Ties will be broken by the time of the last submission on problems with a non-zero score on '
+                    '**any** submission.')
+        elif self.config['cumtime']:
             yield _('Ties will be broken by the sum of the last submission time on **all** problems.')
         else:
             yield _('Ties by score will **not** be broken.')
