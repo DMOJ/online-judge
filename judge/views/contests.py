@@ -31,6 +31,7 @@ from icalendar import Calendar as ICalendar, Event
 from reversion import revisions
 
 from judge import event_poster as event
+from judge.caching import contest_meta_key
 from judge.comments import CommentedDetailView
 from judge.forms import ContestCloneForm
 from judge.models import Contest, ContestMoss, ContestParticipation, ContestProblem, ContestTag, \
@@ -218,7 +219,7 @@ class ContestMixin(object):
         context['can_edit'] = self.can_edit
 
         if not self.object.og_image or not self.object.summary:
-            metadata = generate_opengraph('generated-meta-contest:%d' % self.object.id,
+            metadata = generate_opengraph(contest_meta_key(self.object.id),
                                           self.object.description, 'contest')
         context['meta_description'] = self.object.summary or metadata[0]
         context['og_image'] = self.object.og_image or metadata[1]

@@ -3,7 +3,6 @@ from operator import itemgetter
 
 from django.conf import settings
 from django.contrib import admin, messages
-from django.core.cache import cache
 from django.core.exceptions import PermissionDenied
 from django.db.models import Q
 from django.forms import ModelForm
@@ -16,6 +15,7 @@ from django.utils.translation import gettext, gettext_lazy as _, ngettext, pgett
 from django.views.decorators.http import require_POST
 from reversion.admin import VersionAdmin
 
+from judge.caching import clear_user_problems
 from judge.models import ContestParticipation, ContestProblem, ContestSubmission, Profile, Submission, \
     SubmissionSource
 from judge.utils.raw_sql import use_straight_join
@@ -206,8 +206,7 @@ class SubmissionAdmin(VersionAdmin):
 
         for profile in Profile.objects.filter(id__in=queryset.values_list('user_id', flat=True).distinct()):
             profile.calculate_points()
-            cache.delete('user_complete:%d' % profile.id)
-            cache.delete('user_attempted:%d' % profile.id)
+            clear_user_problems(profile.id)
 
         for participation in ContestParticipation.objects.filter(
                 id__in=queryset.values_list('contest__participation_id')).prefetch_related('contest'):

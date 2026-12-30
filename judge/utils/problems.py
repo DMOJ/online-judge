@@ -7,6 +7,7 @@ from django.db.models.fields import FloatField
 from django.utils import timezone
 from django.utils.translation import gettext_noop
 
+from judge.caching import contest_attempted_key, contest_complete_key, user_attempted_key, user_complete_key
 from judge.models import Problem, Submission
 
 __all__ = ['contest_completed_ids', 'get_result_data', 'user_completed_ids', 'user_editable_ids', 'user_tester_ids']
@@ -21,7 +22,7 @@ def user_editable_ids(profile):
 
 
 def contest_completed_ids(participation):
-    key = 'contest_complete:%d' % participation.id
+    key = contest_complete_key(participation.id)
     result = cache.get(key)
     if result is None:
         result = set(participation.submissions.filter(submission__result='AC', points__gte=F('problem__points'))
@@ -31,7 +32,7 @@ def contest_completed_ids(participation):
 
 
 def user_completed_ids(profile):
-    key = 'user_complete:%d' % profile.id
+    key = user_complete_key(profile.id)
     result = cache.get(key)
     if result is None:
         result = set(Submission.objects
@@ -42,7 +43,7 @@ def user_completed_ids(profile):
 
 
 def contest_attempted_ids(participation):
-    key = 'contest_attempted:%s' % participation.id
+    key = contest_attempted_key(participation.id)
     result = cache.get(key)
     if result is None:
         result = set(participation.submissions.values_list('problem__problem_id', flat=True).distinct())
@@ -51,7 +52,7 @@ def contest_attempted_ids(participation):
 
 
 def user_attempted_ids(profile):
-    key = 'user_attempted:%s' % profile.id
+    key = user_attempted_key(profile.id)
     result = cache.get(key)
     if result is None:
         result = set(profile.submission_set.values_list('problem_id', flat=True).distinct())

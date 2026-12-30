@@ -10,6 +10,7 @@ from django.utils import timezone
 from django.utils.functional import cached_property
 from django.utils.translation import gettext_lazy as _
 
+from judge.caching import COMMON_NAME_MAP_KEY
 from judge.judgeapi import disconnect_judge, update_disable_judge
 
 __all__ = ['Language', 'RuntimeVersion', 'Judge']
@@ -63,14 +64,14 @@ class Language(models.Model):
 
     @classmethod
     def get_common_name_map(cls):
-        result = cache.get('lang:cn_map')
+        result = cache.get(COMMON_NAME_MAP_KEY)
         if result is not None:
             return result
         result = defaultdict(set)
         for id, cn in Language.objects.values_list('id', 'common_name'):
             result[cn].add(id)
         result = {id: cns for id, cns in result.items() if len(cns) > 1}
-        cache.set('lang:cn_map', result, 86400)
+        cache.set(COMMON_NAME_MAP_KEY, result, 86400)
         return result
 
     @cached_property
