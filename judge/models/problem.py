@@ -14,6 +14,7 @@ from django.utils import timezone
 from django.utils.functional import cached_property
 from django.utils.translation import gettext_lazy as _
 
+from judge.caching import problem_memory_limits_key, problem_time_limits_key
 from judge.fulltext import SearchQuerySet
 from judge.models.profile import Organization, Profile
 from judge.models.runtime import Language
@@ -430,7 +431,7 @@ class Problem(models.Model):
 
     @property
     def language_time_limit(self):
-        key = 'problem_tls:%d' % self.id
+        key = problem_time_limits_key(self.id)
         result = cache.get(key)
         if result is not None:
             return result
@@ -440,7 +441,7 @@ class Problem(models.Model):
 
     @property
     def language_memory_limit(self):
-        key = 'problem_mls:%d' % self.id
+        key = problem_memory_limits_key(self.id)
         result = cache.get(key)
         if result is not None:
             return result

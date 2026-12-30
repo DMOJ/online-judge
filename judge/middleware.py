@@ -13,6 +13,7 @@ from django.urls import Resolver404, resolve, reverse
 from django.utils.encoding import force_bytes
 from requests.exceptions import HTTPError
 
+from judge.caching import MISC_CONFIG_KEY
 from judge.models import MiscConfig
 
 try:
@@ -148,11 +149,10 @@ class MiscConfigDict(dict):
 
     def __missing__(self, key):
         if self.backing is None:
-            cache_key = 'misc_config'
-            backing = cache.get(cache_key)
+            backing = cache.get(MISC_CONFIG_KEY)
             if backing is None:
                 backing = dict(MiscConfig.objects.values_list('key', 'value'))
-                cache.set(cache_key, backing, 86400)
+                cache.set(MISC_CONFIG_KEY, backing, 86400)
             self.backing = backing
 
         keys = ['%s.%s' % (key, self.language), key] if self.language else [key]

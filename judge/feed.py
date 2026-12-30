@@ -6,6 +6,7 @@ from django.template.defaultfilters import truncatechars_html
 from django.utils import timezone
 from django.utils.feedgenerator import Atom1Feed
 
+from judge.caching import blog_feed_key, comment_feed_key, problem_feed_key
 from judge.jinja2.markdown import markdown
 from judge.models import BlogPost, Comment, Problem
 
@@ -22,7 +23,7 @@ class ProblemFeed(Feed):
         return problem.name
 
     def item_description(self, problem):
-        key = 'problem_feed:%d' % problem.id
+        key = problem_feed_key(problem.id)
         desc = cache.get(key)
         if desc is None:
             desc = truncatechars_html(markdown(problem.description, 'problem'), 500)
@@ -52,7 +53,7 @@ class CommentFeed(Feed):
         return '%s -> %s' % (comment.author.user.username, comment.page_title)
 
     def item_description(self, comment):
-        key = 'comment_feed:%d' % comment.id
+        key = comment_feed_key(comment.id)
         desc = cache.get(key)
         if desc is None:
             desc = str(markdown(comment.body, 'comment'))
@@ -82,7 +83,7 @@ class BlogFeed(Feed):
         return post.title
 
     def item_description(self, post):
-        key = 'blog_feed:%d' % post.id
+        key = blog_feed_key(post.id)
         summary = cache.get(key)
         if summary is None:
             summary = str(markdown(post.summary or post.content, 'blog'))

@@ -8,7 +8,9 @@ from django.core.cache.utils import make_template_fragment_key
 from django.db.models.signals import post_delete, post_save
 from django.dispatch import receiver
 
-from .caching import finished_submission
+from .caching import COMMON_NAME_MAP_KEY, MISC_CONFIG_KEY, blog_feed_key, blog_slug_key, comment_feed_key, \
+    contest_meta_key, finished_submission, problem_feed_key, problem_memory_limits_key, problem_meta_key, \
+    problem_time_limits_key
 from .models import BlogPost, Comment, Contest, ContestProblem, ContestSubmission, EFFECTIVE_MATH_ENGINES, Judge, \
     Language, License, MiscConfig, Organization, Problem, Profile, Submission, WebAuthnCredential
 
@@ -35,14 +37,14 @@ def problem_update(sender, instance, **kwargs):
 
     cache.delete_many([
         make_template_fragment_key('submission_problem', (instance.id,)),
-        'problem_feed:%d' % instance.id,
-        'problem_tls:%s' % instance.id, 'problem_mls:%s' % instance.id,
+        problem_feed_key(instance.id),
+        problem_time_limits_key(instance.id), problem_memory_limits_key(instance.id),
     ])
     cache.delete_many([make_template_fragment_key('problem_html', (instance.id, engine, lang))
                        for lang, _ in settings.LANGUAGES for engine in EFFECTIVE_MATH_ENGINES])
     cache.delete_many([make_template_fragment_key('problem_authors', (instance.id, lang))
                        for lang, _ in settings.LANGUAGES])
-    cache.delete_many(['generated-meta-problem:%s:%d' % (lang, instance.id) for lang, _ in settings.LANGUAGES])
+    cache.delete_many([problem_meta_key(instance.id, lang) for lang, _ in settings.LANGUAGES])
 
     for lang, _ in settings.LANGUAGES:
         cached_pdf_filename = get_pdf_path('%s.%s.pdf' % (instance.code, lang))
@@ -74,7 +76,7 @@ def contest_update(sender, instance, **kwargs):
     if hasattr(instance, '_updating_stats_only'):
         return
 
-    cache.delete_many(['generated-meta-contest:%d' % instance.id] +
+    cache.delete_many([contest_meta_key(instance.id)] +
                       [make_template_fragment_key('contest_html', (instance.id, engine))
                        for engine in EFFECTIVE_MATH_ENGINES])
 
@@ -94,7 +96,7 @@ def license_update(sender, instance, **kwargs):
 @receiver(post_save, sender=Language)
 def language_update(sender, instance, **kwargs):
     cache.delete_many([make_template_fragment_key('language_html', (instance.id,)),
-                       'lang:cn_map'])
+                       COMMON_NAME_MAP_KEY])
 
 
 @receiver(post_save, sender=Judge)
@@ -104,15 +106,15 @@ def judge_update(sender, instance, **kwargs):
 
 @receiver(post_save, sender=Comment)
 def comment_update(sender, instance, **kwargs):
-    cache.delete('comment_feed:%d' % instance.id)
+    cache.delete(comment_feed_key(instance.id))
 
 
 @receiver(post_save, sender=BlogPost)
 def post_update(sender, instance, **kwargs):
     cache.delete_many([
         make_template_fragment_key('post_summary', (instance.id,)),
-        'blog_slug:%d' % instance.id,
-        'blog_feed:%d' % instance.id,
+        blog_slug_key(instance.id),
+        blog_feed_key(instance.id),
     ])
     cache.delete_many([make_template_fragment_key('post_content', (instance.id, engine))
                        for engine in EFFECTIVE_MATH_ENGINES])
@@ -152,12 +154,12 @@ def organization_update(sender, instance, **kwargs):
 
 @receiver(post_save, sender=MiscConfig)
 def misc_config_update(sender, instance, **kwargs):
-    cache.delete('misc_config')
+    cache.delete(MISC_CONFIG_KEY)
 
 
 @receiver(post_delete, sender=MiscConfig)
 def misc_config_delete(sender, instance, **kwargs):
-    cache.delete('misc_config')
+    cache.delete(MISC_CONFIG_KEY)
 
 
 @receiver(post_save, sender=ContestSubmission)

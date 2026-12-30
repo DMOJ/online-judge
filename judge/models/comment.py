@@ -11,6 +11,7 @@ from django.utils.translation import gettext_lazy as _
 from mptt.fields import TreeForeignKey
 from mptt.models import MPTTModel
 
+from judge.caching import blog_slug_key
 from judge.models.contest import Contest
 from judge.models.interface import BlogPost
 from judge.models.problem import Problem, Solution
@@ -99,7 +100,7 @@ class Comment(MPTTModel):
             elif self.page.startswith('c:'):
                 link = reverse('contest_view', args=(self.page[2:],))
             elif self.page.startswith('b:'):
-                key = 'blog_slug:%s' % self.page[2:]
+                key = blog_slug_key(self.page[2:])
                 slug = cache.get(key)
                 if slug is None:
                     try:
