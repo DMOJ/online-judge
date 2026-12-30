@@ -1,4 +1,5 @@
 {% extends "base.html" %}
 {% block body %}
     <p>{{ _('Your account has been successfully activated.') }}</p>
+    <a href="{{ url('auth_login') }}">{{ _('Log in') }}</a>
 {% endblock %}
