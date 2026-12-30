@@ -154,7 +154,7 @@ nav {
 
 @media (max-width: $phone) {
     #navigation {
-        height: 36px;
+        height: $navbar_height;
 
         &.show-list {
             z-index: $z_contest_timer + 1;
@@ -177,7 +177,7 @@ nav {
     #nav-list {
         display: none;
         position: fixed;
-        top: 36px;
+        top: $navbar_height;
         background: $color_head;
         bottom: 0;
         width: max-content;

@@ -76,7 +76,7 @@
 
     th {
         position: sticky;
-        top: $navbar_height + 27px;
+        top: calc($navbar_height + 27px);
         z-index: 1;
         background: $color_pageBg;
         box-shadow: 2px -29px $color_pageBg;
@@ -94,7 +94,7 @@
         }
 
         @media (max-width: $phone) {
-            top: 37px;
+            top: calc($navbar_height + 1px);
         }
 
         @media not all and (max-width: $phone) {

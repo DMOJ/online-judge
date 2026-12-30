@@ -4,7 +4,12 @@
 :root {
     color-scheme: $color_scheme;
     accent-color: $highlight_blue;
+    --navbar-height: 44px;
     @include mixins.larger-text;
+
+    @media (max-width: $phone) {
+        --navbar-height: 36px;
+    }
 }
 
 :focus-visible {
@@ -146,7 +151,7 @@ h1, body > h2, #content > h2 {
 }
 
 #content {
-    margin: $navbar_height + 17px auto auto;
+    margin: calc($navbar_height + 17px) auto auto;
     width: 90%;
     min-height: 25em;
     flex: 1 0 auto;
@@ -161,7 +166,7 @@ html {
     text-size-adjust: 100%;
     position: relative;
     height: 100%;
-    scroll-padding-top: $navbar_height + 6px;
+    scroll-padding-top: calc($navbar_height + 6px);
 }
 
 noscript #noscript {
@@ -311,7 +316,7 @@ math {
 
 @media (max-width: $phone) {
     #content {
-        margin: 53px 0 0;
+        margin: calc($navbar_height + 17px) 0 0;
         width: auto;
         padding: 0 $page_edge;
     }

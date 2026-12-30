@@ -25,7 +25,7 @@
 
     tr:first-child {
         position: sticky;
-        top: $navbar_height - 1px;
+        top: calc($navbar_height - 1px);
     }
 
     @media (max-width: $phone) {

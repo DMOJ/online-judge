@@ -10,7 +10,7 @@
 .table-head {
     display: var(--table-head, block);
     position: sticky;
-    top: $navbar_height + 26px;
+    top: calc($navbar_height + 26px);
     z-index: 1;
     align-self: start;
     overflow: auto hidden;
@@ -19,7 +19,7 @@
     box-shadow: 0 -28px 0 1px $color_pageBg;
 
     @media (max-width: $phone) {
-        top: 36px;
+        top: $navbar_height;
     }
 
     @media not screen {

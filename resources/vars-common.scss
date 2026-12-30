@@ -22,7 +22,7 @@ $title_gap: 8px;
 $page_edge: 14px;
 $tab_padding: 15px;
 
-$navbar_height: 44px;
+$navbar_height: var(--navbar-height);
 
 $phone: 760px;
 
