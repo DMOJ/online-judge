@@ -183,15 +183,7 @@
         }
 
         .contest-length {
-            @media (min-width: $phone + 1px) {
-                &::before {
-                    content: "·";
-                }
-            }
-
-            @media (max-width: $phone) {
-                display: block;
-            }
+            display: block;
         }
     }
 
