@@ -407,7 +407,7 @@ class KickUserWidgetView(LoginRequiredMixin, OrganizationMixin, SingleObjectMixi
 
         try:
             user = Profile.objects.get(id=request.POST.get('user', None))
-        except Profile.DoesNotExist:
+        except (Profile.DoesNotExist, ValueError):
             return generic_message(request, _("Can't kick user"),
                                    _('The user you are trying to kick does not exist!'), status=400)
 
