@@ -187,7 +187,7 @@ def comment_hide(request):
         raise PermissionDenied()
     try:
         comment_id = int(request.POST['id'])
-    except ValueError:
+    except (KeyError, ValueError):
         return HttpResponseBadRequest()
 
     comment = get_object_or_404(Comment, id=comment_id)
