@@ -269,6 +269,10 @@ class Contest(models.Model):
         return self.scoreboard_visibility != self.SCOREBOARD_HIDDEN
 
     @property
+    def list_priority(self):
+        return 2 if self.is_organization_private else int(self.is_private)
+
+    @property
     def contest_window_length(self):
         return self.end_time - self.start_time
 

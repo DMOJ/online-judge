@@ -1,3 +1,5 @@
+from operator import attrgetter
+
 from django.conf import settings
 from django.db.models import Count, Max
 from django.http import Http404
@@ -67,8 +69,8 @@ class PostList(ListView):
         visible_contests = Contest.get_visible_contests(self.request.user).filter(is_visible=True) \
                                   .order_by('start_time')
 
-        context['current_contests'] = visible_contests.filter(start_time__lte=now, end_time__gt=now) \
-                                                      .order_by('is_organization_private', 'start_time')
+        context['current_contests'] = sorted(visible_contests.filter(start_time__lte=now, end_time__gt=now),
+                                             key=attrgetter('list_priority'))
         context['future_contests'] = visible_contests.filter(start_time__gt=now)
 
         if self.request.user.is_authenticated:

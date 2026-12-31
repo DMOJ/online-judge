@@ -140,7 +140,7 @@ class ContestList(QueryStringSortMixin, DiggPaginatorMixin, TitleMixin, ContestL
                     present.remove(participation.contest)
 
         active.sort(key=attrgetter('end_time', 'key'))
-        present.sort(key=attrgetter('is_organization_private', 'end_time', 'key'))
+        present.sort(key=attrgetter('list_priority', 'end_time', 'key'))
         future.sort(key=attrgetter('start_time'))
         context['active_participations'] = active
         context['current_contests'] = present
