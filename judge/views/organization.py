@@ -317,6 +317,10 @@ class OrganizationRequestView(OrganizationRequestBaseView):
         self.object = organization = self.get_object()
         self.formset = formset = OrganizationRequestFormSet(request.POST, request.FILES, queryset=self.get_requests())
         if formset.is_valid():
+            if any(form.cleaned_data.get('state') == 'A' for form in formset.deleted_forms):
+                messages.error(request, _('You cannot approve and delete the same request.'))
+                return self.render_to_response(self.get_context_data(object=organization))
+
             if organization.slots is not None:
                 deleted_set = set(formset.deleted_forms)
                 to_approve = sum(form.cleaned_data['state'] == 'A' for form in formset.forms if form not in deleted_set)
