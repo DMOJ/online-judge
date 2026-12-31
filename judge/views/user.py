@@ -596,7 +596,7 @@ class EmailChangeActivateView(LoginRequiredMixin, View):
             )
         except signing.SignatureExpired:
             raise self.EmailChangeFailedError(_('This request has expired. Please try again.'))
-        except (binascii.Error, signing.BadSignature):
+        except (binascii.Error, UnicodeDecodeError, signing.BadSignature):
             raise self.EmailChangeFailedError(_('Invalid activation key. Please try again.'))
         if data['id'] != request.user.id:
             raise self.EmailChangeFailedError(
