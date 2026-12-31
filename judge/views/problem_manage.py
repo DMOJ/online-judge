@@ -69,8 +69,8 @@ class BaseRejudgeSubmissionsView(PermissionRequiredMixin, ManageProblemSubmissio
     def perform_action(self):
         if self.request.POST.get('use_range', 'off') == 'on':
             try:
-                start = int(self.request.POST.get('start'))
-                end = int(self.request.POST.get('end'))
+                start = int(self.request.POST['start'])
+                end = int(self.request.POST['end'])
             except (KeyError, ValueError):
                 return HttpResponseBadRequest()
             id_range = (start, end)
