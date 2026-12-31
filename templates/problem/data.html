@@ -244,6 +244,7 @@
                         filled |= !!$(this).val();
                     });
                 }
+                filled |= $table.find('.' + suffix.replace(/_/g, '-') + ' .errorlist').length > 0;
                 $this.prop('checked', filled).trigger('change');
             });
         });
@@ -341,6 +342,10 @@
 
         #case-table tbody td {
             white-space: nowrap;
+        }
+
+        #case-table .errorlist {
+            white-space: normal;
         }
 
         .type-column {
