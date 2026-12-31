@@ -1,22 +1,4 @@
 (function () {
-    function getDocHeight() {
-        var D = document;
-        return Math.max(
-            Math.max(D.body.scrollHeight, D.documentElement.scrollHeight),
-            Math.max(D.body.offsetHeight, D.documentElement.offsetHeight),
-            Math.max(D.body.clientHeight, D.documentElement.clientHeight)
-        );
-    }
-
-    function getDocWidth() {
-        var D = document;
-        return Math.max(
-            Math.max(D.body.scrollWidth, D.documentElement.scrollWidth),
-            Math.max(D.body.offsetWidth, D.documentElement.offsetWidth),
-            Math.max(D.body.clientWidth, D.documentElement.clientWidth)
-        );
-    }
-
     function next(elem) {
         // Credit to John Resig for this function
         // taken from Pro JavaScript techniques
@@ -45,25 +27,13 @@
         return element;
     }
 
-    function minimizeMaximize(widget, main_block, editor) {
+    function minimizeMaximize(main_block, editor) {
         if (window.fullscreen == true) {
             main_block.className = 'django-ace-editor';
-
-            widget.style.width = window.ace_widget.width + 'px';
-            widget.style.height = window.ace_widget.height + 'px';
             window.fullscreen = false;
         }
         else {
-            window.ace_widget = {
-                'width': widget.offsetWidth,
-                'height': widget.offsetHeight
-            };
-
             main_block.className = 'django-ace-editor-fullscreen';
-
-            widget.style.height = getDocHeight() + 'px';
-            widget.style.width = getDocWidth() + 'px';
-
             window.scrollTo(0, 0);
             window.fullscreen = true;
         }
@@ -85,7 +55,7 @@
         // Toolbar maximize/minimize button
         var min_max = toolbar.getElementsByClassName('django-ace-max_min');
         min_max[0].onclick = function () {
-            minimizeMaximize(widget, main_block, editor);
+            minimizeMaximize(main_block, editor);
             return false;
         };
 
@@ -135,7 +105,7 @@
                 name: 'Full screen',
                 bindKey: {win: 'Ctrl-F11', mac: 'Command-F11'},
                 exec: function (editor) {
-                    minimizeMaximize(widget, main_block, editor);
+                    minimizeMaximize(main_block, editor);
                 },
                 readOnly: true // false if this command should not apply in readOnly mode
             },
