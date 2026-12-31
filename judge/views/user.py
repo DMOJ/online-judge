@@ -235,7 +235,7 @@ class UserPerformancePointsAjax(UserMixin, DetailView):
         context = super(UserPerformancePointsAjax, self).get_context_data(**kwargs)
         try:
             start = int(self.request.GET.get('start', 0))
-            end = int(self.request.GET.get('end', settings.DMOJ_PP_ENTRIES))
+            end = min(int(self.request.GET.get('end', settings.DMOJ_PP_ENTRIES)), settings.DMOJ_PP_ENTRIES)
             if start < 0 or end < 0 or start > end:
                 raise ValueError
         except ValueError:
