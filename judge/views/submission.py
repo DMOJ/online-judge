@@ -431,9 +431,14 @@ class ProblemSubmissionsBase(SubmissionsListBase):
     show_problem = False
     dynamic_update = True
     check_contest_in_access_check = True
+    explain_other_problems = True
+
+    @cached_property
+    def is_contest_problem(self):
+        return self.contest.contest_problems.filter(problem_id=self.problem.id).exists()
 
     def get_queryset(self):
-        if self.in_contest and not self.contest.contest_problems.filter(problem_id=self.problem.id).exists():
+        if self.in_contest and not self.is_contest_problem:
             raise Http404()
         return super(ProblemSubmissionsBase, self)._get_queryset().filter(problem_id=self.problem.id)
 
@@ -461,11 +466,21 @@ class ProblemSubmissionsBase(SubmissionsListBase):
         if self.check_contest_in_access_check:
             self.access_check_contest(request)
 
+    def other_problem_message(self, request):
+        message = escape(_('While you are in %(contest)s, you can only see the submissions to its problems.')) % {
+            'contest': format_html('<a href="{0}">{1}</a>', reverse('contest_view', args=[self.contest.key]),
+                                   self.contest.name),
+        }
+        return generic_message(request, _("Can't access submissions"), mark_safe(message), status=404)
+
     def get(self, request, *args, **kwargs):
         if 'problem' not in kwargs:
             raise ImproperlyConfigured('Must pass a problem')
         self.problem = get_object_or_404(Problem, code=kwargs['problem'])
         self.problem_name = self.problem.translated_name(self.request.LANGUAGE_CODE)
+        if self.explain_other_problems and self.in_contest and not self.is_contest_problem and \
+                self.problem.is_accessible_by(request.user):
+            return self.other_problem_message(request)
         return super(ProblemSubmissionsBase, self).get(request, *args, **kwargs)
 
     def get_all_submissions_page(self):
@@ -583,6 +598,9 @@ class AllSubmissions(InfinitePaginationMixin, SubmissionsListBase):
 
 
 class ForceContestMixin(object):
+    # The visitor doesn't need to be in this contest.
+    explain_other_problems = False
+
     @property
     def in_contest(self):
         return True
