@@ -12,7 +12,7 @@ from django.utils.translation import gettext, gettext_lazy as _, ngettext
 from reversion.admin import VersionAdmin
 
 from judge.models import LanguageLimit, Problem, ProblemClarification, ProblemPointsVote, ProblemTranslation, Profile, \
-    Solution
+    Solution, SubmissionSourceAccess
 from judge.utils.views import NoBatchDeleteMixin
 from judge.widgets import AdminHeavySelect2MultipleWidget, AdminMartorWidget, AdminSelect2MultipleWidget, \
     AdminSelect2Widget, CheckboxSelectMultipleWithSelectAll
@@ -224,6 +224,13 @@ class ProblemAdmin(NoBatchDeleteMixin, VersionAdmin):
         if obj is None:
             return request.user.has_perm('judge.edit_own_problem')
         return obj.is_editable_by(request.user)
+
+    def formfield_for_choice_field(self, db_field, request, **kwargs):
+        if db_field.name == 'submission_source_visibility_mode':
+            default = Problem(submission_source_visibility_mode=SubmissionSourceAccess.FOLLOW)
+            kwargs['help_text'] = gettext('The global setting is "%s".') % \
+                dict(Problem.SUBMISSION_SOURCE_ACCESS)[default.submission_source_visibility]
+        return super().formfield_for_choice_field(db_field, request, **kwargs)
 
     def formfield_for_manytomany(self, db_field, request=None, **kwargs):
         if db_field.name == 'allowed_languages':
