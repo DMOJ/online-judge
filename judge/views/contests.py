@@ -831,7 +831,7 @@ class ContestParticipationDisqualify(ContestMixin, SingleObjectMixin, View):
 
         try:
             participation = self.object.users.get(pk=request.POST.get('participation'))
-        except ObjectDoesNotExist:
+        except (ObjectDoesNotExist, ValueError):
             pass
         else:
             participation.set_disqualified(not participation.is_disqualified)
