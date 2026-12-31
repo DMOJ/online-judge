@@ -162,6 +162,14 @@
     }
 }
 
+#select2-language-results .select2-results__group {
+    cursor: pointer;
+
+    &:hover {
+        text-decoration: underline;
+    }
+}
+
 #test-cases pre, .source-wrap {
     font-family: $monospace-fonts;
     font-size: $font_small;

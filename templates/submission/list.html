@@ -57,7 +57,12 @@
                     if ($.trim(params.term) === '')
                         return data;
                     var regex = new RegExp(escapeRegExp(params.term), 'i');
-                    return data.text.search(regex) >= 0 || data.id.search(regex) >= 0 ? data : null;
+                    if (data.text.search(regex) >= 0 || (data.id || '').search(regex) >= 0)
+                        return data;
+                    var children = $.grep(data.children || [], function (child) {
+                        return idAndTextMatcher(params, child);
+                    });
+                    return children.length ? $.extend({}, data, {children: children}) : null;
                 }
 
                 $('#status').select2({
@@ -72,7 +77,11 @@
                     multiple: 1,
                     placeholder: {{ _('Filter by language...')|htmltojs }},
                     matcher: idAndTextMatcher,
-                }).css({'visibility': 'visible'});
+                }).css({'visibility': 'visible'}).data('select2').$results.on('click', '.select2-results__group', function () {
+                    var languages = $('#language').find('optgroup[label="' + $.escapeSelector($(this).text()) + '"] option');
+                    languages.prop('selected', languages.is(':not(:selected)'));
+                    $('#language').select2('close').trigger('change');
+                });
             });
 
             // Draw the statistics graph.
@@ -284,9 +293,13 @@
                             <div class="filter-form-group">
                                 <label for="language">{{ _('Language') }}</label>
                                 <select id="language" name="language" multiple>
-                                    {% for code, name in all_languages %}
-                                        <option {% if code in selected_languages %}selected{% endif %}
-                                                value="{{ code }}">{{ name }}</option>
+                                    {% for common_name, languages in all_languages|groupby('common_name') %}
+                                        {% if languages|length > 1 %}<optgroup label="{{ common_name }}">{% endif %}
+                                        {% for language in languages %}
+                                            <option {% if language.key in selected_languages %}selected{% endif %}
+                                                    value="{{ language.key }}">{{ language.name }}</option>
+                                        {% endfor %}
+                                        {% if languages|length > 1 %}</optgroup>{% endif %}
                                     {% endfor %}
                                 </select>
                             </div>
