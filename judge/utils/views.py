@@ -89,6 +89,7 @@ class QueryStringSortMixin(object):
     def get_sort_context(self):
         query = self.request.GET.copy()
         query.setlist('order', [])
+        query.setlist('page', [])
         query = query.urlencode()
         sort_prefix = '%s?%s&order=' % (self.request.path, query) if query else '%s?order=' % self.request.path
         current = self.order.lstrip('-')
