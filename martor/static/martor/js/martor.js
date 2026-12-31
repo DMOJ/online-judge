@@ -99,12 +99,10 @@
 
             var mentionWordCompleter = {
                 getCompletions: function (editor, session, pos, prefix, callback) {
-                    var obj = editor.getSession().getTokenAt(pos.row, pos.column.count);
-                    var curTokens = obj.value.split(/\s+/);
-                    var lastToken = curTokens[curTokens.length - 1];
+                    var line = session.getLine(pos.row).slice(0, pos.column);
 
                     // The server only searches for three letters or more.
-                    if (prefix.length > 2 && lastToken.startsWith('[user:' + prefix)) {
+                    if (prefix.length > 2 && line.endsWith('[user:' + prefix)) {
                         $.ajax({
                             url: textareaId.data('search-users-url'),
                             data: {
