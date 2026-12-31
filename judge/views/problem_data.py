@@ -185,17 +185,21 @@ class ProblemDataView(TitleMixin, ProblemManagerMixin):
 
     def get_context_data(self, **kwargs):
         context = super(ProblemDataView, self).get_context_data(**kwargs)
-        valid_files = []
         if 'data_form' not in context:
             context['data_form'] = self.get_data_form()
-            try:
-                valid_files = self.get_valid_files(context['data_form'].instance)
-            except BadZipfile:
-                pass
+            data = context['data_form'].instance
+        else:
+            # The form's own instance already has the new zip file, which wasn't saved.
+            data = ProblemData.objects.get(problem=self.object)
+        try:
+            valid_files = self.get_valid_files(data)
+        except BadZipfile:
+            valid_files = []
         context['valid_files'] = set(valid_files)
         context['valid_files_json'] = mark_safe(json.dumps(valid_files))
 
-        context['cases_formset'] = self.get_case_formset(valid_files)
+        if 'cases_formset' not in context:
+            context['cases_formset'] = self.get_case_formset(valid_files)
         context['all_case_forms'] = chain(context['cases_formset'], [context['cases_formset'].empty_form])
         return context
 
@@ -219,8 +223,11 @@ class ProblemDataView(TitleMixin, ProblemManagerMixin):
                 case.delete()
             ProblemDataCompiler.generate(problem, data, problem.cases.order_by('order'), valid_files)
             return HttpResponseRedirect(request.get_full_path())
-        return self.render_to_response(self.get_context_data(data_form=data_form, cases_formset=cases_formset,
-                                                             valid_files=valid_files))
+
+        # Moving a case only changes its `order`.
+        cases_formset.is_valid()
+        cases_formset.forms.sort(key=lambda form: form.cleaned_data.get('order', float('inf')))
+        return self.render_to_response(self.get_context_data(data_form=data_form, cases_formset=cases_formset))
 
     put = post
 
