@@ -3,6 +3,7 @@ import inspect
 from math import ceil
 
 from django.core.paginator import EmptyPage, InvalidPage
+from django.db.models import BigIntegerField
 from django.http import Http404
 from django.utils.functional import cached_property
 from django.utils.inspect import method_has_no_args
@@ -101,7 +102,7 @@ class DummyPaginator:
 
 
 def infinite_paginate(queryset, page, page_size, pad_pages, paginator=None):
-    if page < 1:
+    if page < 1 or page * page_size > BigIntegerField.MAX_BIGINT:
         raise EmptyPage()
     sliced = queryset[(page - 1) * page_size:page * page_size]
     if page > 1 and not sliced:
