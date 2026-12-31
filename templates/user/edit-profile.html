@@ -192,7 +192,14 @@
             {% csrf_token %}
 
             <div class="block-header">{{ _('Self-description:') }}</div>
-            {{ form.about }}
+            {% if profile.has_any_solves %}
+                {{ form.about }}
+            {% else %}
+                {{ form.about.as_hidden() }}
+                <div class="alert alert-info">
+                    {{ _('You must solve at least one problem before you can write a self-description.') }}
+                </div>
+            {% endif %}
             <hr>
 
             <div class="settings">
