@@ -1,15 +1,5 @@
-++++++++++++++++++++
-
-{{ newsletter.title|safe }}: {{ message.title|safe }}
-
-++++++++++++++++++++
-
 {% for article in message.articles.all() %}
-{{ article.title|safe }}
-{{ article.text|striptags|safe }}
+{{- article.text|striptags|trim|safe }}
 
-{% endfor %}
-
-++++++++++++++++++++
-
+{% endfor -%}
 Unsubscribe: http://{{ site }}{{ url('newsletter_unsubscribe_request', newsletter.slug) }}
