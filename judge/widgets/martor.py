@@ -5,7 +5,7 @@ __all__ = ['MartorWidget', 'AdminMartorWidget']
 
 class MartorWidget(OldMartorWidget):
     class Media:
-        js = ['martor-mathjax.js']
+        js = ['martor-mathjax.js', 'libs/featherlight/featherlight.min.js']
 
 
 class AdminMartorWidget(OldAdminMartorWidget):

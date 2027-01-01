@@ -1,12 +1,10 @@
 {% extends "user/user-base.html" %}
 
 {% block user_media %}
-    {% include "timezone/media-css.html" %}
     {{ form.media.css }}
 {% endblock %}
 
 {% block js_media %}
-    {% include "timezone/media-js.html" %}
     {{ form.media.js }}
     <script type="text/javascript">
         $(function () {
