@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: dmoj\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2023-01-23 05:23+0000\n"
-"PO-Revision-Date: 2024-11-03 00:59\n"
+"POT-Creation-Date: 2026-12-30 03:35+0000\n"
+"PO-Revision-Date: 2026-12-30 04:25\n"
 "Last-Translator: \n"
 "Language-Team: Chinese Traditional\n"
 "Language: zh_TW\n"
@@ -17,39 +17,39 @@ msgstr ""
 "X-Crowdin-File: djangojs.po\n"
 "X-Crowdin-File-ID: 12\n"
 
-#: resources/common.js:194
+#: resources/common.js:153
 msgctxt "time format with day"
 msgid "%d day %h:%m:%s"
 msgid_plural "%d days %h:%m:%s"
 msgstr[0] "%d 天 %h:%m:%s"
 
-#: resources/common.js:197
+#: resources/common.js:156
 msgctxt "time format without day"
 msgid "%h:%m:%s"
 msgstr "%h:%m:%s"
 
 #: resources/problem-vote.js:11
 msgid "Vote on problem points"
-msgstr ""
+msgstr "在題目分數上的投票"
 
 #: resources/problem-vote.js:16
 #, javascript-format
 msgid "Unable to delete vote: %s"
-msgstr ""
+msgstr "無法刪除投票:%s"
 
 #: resources/problem-vote.js:28
 #, javascript-format
 msgid "Edit points vote (%s)"
-msgstr ""
+msgstr "編輯投票分數 (%s)"
 
 #: resources/problem-vote.js:34
 #, javascript-format
 msgid "Unable to cast vote: %s"
-msgstr ""
+msgstr "無法計算投票: %s"
 
 #: resources/problem-vote.js:63
 msgid "Number of votes for this point value"
-msgstr ""
+msgstr "該分數的投票數"
 
 #: resources/user_profile.js:47
 msgid "past year"
@@ -73,5 +73,5 @@ msgstr[0] "%(year)d 年有 %(cnt)d 份提交紀錄"
 #: resources/user_profile.js:88
 msgid "%(cnt)d submission on %(date)s"
 msgid_plural "%(cnt)d submissions on %(date)s"
-msgstr[0] "%(date)s 有 %(cnt)d 份提交紀錄"
+msgstr[0] "%(date)s 有總共 %(cnt)d 份提交紀錄"
 
